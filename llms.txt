@@ -1,0 +1,86 @@
+# TriwinFyneWidget
+
+> 基于 Fyne v2 的可复用桌面端 UI 组件库，面向 Triwin 体系内的桌面程序，提供统一的视觉令牌与 43 个常用业务组件（35 个 C 组件 + 8 个 B 业务复合视图）。模块路径 `github.com/triwin/TriwinFyneWidget`，组件包名 `ui`，导入路径 `github.com/triwin/TriwinFyneWidget/ui`。默认语言中文，支持多语言（zh-CN / en-US）。目标运行环境为 15.6" 触摸工控机（1920×1080、1366×768）。
+
+## 快速开始
+
+- [业务项目集成与快速开始](site/guide/quick-start.md)：引入依赖、主题初始化、语言切换、最小示例、三步接入清单、关键约定。
+- [多语言支持](site/guide/i18n.md)：`ui.SetLocale` / `ui.CurrentLocale`、切换行为、覆盖范围、扩展新语言。
+- [主题与设计令牌](site/guide/theme.md)：`CyTheme` / `CyPalette` / `TokenColor` / 断点 / 字号。
+
+## 组件索引
+
+### 01 基础
+- [C01 CyTheme 主题](site/components/C01-CyTheme.md)
+- [C02 CyIcon 矢量图标](site/components/C02-CyIcon.md)
+
+### 02 布局
+- [C03 CyKioskShell 单屏外壳](site/components/C03-CyKioskShell.md)
+- [C04 CyRatioGridLayout 加权网格](site/components/C04-CyRatioGridLayout.md)
+- [C05 CyCard 卡片](site/components/C05-CyCard.md)
+- [C06 CyDivider 分割线](site/components/C06-CyDivider.md)
+
+### 03 导航
+- [C07 CyTopBar 顶栏](site/components/C07-CyTopBar.md)
+- [C08 CyAutoStatusPill 自动状态胶囊](site/components/C08-CyAutoStatusPill.md)
+
+### 04 数据展示
+- [C09 CyStatusTag 状态标签](site/components/C09-CyStatusTag.md)
+- [C10 CyStatTile 统计磁贴](site/components/C10-CyStatTile.md)
+- [C11 CyProgressBar 进度条](site/components/C11-CyProgressBar.md)
+- [C12 CyDescriptionGrid 描述网格](site/components/C12-CyDescriptionGrid.md)
+- [C13 CyDescriptionList 描述列表](site/components/C13-CyDescriptionList.md)
+- [C14 CyEmpty 空状态](site/components/C14-CyEmpty.md)
+- [C15 CyAlert 提示条](site/components/C15-CyAlert.md)
+- [C16 CyDataTable 数据表格](site/components/C16-CyDataTable.md)
+- [C17 CyAvatar 头像](site/components/C17-CyAvatar.md)
+- [C18 CyQrCode 二维码](site/components/C18-CyQrCode.md)
+
+### 05 交互表单
+- [C19 CyButton 文字按钮](site/components/C19-CyButton.md)
+- [C20 CyIconButton 图标按钮](site/components/C20-CyIconButton.md)
+- [C21 CyChipGroup 筛选芯片组](site/components/C21-CyChipGroup.md)
+- [C22 CySegmentedTabs 分段标签页](site/components/C22-CySegmentedTabs.md)
+- [C23 CyOptionCardGroup 选项卡片组](site/components/C23-CyOptionCardGroup.md)
+- [C24 CyOptionButtonGroup 选项按钮组](site/components/C24-CyOptionButtonGroup.md)
+- [C25 CyInput 输入框](site/components/C25-CyInput.md)
+- [C26 CySelect 下拉选择](site/components/C26-CySelect.md)
+- [C27 CySwitch 开关](site/components/C27-CySwitch.md)
+- [C28 CyDateTrigger 日期触发器](site/components/C28-CyDateTrigger.md)
+- [C29 CyForm 表单](site/components/C29-CyForm.md)
+
+### 06 反馈弹层
+- [C30 CyOverlayHost 弹层宿主](site/components/C30-CyOverlayHost.md)
+- [C31 CyDialog 通用弹窗](site/components/C31-CyDialog.md)
+- [C32 CyConfirmDialog 确认弹窗](site/components/C32-CyConfirmDialog.md)
+- [C33 CyChoiceDialog 选项弹窗](site/components/C33-CyChoiceDialog.md)
+- [C34 CyCalendarPicker 日历选择器](site/components/C34-CyCalendarPicker.md)
+- [C35 CyToastHost Toast 宿主](site/components/C35-CyToastHost.md)
+
+### 07 业务复合
+- [B01 LoginView 登录视图](site/components/B01-LoginView.md)
+- [B02 SelfCheckDialog 开机自检弹窗](site/components/B02-SelfCheckDialog.md)
+- [B03 TasksView 任务页视图](site/components/B03-TasksView.md)
+- [B04 DeviceView 设备页视图](site/components/B04-DeviceView.md)
+- [B05 SettingsView 设置页视图](site/components/B05-SettingsView.md)
+- [B06 LogsView 日志页视图](site/components/B06-LogsView.md)
+- [B07 DetailDialog 详情弹窗](site/components/B07-DetailDialog.md)
+- [B08 HelpDialog 帮助弹窗](site/components/B08-HelpDialog.md)
+
+## 核心约定
+
+- 构造函数统一 `ui.NewCy<Name>(ui.Cy<Name>Options) *Cy<Name>`；B 层为 `ui.NewB<NN><Name>(ui.B<NN><Name>Options{...})`。
+- 字段与方法命名采用 Element Plus 语义英文驼峰（`Kind`、`Size`、`Disabled`、`Value`、`OnTapped`、`OnChanged`）。
+- 枚举以字符串字面量传入，越界回退默认值并记调试日志，不 panic。
+- 回调字段统一 `On*`，`nil` 安全忽略。
+- 插槽 = `Options` 中类型为 `fyne.CanvasObject` 的字段（`Body`/`Footer`/`HeaderTools`/`Content` 等）。
+- 组件不接后端、不读写全局业务状态、不发起网络/文件/打印 I/O；数据经参数或 `Set*` 注入，事件经回调抛出。
+- 颜色/字号/圆角/间距一律取 §1.3 设计令牌，禁止散落硬编码色值。
+
+## AI 能力（配套工具）
+
+- 本 `llms.txt`：为 AI 提供组件库完整上下文（LLMs 能力）。
+- [Agent Skills 技能包](ai/skills/triwin-fyne-widget/SKILL.md)：让 AI 编程助手按本库真实规范产出代码，附带 API 卡片与用法校验脚本。
+- [MCP 服务器](ai/mcp/README.md)：提供组件搜索 / API 查询 / 代码示例的实时精确查询能力。
+
+> 更多细节见完整文档站 [site/](site/)；规范基线见 `FyneV2-组件需求规格说明书.md`（v1.0）。

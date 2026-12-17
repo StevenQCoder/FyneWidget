@@ -1,0 +1,1615 @@
+{
+  "version": "1.0.0",
+  "count": 43,
+  "components": [
+    {
+      "id": "B01",
+      "name": "LoginView",
+      "ctor": "NewLoginView",
+      "optionsType": "B01LoginOptions",
+      "layer": "07 业务",
+      "description": "深色渐变全屏登录面板，含二维码登录与演示入口显隐。",
+      "fields": [
+        {
+          "name": "OnDemoLogin",
+          "type": "func()"
+        },
+        {
+          "name": "OnQrTapped",
+          "type": "func()"
+        },
+        {
+          "name": "Logo",
+          "type": "fyne.Resource"
+        },
+        {
+          "name": "Compact",
+          "type": "bool"
+        },
+        {
+          "name": "HideDemoEntry",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "name": "SelfCheckDialog",
+      "ctor": "NewSelfCheckDialog",
+      "optionsType": "B02SelfCheckOptions",
+      "layer": "07 业务",
+      "description": "强制/非强制自检弹窗，展示检查项、摘要与接收端配置。",
+      "fields": [
+        {
+          "name": "Force",
+          "type": "bool"
+        },
+        {
+          "name": "Items",
+          "type": "[]CheckItem"
+        },
+        {
+          "name": "Summary",
+          "type": "string"
+        },
+        {
+          "name": "SummaryTone",
+          "type": "string",
+          "enum": [
+            "success",
+            "warn",
+            "error\"（空默认 success）"
+          ]
+        },
+        {
+          "name": "ReceiverConfig",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "OnRecheck",
+          "type": "func()"
+        },
+        {
+          "name": "OnComplete",
+          "type": "func()"
+        },
+        {
+          "name": "OnClose",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "name": "TasksView",
+      "ctor": "NewTasksView",
+      "optionsType": "B03TasksOptions",
+      "layer": "07 业务",
+      "description": "三列任务首页装配：当前任务、已接收、队列、统计与历史卡片。",
+      "fields": [
+        {
+          "name": "CurrentCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "ReceivedCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "QueueCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "StatsCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "HistoryCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "Compact",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "name": "DeviceView",
+      "ctor": "NewDeviceView",
+      "optionsType": "B04DeviceOptions",
+      "layer": "07 业务",
+      "description": "设备信息两列装配：横幅、摘要、身份、耗材与系统信息卡片。",
+      "fields": [
+        {
+          "name": "BannerCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "SummaryCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "IdentityCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "CupsCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "SysInfoCard",
+          "type": "*CyCard"
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "name": "SettingsView",
+      "ctor": "NewSettingsView",
+      "optionsType": "B05SettingsOptions",
+      "layer": "07 业务",
+      "description": "三列设置页装配：默认打印机、运行参数、纸张、用户与表单卡片。",
+      "fields": [
+        {
+          "name": "DefaultPrinterCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "RuntimeCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "PaperCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "UserCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "FormCard",
+          "type": "*CyCard"
+        },
+        {
+          "name": "Compact",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "name": "LogsView",
+      "ctor": "NewLogsView",
+      "optionsType": "B06LogsOptions",
+      "layer": "07 业务",
+      "description": "单列日志页视图，在接收/打印/操作日志间切换。",
+      "fields": [
+        {
+          "name": "LogsCard",
+          "type": "*CyCard"
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "name": "DetailDialog",
+      "ctor": "NewDetailDialog",
+      "optionsType": "B07DetailOptions",
+      "layer": "07 业务",
+      "description": "900 宽详情弹窗，按来源映射默认标题并提供长正文滚动。",
+      "fields": [
+        {
+          "name": "Src",
+          "type": "string",
+          "enum": [
+            "shipments",
+            "queue",
+            "history\"；空或未知回退 \"shipments"
+          ]
+        },
+        {
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "name": "Subtitle",
+          "type": "string"
+        },
+        {
+          "name": "Body",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "Footer",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "OnClose",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "name": "HelpDialog",
+      "ctor": "NewHelpDialog",
+      "optionsType": "B08HelpOptions",
+      "layer": "07 业务",
+      "description": "两栏帮助弹窗：左侧目录、右侧正文滚动、底部分页器。",
+      "fields": [
+        {
+          "name": "Pages",
+          "type": "[]HelpPage"
+        },
+        {
+          "name": "Page",
+          "type": "int"
+        },
+        {
+          "name": "OnPageChange",
+          "type": "func(page int)"
+        },
+        {
+          "name": "OnClose",
+          "type": "func()"
+        },
+        {
+          "name": "Compact",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "name": "CyTheme",
+      "ctor": "NewCyTheme",
+      "optionsType": "CyThemeOptions",
+      "layer": "01 基础",
+      "description": "全局主题对象：颜色令牌、字体与字号、断点与紧凑档位。",
+      "fields": [
+        {
+          "name": "Palette",
+          "type": "CyPalette"
+        },
+        {
+          "name": "FontRegular",
+          "type": "fyne.Resource"
+        },
+        {
+          "name": "FontBold",
+          "type": "fyne.Resource"
+        },
+        {
+          "name": "FontMono",
+          "type": "fyne.Resource"
+        },
+        {
+          "name": "BaseScale",
+          "type": "float32"
+        },
+        {
+          "name": "Compact",
+          "type": "bool"
+        },
+        {
+          "name": "Breakpoint",
+          "type": "Breakpoint"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "name": "CyIcon",
+      "ctor": "NewCyIcon",
+      "signature": "NewCyIcon(name string, size float32, c color.Color) *CyIcon",
+      "layer": "01 基础",
+      "description": "32 个内置 24×24 线性图标：可调整尺寸、线宽与颜色。",
+      "fields": []
+    },
+    {
+      "id": "C03",
+      "name": "CyKioskShell",
+      "ctor": "NewCyKioskShell",
+      "optionsType": "CyKioskShellOptions",
+      "layer": "02 布局",
+      "description": "应用根容器：顶栏、告警条占位、主内容区、叠层宿主与全屏登录层。",
+      "fields": [
+        {
+          "name": "TopBar",
+          "type": "*CyTopBar"
+        },
+        {
+          "name": "AlertBar",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "AlertVisible",
+          "type": "bool"
+        },
+        {
+          "name": "Content",
+          "type": "fyne.CanvasObject",
+          "enum": [
+            "B03",
+            "B04",
+            "B05",
+            "B06"
+          ]
+        },
+        {
+          "name": "OverlayHost",
+          "type": "*CyOverlayHost"
+        },
+        {
+          "name": "LoginLayer",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "ShowLogin",
+          "type": "bool"
+        },
+        {
+          "name": "PageScroll",
+          "type": "bool"
+        },
+        {
+          "name": "Padding",
+          "type": "CyInsets"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "name": "CyRatioGridLayout",
+      "ctor": "NewCyRatioGridLayout",
+      "optionsType": "CyRatioGridLayoutOptions",
+      "layer": "02 布局",
+      "description": "按权重分配列宽、按固定/权重/内容分配行高的加权网格。",
+      "fields": [
+        {
+          "name": "Columns",
+          "type": "[]float32"
+        },
+        {
+          "name": "Rows",
+          "type": "[]CyGridRow"
+        },
+        {
+          "name": "Gap",
+          "type": "float32"
+        },
+        {
+          "name": "Cells",
+          "type": "[]CyGridCell"
+        },
+        {
+          "name": "OnBreakpoint",
+          "type": "func(Breakpoint)"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "name": "CyCard",
+      "ctor": "NewCyCard",
+      "optionsType": "CyCardOptions",
+      "layer": "02 布局",
+      "description": "统一卡头、主体与可选底栏，支持强调、渐变与内部滚动。",
+      "fields": [
+        {
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "name": "Subtitle",
+          "type": "string"
+        },
+        {
+          "name": "Icon",
+          "type": "string"
+        },
+        {
+          "name": "HeaderTools",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "HeaderGradient",
+          "type": "bool"
+        },
+        {
+          "name": "Emphasized",
+          "type": "bool"
+        },
+        {
+          "name": "Body",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "Scrollable",
+          "type": "bool"
+        },
+        {
+          "name": "Footer",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "BodyMinHeight",
+          "type": "float32"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "name": "CyDivider",
+      "ctor": "NewCyDivider",
+      "signature": "NewCyDivider(vertical bool, thickness float32) *CyDivider",
+      "layer": "02 布局",
+      "description": "一维装饰分割线：横向/竖向与 1–2px 粗细。",
+      "fields": []
+    },
+    {
+      "id": "C07",
+      "name": "CyTopBar",
+      "ctor": "NewCyTopBar",
+      "optionsType": "CyTopBarOptions",
+      "layer": "03 导航",
+      "description": "应用顶部品牌区、时钟与操作按钮，支持自动运行/来源状态与导航角标。",
+      "fields": [
+        {
+          "name": "BrandLogo",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "BrandName",
+          "type": "string"
+        },
+        {
+          "name": "BrandSub",
+          "type": "string"
+        },
+        {
+          "name": "AutoRun",
+          "type": "bool"
+        },
+        {
+          "name": "LastAutoAt",
+          "type": "string"
+        },
+        {
+          "name": "SourceText",
+          "type": "string"
+        },
+        {
+          "name": "SourceTone",
+          "type": "string"
+        },
+        {
+          "name": "PrinterText",
+          "type": "string"
+        },
+        {
+          "name": "ClockText",
+          "type": "string"
+        },
+        {
+          "name": "ActiveView",
+          "type": "string"
+        },
+        {
+          "name": "NavBadge",
+          "type": "int"
+        },
+        {
+          "name": "ShowMeta",
+          "type": "bool"
+        },
+        {
+          "name": "OnAction",
+          "type": "func(key string)"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "name": "CyAutoStatusPill",
+      "ctor": "NewCyAutoStatusPill",
+      "optionsType": "CyAutoStatusPillOptions",
+      "layer": "03 导航",
+      "description": "展示手动/无人值守运行状态、最近自动推进时间与点击入口。",
+      "fields": [
+        {
+          "name": "Running",
+          "type": "bool"
+        },
+        {
+          "name": "LastAutoAt",
+          "type": "string"
+        },
+        {
+          "name": "PausedSubText",
+          "type": "string"
+        },
+        {
+          "name": "OnTapped",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "name": "CyStatusTag",
+      "ctor": "NewCyStatusTag",
+      "signature": "NewCyStatusTag(status string) *CyStatusTag",
+      "layer": "04 数据展示",
+      "description": "16 种业务状态标签，支持文案、色调与尺寸切换。",
+      "fields": []
+    },
+    {
+      "id": "C10",
+      "name": "CyStatTile",
+      "ctor": "NewCyStatTile",
+      "optionsType": "CyStatTileOptions",
+      "layer": "04 数据展示",
+      "description": "带图标与色调的统计数值磁贴，支持 SetValue 更新。",
+      "fields": [
+        {
+          "name": "Label",
+          "type": "string"
+        },
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "Tone",
+          "type": "string"
+        },
+        {
+          "name": "Icon",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "name": "CyProgressBar",
+      "ctor": "NewCyProgressBar",
+      "optionsType": "CyProgressBarOptions",
+      "layer": "04 数据展示",
+      "description": "支持主色/完成/警告/错误色调与 450ms 动画的进度条。",
+      "fields": [
+        {
+          "name": "Value",
+          "type": "float32"
+        },
+        {
+          "name": "Max",
+          "type": "float32"
+        },
+        {
+          "name": "Height",
+          "type": "float32"
+        },
+        {
+          "name": "Tone",
+          "type": "string"
+        },
+        {
+          "name": "TrackColor",
+          "type": "color.Color"
+        },
+        {
+          "name": "Animate",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "name": "CyDescriptionGrid",
+      "ctor": "NewCyDescriptionGrid",
+      "optionsType": "CyDescriptionGridOptions",
+      "layer": "04 数据展示",
+      "description": "按列权重排布的描述项网格，支持跨列与等宽数值样式。",
+      "fields": [
+        {
+          "name": "Columns",
+          "type": "int"
+        },
+        {
+          "name": "Items",
+          "type": "[]DescItem"
+        },
+        {
+          "name": "Style",
+          "type": "string"
+        },
+        {
+          "name": "Size",
+          "type": "string"
+        },
+        {
+          "name": "LabelTone",
+          "type": "color.Color"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "name": "CyDescriptionList",
+      "ctor": "NewCyDescriptionList",
+      "optionsType": "CyDescriptionListOptions",
+      "layer": "04 数据展示",
+      "description": "kv/boxed/summary/chip 多形态描述列表。",
+      "fields": [
+        {
+          "name": "Rows",
+          "type": "[]KVRow"
+        },
+        {
+          "name": "Variant",
+          "type": "string"
+        },
+        {
+          "name": "Dividers",
+          "type": "bool"
+        },
+        {
+          "name": "RowPadding",
+          "type": "float32"
+        },
+        {
+          "name": "LabelWidth",
+          "type": "float32"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "name": "CyEmpty",
+      "ctor": "NewCyEmpty",
+      "optionsType": "CyEmptyOptions",
+      "layer": "04 数据展示",
+      "description": "带图标、标题与描述的只读空状态占位。",
+      "fields": [
+        {
+          "name": "Icon",
+          "type": "string"
+        },
+        {
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "name": "Description",
+          "type": "string"
+        },
+        {
+          "name": "Compact",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "name": "CyAlert",
+      "ctor": "NewCyAlert",
+      "optionsType": "CyAlertOptions",
+      "layer": "04 数据展示",
+      "description": "info/ok/warn/error 多类型提示条，支持摘要与动作按钮。",
+      "fields": [
+        {
+          "name": "Type",
+          "type": "string"
+        },
+        {
+          "name": "Icon",
+          "type": "string"
+        },
+        {
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "name": "Description",
+          "type": "string"
+        },
+        {
+          "name": "Summary",
+          "type": "bool"
+        },
+        {
+          "name": "Actions",
+          "type": "[]AlertAction"
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "name": "CyDataTable",
+      "ctor": "NewCyDataTable",
+      "optionsType": "CyDataTableOptions",
+      "layer": "04 数据展示",
+      "description": "列宽加权分配的数据表格，支持高亮行、空态与长表告警。",
+      "fields": [
+        {
+          "name": "Columns",
+          "type": "[]TableColumn"
+        },
+        {
+          "name": "Rows",
+          "type": "[]TableRow"
+        },
+        {
+          "name": "OnRowTapped",
+          "type": "func(id string)"
+        },
+        {
+          "name": "Dense",
+          "type": "bool"
+        },
+        {
+          "name": "HeaderHeight",
+          "type": "float32"
+        },
+        {
+          "name": "RowMinHeight",
+          "type": "float32"
+        },
+        {
+          "name": "ShowHeader",
+          "type": "bool"
+        },
+        {
+          "name": "HighlightTopRow",
+          "type": "bool"
+        },
+        {
+          "name": "EmptyView",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "A11yLabel",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "name": "CyAvatar",
+      "ctor": "NewCyAvatar",
+      "optionsType": "CyAvatarOptions",
+      "layer": "04 数据展示",
+      "description": "文本首字或图标头像，支持尺寸与主/弱色调。",
+      "fields": [
+        {
+          "name": "Text",
+          "type": "string"
+        },
+        {
+          "name": "Icon",
+          "type": "string"
+        },
+        {
+          "name": "Size",
+          "type": "float32"
+        },
+        {
+          "name": "Tone",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "name": "CyQrCode",
+      "ctor": "NewCyQrCode",
+      "optionsType": "CyQrCodeOptions",
+      "layer": "04 数据展示",
+      "description": "确定性演示矩阵二维码，支持尺寸、颜色与点击回调。",
+      "fields": [
+        {
+          "name": "Matrix",
+          "type": "[][]bool"
+        },
+        {
+          "name": "Modules",
+          "type": "int"
+        },
+        {
+          "name": "Seed",
+          "type": "int64"
+        },
+        {
+          "name": "Size",
+          "type": "float32"
+        },
+        {
+          "name": "DarkColor",
+          "type": "color.Color"
+        },
+        {
+          "name": "LightColor",
+          "type": "color.Color"
+        },
+        {
+          "name": "OnTapped",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "name": "CyButton",
+      "ctor": "NewCyButton",
+      "optionsType": "CyButtonOptions",
+      "layer": "05 交互表单",
+      "description": "primary/ghost/danger 等七种按钮形态。",
+      "fields": [
+        {
+          "name": "Text",
+          "type": "string"
+        },
+        {
+          "name": "Icon",
+          "type": "string"
+        },
+        {
+          "name": "Kind",
+          "type": "string"
+        },
+        {
+          "name": "Size",
+          "type": "string"
+        },
+        {
+          "name": "Radius",
+          "type": "float32"
+        },
+        {
+          "name": "Disabled",
+          "type": "bool"
+        },
+        {
+          "name": "A11yLabel",
+          "type": "string"
+        },
+        {
+          "name": "OnTapped",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "name": "CyIconButton",
+      "ctor": "NewCyIconButton",
+      "optionsType": "CyIconButtonOptions",
+      "layer": "05 交互表单",
+      "description": "八种图标按钮样式，支持选中态、角标与禁用态。",
+      "fields": [
+        {
+          "name": "Icon",
+          "type": "string"
+        },
+        {
+          "name": "Kind",
+          "type": "string"
+        },
+        {
+          "name": "Size",
+          "type": "float32"
+        },
+        {
+          "name": "IconSize",
+          "type": "float32"
+        },
+        {
+          "name": "Selected",
+          "type": "bool"
+        },
+        {
+          "name": "Badge",
+          "type": "int"
+        },
+        {
+          "name": "Disabled",
+          "type": "bool"
+        },
+        {
+          "name": "A11yLabel",
+          "type": "string"
+        },
+        {
+          "name": "OnTapped",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "name": "CyChipGroup",
+      "ctor": "NewCyChipGroup",
+      "optionsType": "CyChipGroupOptions",
+      "layer": "05 交互表单",
+      "description": "单值互斥筛选芯片组，支持数量/高度/间距与可选样式。",
+      "fields": [
+        {
+          "name": "Options",
+          "type": "[]ChipOption"
+        },
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "Size",
+          "type": "string"
+        },
+        {
+          "name": "Height",
+          "type": "float32"
+        },
+        {
+          "name": "Gap",
+          "type": "float32"
+        },
+        {
+          "name": "Variant",
+          "type": "string"
+        },
+        {
+          "name": "Wrap",
+          "type": "bool"
+        },
+        {
+          "name": "OnChanged",
+          "type": "func(value string)"
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "name": "CySegmentedTabs",
+      "ctor": "NewCySegmentedTabs",
+      "optionsType": "CySegmentedTabsOptions",
+      "layer": "05 交互表单",
+      "description": "分段式互斥标签切换，支持 SetValue 与换行布局。",
+      "fields": [
+        {
+          "name": "Items",
+          "type": "[]TabItem"
+        },
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "MinHeight",
+          "type": "float32"
+        },
+        {
+          "name": "OnChanged",
+          "type": "func(value string)"
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "name": "CyOptionCardGroup",
+      "ctor": "NewCyOptionCardGroup",
+      "optionsType": "CyOptionCardGroupOptions",
+      "layer": "05 交互表单",
+      "description": "可跨列的选项卡片组，支持说明、禁用与选中标记。",
+      "fields": [
+        {
+          "name": "Items",
+          "type": "[]OptionCard"
+        },
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "Columns",
+          "type": "int"
+        },
+        {
+          "name": "Compact",
+          "type": "bool"
+        },
+        {
+          "name": "OnChanged",
+          "type": "func(value string)"
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "name": "CyOptionButtonGroup",
+      "ctor": "NewCyOptionButtonGroup",
+      "optionsType": "CyOptionButtonGroupOptions",
+      "layer": "05 交互表单",
+      "description": "支持图标与多列等宽排布的选项按钮组。",
+      "fields": [
+        {
+          "name": "Options",
+          "type": "[]OptionItem"
+        },
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "Columns",
+          "type": "int"
+        },
+        {
+          "name": "MinHeight",
+          "type": "float32"
+        },
+        {
+          "name": "Gap",
+          "type": "float32"
+        },
+        {
+          "name": "OnChanged",
+          "type": "func(value string)"
+        }
+      ]
+    },
+    {
+      "id": "C25",
+      "name": "CyInput",
+      "ctor": "NewCyInput",
+      "optionsType": "CyInputOptions",
+      "layer": "05 交互表单",
+      "description": "带标签、帮助、错误与校验函数的输入框，实现 CyField。",
+      "fields": [
+        {
+          "name": "Key",
+          "type": "string"
+        },
+        {
+          "name": "Label",
+          "type": "string"
+        },
+        {
+          "name": "Required",
+          "type": "bool"
+        },
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "Placeholder",
+          "type": "string"
+        },
+        {
+          "name": "Kind",
+          "type": "string",
+          "enum": [
+            "text",
+            "password",
+            "number"
+          ]
+        },
+        {
+          "name": "PrefixIcon",
+          "type": "string"
+        },
+        {
+          "name": "Help",
+          "type": "string"
+        },
+        {
+          "name": "Error",
+          "type": "string"
+        },
+        {
+          "name": "Disabled",
+          "type": "bool"
+        },
+        {
+          "name": "MinHeight",
+          "type": "float32"
+        },
+        {
+          "name": "Radius",
+          "type": "float32"
+        },
+        {
+          "name": "ValidateFn",
+          "type": "func(value string) error"
+        },
+        {
+          "name": "OnChanged",
+          "type": "func(value string)"
+        },
+        {
+          "name": "OnSubmitted",
+          "type": "func(value string)"
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "name": "CySelect",
+      "ctor": "NewCySelect",
+      "optionsType": "CySelectOptions",
+      "layer": "05 交互表单",
+      "description": "带占位与字段错误态的下拉选择，实现 CyField。",
+      "fields": [
+        {
+          "name": "Key",
+          "type": "string"
+        },
+        {
+          "name": "Label",
+          "type": "string"
+        },
+        {
+          "name": "Options",
+          "type": "[]SelectOption"
+        },
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "Placeholder",
+          "type": "string"
+        },
+        {
+          "name": "Disabled",
+          "type": "bool"
+        },
+        {
+          "name": "MinHeight",
+          "type": "float32"
+        },
+        {
+          "name": "OnChanged",
+          "type": "func(value string)"
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "name": "CySwitch",
+      "ctor": "NewCySwitch",
+      "optionsType": "CySwitchOptions",
+      "layer": "05 交互表单",
+      "description": "可带动画的开关控件，支持 SetChecked 与字段错误态。",
+      "fields": [
+        {
+          "name": "Key",
+          "type": "string"
+        },
+        {
+          "name": "Checked",
+          "type": "bool"
+        },
+        {
+          "name": "Label",
+          "type": "string"
+        },
+        {
+          "name": "TrackWidth",
+          "type": "float32"
+        },
+        {
+          "name": "TrackHeight",
+          "type": "float32"
+        },
+        {
+          "name": "Animate",
+          "type": "bool"
+        },
+        {
+          "name": "Disabled",
+          "type": "bool"
+        },
+        {
+          "name": "OnChanged",
+          "type": "func(checked bool)"
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "name": "CyDateTrigger",
+      "ctor": "NewCyDateTrigger",
+      "optionsType": "CyDateTriggerOptions",
+      "layer": "05 交互表单",
+      "description": "显示日期值的触发器，支持 sm/md/xs 尺寸与点击打开日历。",
+      "fields": [
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "Placeholder",
+          "type": "string"
+        },
+        {
+          "name": "Size",
+          "type": "string"
+        },
+        {
+          "name": "Width",
+          "type": "float32"
+        },
+        {
+          "name": "OnTapped",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "name": "CyForm",
+      "ctor": "NewCyForm",
+      "optionsType": "CyFormOptions",
+      "layer": "05 交互表单",
+      "description": "基于跨列网格的表单容器，支持字段校验汇总与动作栏。",
+      "fields": [
+        {
+          "name": "Fields",
+          "type": "[]FormField"
+        },
+        {
+          "name": "Columns",
+          "type": "int"
+        },
+        {
+          "name": "ColumnGap",
+          "type": "float32"
+        },
+        {
+          "name": "RowGap",
+          "type": "float32"
+        },
+        {
+          "name": "Actions",
+          "type": "[]fyne.CanvasObject"
+        },
+        {
+          "name": "ActionsAlign",
+          "type": "string",
+          "enum": [
+            "start",
+            "end",
+            "between"
+          ]
+        },
+        {
+          "name": "Padding",
+          "type": "[4]float32"
+        },
+        {
+          "name": "ShowErrorSummary",
+          "type": "bool"
+        },
+        {
+          "name": "OnSubmit",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "name": "CyOverlayHost",
+      "ctor": "NewCyOverlayHost",
+      "optionsType": "CyOverlayHostOptions",
+      "layer": "06 反馈弹层",
+      "description": "按 Z 序管理页面弹层与遮罩，支持按 ID 移除与遮罩回调。",
+      "fields": [
+        {
+          "name": "MaxWidthRatio",
+          "type": "float32"
+        },
+        {
+          "name": "MaxHeightRatio",
+          "type": "float32"
+        }
+      ]
+    },
+    {
+      "id": "C31",
+      "name": "CyDialog",
+      "ctor": "NewCyDialog",
+      "optionsType": "CyDialogOptions",
+      "layer": "06 反馈弹层",
+      "description": "带头部渐变、主体滚动与页脚操作区的通用弹窗。",
+      "fields": [
+        {
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "name": "Subtitle",
+          "type": "string"
+        },
+        {
+          "name": "Width",
+          "type": "float32"
+        },
+        {
+          "name": "Height",
+          "type": "float32"
+        },
+        {
+          "name": "MaxHeightRatio",
+          "type": "float32"
+        },
+        {
+          "name": "HeaderGradient",
+          "type": "bool"
+        },
+        {
+          "name": "ShowHeader",
+          "type": "bool"
+        },
+        {
+          "name": "ShowClose",
+          "type": "bool"
+        },
+        {
+          "name": "CloseEnabled",
+          "type": "bool"
+        },
+        {
+          "name": "MaskClosable",
+          "type": "bool"
+        },
+        {
+          "name": "Body",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "BodyScroll",
+          "type": "bool"
+        },
+        {
+          "name": "BodyPadding",
+          "type": "[4]float32"
+        },
+        {
+          "name": "Footer",
+          "type": "fyne.CanvasObject"
+        },
+        {
+          "name": "FooterAlign",
+          "type": "string",
+          "enum": [
+            "end",
+            "between"
+          ]
+        },
+        {
+          "name": "OnClose",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C32",
+      "name": "CyConfirmDialog",
+      "ctor": "NewCyConfirmDialog",
+      "optionsType": "CyConfirmDialogOptions",
+      "layer": "06 反馈弹层",
+      "description": "危险/主色/成功确认弹窗，支持说明、信息行与双按钮。",
+      "fields": [
+        {
+          "name": "Icon",
+          "type": "string"
+        },
+        {
+          "name": "IconTone",
+          "type": "string"
+        },
+        {
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "name": "Intro",
+          "type": "string"
+        },
+        {
+          "name": "IntroTone",
+          "type": "string"
+        },
+        {
+          "name": "Message",
+          "type": "string"
+        },
+        {
+          "name": "Rows",
+          "type": "[]KVRow"
+        },
+        {
+          "name": "Tip",
+          "type": "string"
+        },
+        {
+          "name": "TipTone",
+          "type": "string"
+        },
+        {
+          "name": "ConfirmText",
+          "type": "string"
+        },
+        {
+          "name": "ConfirmKind",
+          "type": "string"
+        },
+        {
+          "name": "ShowConfirm",
+          "type": "bool"
+        },
+        {
+          "name": "CancelText",
+          "type": "string"
+        },
+        {
+          "name": "Width",
+          "type": "float32"
+        },
+        {
+          "name": "Padding",
+          "type": "float32"
+        },
+        {
+          "name": "MaxDescHeight",
+          "type": "float32"
+        },
+        {
+          "name": "MaskClosable",
+          "type": "bool"
+        },
+        {
+          "name": "OnConfirm",
+          "type": "func()"
+        },
+        {
+          "name": "OnCancel",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C33",
+      "name": "CyChoiceDialog",
+      "ctor": "NewCyChoiceDialog",
+      "optionsType": "CyChoiceOptions",
+      "layer": "06 反馈弹层",
+      "description": "单选选项弹窗，支持图标、选项描述与当前选中标记。",
+      "fields": [
+        {
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "name": "Description",
+          "type": "string"
+        },
+        {
+          "name": "Icon",
+          "type": "string"
+        },
+        {
+          "name": "Options",
+          "type": "[]ChoiceOption"
+        },
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "Width",
+          "type": "float32"
+        },
+        {
+          "name": "Padding",
+          "type": "float32"
+        },
+        {
+          "name": "OnPick",
+          "type": "func(value string)"
+        },
+        {
+          "name": "OnClose",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C34",
+      "name": "CyCalendarPicker",
+      "ctor": "NewCyCalendarPicker",
+      "optionsType": "CyCalendarOptions",
+      "layer": "06 反馈弹层",
+      "description": "周一起始的月历选择器，支持跨月切换、今天/清空与已选状态。",
+      "fields": [
+        {
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "name": "Subtitle",
+          "type": "string"
+        },
+        {
+          "name": "Value",
+          "type": "string"
+        },
+        {
+          "name": "Today",
+          "type": "string"
+        },
+        {
+          "name": "Clearable",
+          "type": "bool"
+        },
+        {
+          "name": "Width",
+          "type": "float32"
+        },
+        {
+          "name": "OnSelect",
+          "type": "func(date string)"
+        },
+        {
+          "name": "OnClear",
+          "type": "func()"
+        },
+        {
+          "name": "OnClose",
+          "type": "func()"
+        }
+      ]
+    },
+    {
+      "id": "C35",
+      "name": "CyToastHost",
+      "ctor": "NewCyToastHost",
+      "optionsType": "CyToastHostOptions",
+      "layer": "06 反馈弹层",
+      "description": "右上角堆叠 Message Toast，支持类型、时长、操作按钮。",
+      "fields": [
+        {
+          "name": "Width",
+          "type": "float32"
+        },
+        {
+          "name": "Top",
+          "type": "float32"
+        },
+        {
+          "name": "Right",
+          "type": "float32"
+        },
+        {
+          "name": "Gap",
+          "type": "float32"
+        },
+        {
+          "name": "DefaultDuration",
+          "type": "int"
+        },
+        {
+          "name": "ActionDuration",
+          "type": "int"
+        },
+        {
+          "name": "MaxVisible",
+          "type": "int"
+        }
+      ]
+    }
+  ]
+}

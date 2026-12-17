@@ -1,0 +1,1743 @@
+{
+  "B01LoginOptions": {
+    "id": "B01",
+    "name": "LoginView",
+    "ctor": "NewLoginView",
+    "fields": [
+      {
+        "name": "OnDemoLogin",
+        "type": "func()",
+        "comment": "// 「直接进入」点击 → 控制器 doLogin(\"demo\")"
+      },
+      {
+        "name": "OnQrTapped",
+        "type": "func()",
+        "comment": "// 二维码点击 → 控制器弹 info Toast"
+      },
+      {
+        "name": "Logo",
+        "type": "fyne.Resource",
+        "comment": "// logo.svg；nil/不可用时回退 C02 \"printer\" 30×30 primary"
+      },
+      {
+        "name": "Compact",
+        "type": "bool",
+        "comment": "// 断点紧凑态（面板 430 且 ≤94vw 自适应；文案不缩减）"
+      },
+      {
+        "name": "HideDemoEntry",
+        "type": "bool",
+        "comment": "// 默认 false 显示演示入口；正式环境传 true 隐藏（不改变结构）"
+      }
+    ]
+  },
+  "B02SelfCheckOptions": {
+    "id": "B02",
+    "name": "SelfCheckDialog",
+    "ctor": "NewSelfCheckDialog",
+    "fields": [
+      {
+        "name": "Force",
+        "type": "bool",
+        "comment": "// true=首次强制态"
+      },
+      {
+        "name": "Items",
+        "type": "[]CheckItem",
+        "comment": "// 固定 5 项"
+      },
+      {
+        "name": "Summary",
+        "type": "string",
+        "comment": "// 汇总 C15 文案（空则不显示）"
+      },
+      {
+        "name": "SummaryTone",
+        "type": "string",
+        "comment": "// \"success\" | \"warn\" | \"error\"（空默认 success）"
+      },
+      {
+        "name": "ReceiverConfig",
+        "type": "fyne.CanvasObject",
+        "comment": "// 右栏运行配置块"
+      },
+      {
+        "name": "OnRecheck",
+        "type": "func()",
+        "comment": ""
+      },
+      {
+        "name": "OnComplete",
+        "type": "func()",
+        "comment": ""
+      },
+      {
+        "name": "OnClose",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "B03TasksOptions": {
+    "id": "B03",
+    "name": "TasksView",
+    "ctor": "NewTasksView",
+    "fields": [
+      {
+        "name": "CurrentCard",
+        "type": "*CyCard",
+        "comment": "// A 当前正在执行（左列 Row0）"
+      },
+      {
+        "name": "ReceivedCard",
+        "type": "*CyCard",
+        "comment": "// B 已接收发货任务（左列 Row1）"
+      },
+      {
+        "name": "QueueCard",
+        "type": "*CyCard",
+        "comment": "// C 即将执行的打印队列（中列，跨满整列）"
+      },
+      {
+        "name": "StatsCard",
+        "type": "*CyCard",
+        "comment": "// D 统计信息（右列 Row0，按内容高）"
+      },
+      {
+        "name": "HistoryCard",
+        "type": "*CyCard",
+        "comment": "// E 已完成 / 已拦截（右列 Row1）"
+      },
+      {
+        "name": "Compact",
+        "type": "bool",
+        "comment": "// ≤1400 断点：Gap 9、首行高 242"
+      }
+    ]
+  },
+  "B04DeviceOptions": {
+    "id": "B04",
+    "name": "DeviceView",
+    "ctor": "NewDeviceView",
+    "fields": [
+      {
+        "name": "BannerCard",
+        "type": "*CyCard",
+        "comment": "// Row0 跨两列：当前识别设备横幅卡（隐藏卡头）"
+      },
+      {
+        "name": "SummaryCard",
+        "type": "*CyCard",
+        "comment": "// Row1 左列第 1 卡：设备状态摘要"
+      },
+      {
+        "name": "IdentityCard",
+        "type": "*CyCard",
+        "comment": "// Row1 左列第 2 卡：设备身份信息"
+      },
+      {
+        "name": "CupsCard",
+        "type": "*CyCard",
+        "comment": "// Row1 左列第 3 卡：CUPS 打印队列"
+      },
+      {
+        "name": "SysInfoCard",
+        "type": "*CyCard",
+        "comment": "// Row1 右列：当前系统信息（7 分区）"
+      }
+    ]
+  },
+  "B05SettingsOptions": {
+    "id": "B05",
+    "name": "SettingsView",
+    "ctor": "NewSettingsView",
+    "fields": [
+      {
+        "name": "DefaultPrinterCard",
+        "type": "*CyCard",
+        "comment": "// 左列 1：默认打印机设备"
+      },
+      {
+        "name": "RuntimeCard",
+        "type": "*CyCard",
+        "comment": "// 左列 2：运行与接收配置"
+      },
+      {
+        "name": "PaperCard",
+        "type": "*CyCard",
+        "comment": "// 中列：打印机与纸张配置"
+      },
+      {
+        "name": "UserCard",
+        "type": "*CyCard",
+        "comment": "// 右列 1：当前登录用户（按内容高）"
+      },
+      {
+        "name": "FormCard",
+        "type": "*CyCard",
+        "comment": "// 右列 2：打印任务数据获取接口（占余量）"
+      },
+      {
+        "name": "Compact",
+        "type": "bool",
+        "comment": "// ≤1400 列宽比与间距"
+      }
+    ]
+  },
+  "B06LogsOptions": {
+    "id": "B06",
+    "name": "LogsView",
+    "ctor": "NewLogsView",
+    "fields": [
+      {
+        "name": "LogsCard",
+        "type": "*CyCard",
+        "comment": ""
+      }
+    ]
+  },
+  "B07DetailOptions": {
+    "id": "B07",
+    "name": "DetailDialog",
+    "ctor": "NewDetailDialog",
+    "fields": [
+      {
+        "name": "Src",
+        "type": "string",
+        "comment": "// \"shipments\" | \"queue\" | \"history\"；空或未知回退 \"shipments\""
+      },
+      {
+        "name": "Title",
+        "type": "string",
+        "comment": "// 空则按 Src 取默认标题"
+      },
+      {
+        "name": "Subtitle",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Body",
+        "type": "fyne.CanvasObject",
+        "comment": "// 4 分区内容（由控制器用 C12 + C16 装配）"
+      },
+      {
+        "name": "Footer",
+        "type": "fyne.CanvasObject",
+        "comment": "// 动作组 +「关闭」ghost（由控制器按来源装配）"
+      },
+      {
+        "name": "OnClose",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "B08HelpOptions": {
+    "id": "B08",
+    "name": "HelpDialog",
+    "ctor": "NewHelpDialog",
+    "fields": [
+      {
+        "name": "Pages",
+        "type": "[]HelpPage",
+        "comment": ""
+      },
+      {
+        "name": "Page",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "OnPageChange",
+        "type": "func(page int)",
+        "comment": ""
+      },
+      {
+        "name": "OnClose",
+        "type": "func()",
+        "comment": ""
+      },
+      {
+        "name": "Compact",
+        "type": "bool",
+        "comment": ""
+      }
+    ]
+  },
+  "CyAlertOptions": {
+    "id": "C15",
+    "name": "CyAlert",
+    "ctor": "NewCyAlert",
+    "fields": [
+      {
+        "name": "Type",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Icon",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Title",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Summary",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Actions",
+        "type": "[]AlertAction",
+        "comment": ""
+      }
+    ]
+  },
+  "CyAutoStatusPillOptions": {
+    "id": "C08",
+    "name": "CyAutoStatusPill",
+    "ctor": "NewCyAutoStatusPill",
+    "fields": [
+      {
+        "name": "Running",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "LastAutoAt",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "PausedSubText",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "OnTapped",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyAvatarOptions": {
+    "id": "C17",
+    "name": "CyAvatar",
+    "ctor": "NewCyAvatar",
+    "fields": [
+      {
+        "name": "Text",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Icon",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Size",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Tone",
+        "type": "string",
+        "comment": ""
+      }
+    ]
+  },
+  "CyButtonOptions": {
+    "id": "C19",
+    "name": "CyButton",
+    "ctor": "NewCyButton",
+    "fields": [
+      {
+        "name": "Text",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Icon",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Kind",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Size",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Radius",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Disabled",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "A11yLabel",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "OnTapped",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyCalendarOptions": {
+    "id": "C34",
+    "name": "CyCalendarPicker",
+    "ctor": "NewCyCalendarPicker",
+    "fields": [
+      {
+        "name": "Title",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Subtitle",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Today",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Clearable",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Width",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "OnSelect",
+        "type": "func(date string)",
+        "comment": ""
+      },
+      {
+        "name": "OnClear",
+        "type": "func()",
+        "comment": ""
+      },
+      {
+        "name": "OnClose",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyCardOptions": {
+    "id": "C05",
+    "name": "CyCard",
+    "ctor": "NewCyCard",
+    "fields": [
+      {
+        "name": "Title",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Subtitle",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Icon",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "HeaderTools",
+        "type": "fyne.CanvasObject",
+        "comment": ""
+      },
+      {
+        "name": "HeaderGradient",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Emphasized",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Body",
+        "type": "fyne.CanvasObject",
+        "comment": ""
+      },
+      {
+        "name": "Scrollable",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Footer",
+        "type": "fyne.CanvasObject",
+        "comment": ""
+      },
+      {
+        "name": "BodyMinHeight",
+        "type": "float32",
+        "comment": ""
+      }
+    ]
+  },
+  "CyChipGroupOptions": {
+    "id": "C21",
+    "name": "CyChipGroup",
+    "ctor": "NewCyChipGroup",
+    "fields": [
+      {
+        "name": "Options",
+        "type": "[]ChipOption",
+        "comment": ""
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Size",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Height",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Gap",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Variant",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Wrap",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "OnChanged",
+        "type": "func(value string)",
+        "comment": ""
+      }
+    ]
+  },
+  "CyChoiceOptions": {
+    "id": "C33",
+    "name": "CyChoiceDialog",
+    "ctor": "NewCyChoiceDialog",
+    "fields": [
+      {
+        "name": "Title",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Icon",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Options",
+        "type": "[]ChoiceOption",
+        "comment": ""
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Width",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Padding",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "OnPick",
+        "type": "func(value string)",
+        "comment": ""
+      },
+      {
+        "name": "OnClose",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyConfirmDialogOptions": {
+    "id": "C32",
+    "name": "CyConfirmDialog",
+    "ctor": "NewCyConfirmDialog",
+    "fields": [
+      {
+        "name": "Icon",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "IconTone",
+        "type": "string",
+        "comment": "// danger / primary / success（只接受三值，不设 \"err\" 别名）"
+      },
+      {
+        "name": "Title",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Intro",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "IntroTone",
+        "type": "string",
+        "comment": "// default / danger / success"
+      },
+      {
+        "name": "Message",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Rows",
+        "type": "[]KVRow",
+        "comment": ""
+      },
+      {
+        "name": "Tip",
+        "type": "string",
+        "comment": "// 单 Tip；多条提示由控制器合并"
+      },
+      {
+        "name": "TipTone",
+        "type": "string",
+        "comment": "// info / warn"
+      },
+      {
+        "name": "ConfirmText",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "ConfirmKind",
+        "type": "string",
+        "comment": "// primary / danger"
+      },
+      {
+        "name": "ShowConfirm",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "CancelText",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Width",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Padding",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "MaxDescHeight",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "MaskClosable",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "OnConfirm",
+        "type": "func()",
+        "comment": ""
+      },
+      {
+        "name": "OnCancel",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyDataTableOptions": {
+    "id": "C16",
+    "name": "CyDataTable",
+    "ctor": "NewCyDataTable",
+    "fields": [
+      {
+        "name": "Columns",
+        "type": "[]TableColumn",
+        "comment": ""
+      },
+      {
+        "name": "Rows",
+        "type": "[]TableRow",
+        "comment": ""
+      },
+      {
+        "name": "OnRowTapped",
+        "type": "func(id string)",
+        "comment": ""
+      },
+      {
+        "name": "Dense",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "HeaderHeight",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "RowMinHeight",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "ShowHeader",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "HighlightTopRow",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "EmptyView",
+        "type": "fyne.CanvasObject",
+        "comment": ""
+      },
+      {
+        "name": "A11yLabel",
+        "type": "string",
+        "comment": ""
+      }
+    ]
+  },
+  "CyDateTriggerOptions": {
+    "id": "C28",
+    "name": "CyDateTrigger",
+    "ctor": "NewCyDateTrigger",
+    "fields": [
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Placeholder",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Size",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Width",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "OnTapped",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyDescriptionGridOptions": {
+    "id": "C12",
+    "name": "CyDescriptionGrid",
+    "ctor": "NewCyDescriptionGrid",
+    "fields": [
+      {
+        "name": "Columns",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "Items",
+        "type": "[]DescItem",
+        "comment": ""
+      },
+      {
+        "name": "Style",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Size",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "LabelTone",
+        "type": "color.Color",
+        "comment": ""
+      }
+    ]
+  },
+  "CyDescriptionListOptions": {
+    "id": "C13",
+    "name": "CyDescriptionList",
+    "ctor": "NewCyDescriptionList",
+    "fields": [
+      {
+        "name": "Rows",
+        "type": "[]KVRow",
+        "comment": ""
+      },
+      {
+        "name": "Variant",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Dividers",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "RowPadding",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "LabelWidth",
+        "type": "float32",
+        "comment": ""
+      }
+    ]
+  },
+  "CyDialogOptions": {
+    "id": "C31",
+    "name": "CyDialog",
+    "ctor": "NewCyDialog",
+    "fields": [
+      {
+        "name": "Title",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Subtitle",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Width",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Height",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "MaxHeightRatio",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "HeaderGradient",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "ShowHeader",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "ShowClose",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "CloseEnabled",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "MaskClosable",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Body",
+        "type": "fyne.CanvasObject",
+        "comment": ""
+      },
+      {
+        "name": "BodyScroll",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "BodyPadding",
+        "type": "[4]float32",
+        "comment": "// 上/右/下/左"
+      },
+      {
+        "name": "Footer",
+        "type": "fyne.CanvasObject",
+        "comment": ""
+      },
+      {
+        "name": "FooterAlign",
+        "type": "string",
+        "comment": "// \"end\" | \"between\""
+      },
+      {
+        "name": "OnClose",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyEmptyOptions": {
+    "id": "C14",
+    "name": "CyEmpty",
+    "ctor": "NewCyEmpty",
+    "fields": [
+      {
+        "name": "Icon",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Title",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Description",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Compact",
+        "type": "bool",
+        "comment": ""
+      }
+    ]
+  },
+  "CyFormOptions": {
+    "id": "C29",
+    "name": "CyForm",
+    "ctor": "NewCyForm",
+    "fields": [
+      {
+        "name": "Fields",
+        "type": "[]FormField",
+        "comment": ""
+      },
+      {
+        "name": "Columns",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "ColumnGap",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "RowGap",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Actions",
+        "type": "[]fyne.CanvasObject",
+        "comment": ""
+      },
+      {
+        "name": "ActionsAlign",
+        "type": "string",
+        "comment": "// \"start\" | \"end\" | \"between\""
+      },
+      {
+        "name": "Padding",
+        "type": "[4]float32",
+        "comment": ""
+      },
+      {
+        "name": "ShowErrorSummary",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "OnSubmit",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyIconButtonOptions": {
+    "id": "C20",
+    "name": "CyIconButton",
+    "ctor": "NewCyIconButton",
+    "fields": [
+      {
+        "name": "Icon",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Kind",
+        "type": "string",
+        "comment": "// plain / blue / red / green / task / help / reprint / logout（8 值）"
+      },
+      {
+        "name": "Size",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "IconSize",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Selected",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Badge",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "Disabled",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "A11yLabel",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "OnTapped",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyInputOptions": {
+    "id": "C25",
+    "name": "CyInput",
+    "ctor": "NewCyInput",
+    "fields": [
+      {
+        "name": "Key",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Label",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Required",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Placeholder",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Kind",
+        "type": "string",
+        "comment": "// \"text\" | \"password\" | \"number\""
+      },
+      {
+        "name": "PrefixIcon",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Help",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Error",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Disabled",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "MinHeight",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Radius",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "ValidateFn",
+        "type": "func(value string) error",
+        "comment": ""
+      },
+      {
+        "name": "OnChanged",
+        "type": "func(value string)",
+        "comment": ""
+      },
+      {
+        "name": "OnSubmitted",
+        "type": "func(value string)",
+        "comment": ""
+      }
+    ]
+  },
+  "CyKioskShellOptions": {
+    "id": "C03",
+    "name": "CyKioskShell",
+    "ctor": "NewCyKioskShell",
+    "fields": [
+      {
+        "name": "TopBar",
+        "type": "*CyTopBar",
+        "comment": "// C07（必需）"
+      },
+      {
+        "name": "AlertBar",
+        "type": "fyne.CanvasObject",
+        "comment": "// C15，可空"
+      },
+      {
+        "name": "AlertVisible",
+        "type": "bool",
+        "comment": "// 控制告警条占位（默认 false）"
+      },
+      {
+        "name": "Content",
+        "type": "fyne.CanvasObject",
+        "comment": "// B03|B04|B05|B06"
+      },
+      {
+        "name": "OverlayHost",
+        "type": "*CyOverlayHost",
+        "comment": "// C30"
+      },
+      {
+        "name": "LoginLayer",
+        "type": "fyne.CanvasObject",
+        "comment": "// B01，可空"
+      },
+      {
+        "name": "ShowLogin",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "PageScroll",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Padding",
+        "type": "CyInsets",
+        "comment": "// Wide 12/14/14/14；Compact 9/10/10/10（由调用方传入）"
+      }
+    ]
+  },
+  "CyOptionButtonGroupOptions": {
+    "id": "C24",
+    "name": "CyOptionButtonGroup",
+    "ctor": "NewCyOptionButtonGroup",
+    "fields": [
+      {
+        "name": "Options",
+        "type": "[]OptionItem",
+        "comment": ""
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Columns",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "MinHeight",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Gap",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "OnChanged",
+        "type": "func(value string)",
+        "comment": ""
+      }
+    ]
+  },
+  "CyOptionCardGroupOptions": {
+    "id": "C23",
+    "name": "CyOptionCardGroup",
+    "ctor": "NewCyOptionCardGroup",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "[]OptionCard",
+        "comment": ""
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Columns",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "Compact",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "OnChanged",
+        "type": "func(value string)",
+        "comment": ""
+      }
+    ]
+  },
+  "CyOverlayHostOptions": {
+    "id": "C30",
+    "name": "CyOverlayHost",
+    "ctor": "NewCyOverlayHost",
+    "fields": [
+      {
+        "name": "MaxWidthRatio",
+        "type": "float32",
+        "comment": "// 零值回退 0.94；合法范围 0.5–1.0"
+      },
+      {
+        "name": "MaxHeightRatio",
+        "type": "float32",
+        "comment": "// 零值回退 0.94；合法范围 0.5–1.0"
+      }
+    ]
+  },
+  "CyProgressBarOptions": {
+    "id": "C11",
+    "name": "CyProgressBar",
+    "ctor": "NewCyProgressBar",
+    "fields": [
+      {
+        "name": "Value",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Max",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Height",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Tone",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "TrackColor",
+        "type": "color.Color",
+        "comment": ""
+      },
+      {
+        "name": "Animate",
+        "type": "bool",
+        "comment": ""
+      }
+    ]
+  },
+  "CyQrCodeOptions": {
+    "id": "C18",
+    "name": "CyQrCode",
+    "ctor": "NewCyQrCode",
+    "fields": [
+      {
+        "name": "Matrix",
+        "type": "[][]bool",
+        "comment": ""
+      },
+      {
+        "name": "Modules",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "Seed",
+        "type": "int64",
+        "comment": ""
+      },
+      {
+        "name": "Size",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "DarkColor",
+        "type": "color.Color",
+        "comment": ""
+      },
+      {
+        "name": "LightColor",
+        "type": "color.Color",
+        "comment": ""
+      },
+      {
+        "name": "OnTapped",
+        "type": "func()",
+        "comment": ""
+      }
+    ]
+  },
+  "CyRatioGridLayoutOptions": {
+    "id": "C04",
+    "name": "CyRatioGridLayout",
+    "ctor": "NewCyRatioGridLayout",
+    "fields": [
+      {
+        "name": "Columns",
+        "type": "[]float32",
+        "comment": ""
+      },
+      {
+        "name": "Rows",
+        "type": "[]CyGridRow",
+        "comment": ""
+      },
+      {
+        "name": "Gap",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Cells",
+        "type": "[]CyGridCell",
+        "comment": ""
+      },
+      {
+        "name": "OnBreakpoint",
+        "type": "func(Breakpoint)",
+        "comment": ""
+      }
+    ]
+  },
+  "CySegmentedTabsOptions": {
+    "id": "C22",
+    "name": "CySegmentedTabs",
+    "ctor": "NewCySegmentedTabs",
+    "fields": [
+      {
+        "name": "Items",
+        "type": "[]TabItem",
+        "comment": ""
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "MinHeight",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "OnChanged",
+        "type": "func(value string)",
+        "comment": ""
+      }
+    ]
+  },
+  "CySelectOptions": {
+    "id": "C26",
+    "name": "CySelect",
+    "ctor": "NewCySelect",
+    "fields": [
+      {
+        "name": "Key",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Label",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Options",
+        "type": "[]SelectOption",
+        "comment": ""
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Placeholder",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Disabled",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "MinHeight",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "OnChanged",
+        "type": "func(value string)",
+        "comment": ""
+      }
+    ]
+  },
+  "CyStatTileOptions": {
+    "id": "C10",
+    "name": "CyStatTile",
+    "ctor": "NewCyStatTile",
+    "fields": [
+      {
+        "name": "Label",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Value",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Tone",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Icon",
+        "type": "string",
+        "comment": ""
+      }
+    ]
+  },
+  "CySwitchOptions": {
+    "id": "C27",
+    "name": "CySwitch",
+    "ctor": "NewCySwitch",
+    "fields": [
+      {
+        "name": "Key",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "Checked",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Label",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "TrackWidth",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "TrackHeight",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Animate",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Disabled",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "OnChanged",
+        "type": "func(checked bool)",
+        "comment": ""
+      }
+    ]
+  },
+  "CyThemeOptions": {
+    "id": "C01",
+    "name": "CyTheme",
+    "ctor": "NewCyTheme",
+    "fields": [
+      {
+        "name": "Palette",
+        "type": "CyPalette",
+        "comment": ""
+      },
+      {
+        "name": "FontRegular",
+        "type": "fyne.Resource",
+        "comment": ""
+      },
+      {
+        "name": "FontBold",
+        "type": "fyne.Resource",
+        "comment": ""
+      },
+      {
+        "name": "FontMono",
+        "type": "fyne.Resource",
+        "comment": ""
+      },
+      {
+        "name": "BaseScale",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Compact",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "Breakpoint",
+        "type": "Breakpoint",
+        "comment": ""
+      }
+    ]
+  },
+  "CyToastHostOptions": {
+    "id": "C35",
+    "name": "CyToastHost",
+    "ctor": "NewCyToastHost",
+    "fields": [
+      {
+        "name": "Width",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Top",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Right",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "Gap",
+        "type": "float32",
+        "comment": ""
+      },
+      {
+        "name": "DefaultDuration",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "ActionDuration",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "MaxVisible",
+        "type": "int",
+        "comment": ""
+      }
+    ]
+  },
+  "CyTopBarOptions": {
+    "id": "C07",
+    "name": "CyTopBar",
+    "ctor": "NewCyTopBar",
+    "fields": [
+      {
+        "name": "BrandLogo",
+        "type": "fyne.CanvasObject",
+        "comment": ""
+      },
+      {
+        "name": "BrandName",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "BrandSub",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "AutoRun",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "LastAutoAt",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "SourceText",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "SourceTone",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "PrinterText",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "ClockText",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "ActiveView",
+        "type": "string",
+        "comment": ""
+      },
+      {
+        "name": "NavBadge",
+        "type": "int",
+        "comment": ""
+      },
+      {
+        "name": "ShowMeta",
+        "type": "bool",
+        "comment": ""
+      },
+      {
+        "name": "OnAction",
+        "type": "func(key string)",
+        "comment": ""
+      }
+    ]
+  },
+  "pos:C02": {
+    "id": "C02",
+    "name": "CyIcon",
+    "ctor": "NewCyIcon",
+    "signature": "NewCyIcon(name string, size float32, c color.Color) *CyIcon",
+    "fields": []
+  },
+  "pos:C06": {
+    "id": "C06",
+    "name": "CyDivider",
+    "ctor": "NewCyDivider",
+    "signature": "NewCyDivider(vertical bool, thickness float32) *CyDivider",
+    "fields": []
+  },
+  "pos:C09": {
+    "id": "C09",
+    "name": "CyStatusTag",
+    "ctor": "NewCyStatusTag",
+    "signature": "NewCyStatusTag(status string) *CyStatusTag",
+    "fields": []
+  }
+}
