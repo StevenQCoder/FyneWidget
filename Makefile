@@ -1,7 +1,7 @@
 GO ?= go
 PKG := ./...
 
-.PHONY: fmt fmt-check vet test check build-example run preview build-preview clean docs-gen docs-check
+.PHONY: fmt fmt-check vet test check preview build-preview clean docs-gen docs-check
 
 fmt:
 	$(GO) fmt $(PKG)
@@ -18,13 +18,7 @@ test:
 # 提交前完整校验
 check: fmt-check vet test
 
-build-example:
-	$(GO) build -o bin/showcase ./examples/showcase
-
-run:
-	$(GO) run ./examples/showcase
-
-# ui 新组件库预览（01-basic / 02-layout）
+# ui 组件库预览（全 43 组件）
 preview:
 	$(GO) run ./examples/preview
 
