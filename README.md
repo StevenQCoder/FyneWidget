@@ -150,6 +150,8 @@ make run            # 直接运行全组件演示程序
 - [架构与目录组织](docs/architecture.md)
 - [组件 API 手册](docs/components.md)
 - [扩展规范与检查清单](docs/extension-guide.md)
+- [文档总导航（含 Fyne v2 组件文档基线）](docs/README.md)
+- [Fyne v2 组件文档总览（`fyne-components/`）](fyne-components/README.md)
 
 ## 版本与兼容性
 

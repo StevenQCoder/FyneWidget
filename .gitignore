@@ -14,3 +14,7 @@ go.work.sum
 .idea/
 .vscode/
 .DS_Store
+
+# Python 工具缓存（fyne-components/_tools）
+__pycache__/
+*.pyc

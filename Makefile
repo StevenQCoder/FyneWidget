@@ -1,7 +1,7 @@
 GO ?= go
 PKG := ./...
 
-.PHONY: fmt fmt-check vet test check build-example run clean
+.PHONY: fmt fmt-check vet test check build-example run clean docs-gen docs-check
 
 fmt:
 	$(GO) fmt $(PKG)
@@ -26,3 +26,10 @@ run:
 
 clean:
 	rm -rf bin
+
+# fyne-components 组件文档生成与自检（依赖仓库根或 docs/ 下的规格书）
+docs-gen:
+	cd fyne-components && python3 _tools/gen.py
+
+docs-check:
+	cd fyne-components && python3 _tools/check.py
