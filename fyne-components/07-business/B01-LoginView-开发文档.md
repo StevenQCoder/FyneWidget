@@ -29,6 +29,7 @@
 <包根>/                     # 包名 ui（规格附录 A）；包路径（如 internal/ui）待仓库初始化确认【待确认】
 ├── b01_login_view.go    # B01 实现：`LoginView`（B01）、`B01LoginOptions`、深色背景与面板三段布局、C02/C06/C18/C19 装配
 ├── b01_login_view_test.go  # B01 测试：TC-B01-xx + 可选黄金截图
+├── ui/b01_login_view_renderer.go  # 可选拆分：渲染器与 panel/brand/body/method/qr/tip/footer 绘制（主文件过长拆分）
 └── …（同包其余组件文件见 00-文档规范与模板 §2）
 ```
 
@@ -36,6 +37,7 @@
 |---|---|---|
 | `ui/b01_login_view.go` | 是 | `LoginView`（B01）、`B01LoginOptions`、深色背景与面板三段布局、C02/C06/C18/C19 装配 |
 | `ui/b01_login_view_test.go` | 是 | §8 测试用例的自动化实现；触摸命中与状态变化用测试驱动事件 |
+| `ui/b01_login_view_renderer.go` | 按需 | 可选拆分：渲染器与 panel/brand/body/method/qr/tip/footer 绘制（主文件过长拆分） |
 
 > 包内共享基元（`cySurface`、`cyTextBlock`、`cyModalSurface`、`cyRow` 等，规格 §7.2 R1）放同包独立文件，文件名实现阶段确定【待确认】。本组件不得另起包名、不得拆到子包；不得直接引用页面/控制器包。
 

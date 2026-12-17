@@ -92,6 +92,7 @@ DATA = [
         demo='`index.html` 72–105 行（`header.kiosk-bar`）；`styles.css` 29–80 行、686–704 行紧凑规则；`app.js` `renderAutoStatus`、`renderFoot`',
         complexity='中（7+1 类控件装配、状态分段更新、角标溢出）',
         file_note='`CyTopBar`、`CyTopBarOptions`、品牌区/摘要/按钮组布局与 `OnAction` 分发',
+        extra_files=[('ui/cy_top_bar_renderer.go', '可选拆分：渲染器与顶栏布局（主文件过长拆分）')],
     ),
 
     dict(

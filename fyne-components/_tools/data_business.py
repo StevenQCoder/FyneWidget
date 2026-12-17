@@ -113,6 +113,7 @@ func NewB01LoginView(o B01LoginOptions) *B01LoginView''',
         demo='`index.html` 48–66 行登录层；`app.js` `doLogin`；`styles.css` `.login-*` 段',
         complexity='中（全屏渐变背景 + 三段面板 + 子组件装配）',
         file_note='`LoginView`（B01）、`B01LoginOptions`、深色背景与面板三段布局、C02/C06/C18/C19 装配',
+        extra_files=[('ui/b01_login_view_renderer.go', '可选拆分：渲染器与 panel/brand/body/method/qr/tip/footer 绘制（主文件过长拆分）')],
     ),
 
     dict(
@@ -255,6 +256,7 @@ func NewB02SelfCheckDialog(o B02SelfCheckOptions) *B02SelfCheckDialog''',
         demo='`app.js` `openSelfCheck` / `runSelfCheck` / `renderCheckFoot` / `finishSelfCheck`；`styles.css` `.dlg-check` / `.check-list` / `.check-item` 等',
         complexity='高（C31 变体 + 左右两栏 + 强制/非强制双态流转 + 右栏配置联动）',
         file_note='`SelfCheckDialog`（B02）、`B02SelfCheckOptions`、`CheckItem`、两栏布局、C31 配置映射（双态 Footer 切换）',
+        extra_files=[('ui/b02_self_check_dialog_renderer.go', '可选拆分：渲染器与 body/left/list/checkrow 绘制（主文件过长拆分）')],
     ),
 
     dict(

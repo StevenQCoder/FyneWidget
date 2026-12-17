@@ -27,6 +27,7 @@
 <包根>/                     # 包名 ui（规格附录 A）；包路径（如 internal/ui）待仓库初始化确认【待确认】
 ├── cy_top_bar.go        # C07 实现：`CyTopBar`、`CyTopBarOptions`、品牌区/摘要/按钮组布局与 `OnAction` 分发
 ├── cy_top_bar_test.go   # C07 测试：TC-C07-xx + 可选黄金截图
+├── ui/cy_top_bar_renderer.go  # 可选拆分：渲染器与顶栏布局（主文件过长拆分）
 └── …（同包其余组件文件见 00-文档规范与模板 §2）
 ```
 
@@ -34,6 +35,7 @@
 |---|---|---|
 | `ui/cy_top_bar.go` | 是 | `CyTopBar`、`CyTopBarOptions`、品牌区/摘要/按钮组布局与 `OnAction` 分发 |
 | `ui/cy_top_bar_test.go` | 是 | §8 测试用例的自动化实现；触摸命中与状态变化用测试驱动事件 |
+| `ui/cy_top_bar_renderer.go` | 按需 | 可选拆分：渲染器与顶栏布局（主文件过长拆分） |
 
 > 包内共享基元（`cySurface`、`cyTextBlock`、`cyModalSurface`、`cyRow` 等，规格 §7.2 R1）放同包独立文件，文件名实现阶段确定【待确认】。本组件不得另起包名、不得拆到子包；不得直接引用页面/控制器包。
 

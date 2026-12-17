@@ -200,6 +200,7 @@ host.Show(ui.OverlayLayer{ID: "self-check", Z: ui.ZCheckDetail, Mask: true, Mask
         demo='`styles.css` `.dlg` / `.dlg-head` / `.dlg-body` / `.dlg-foot` / `.dlg-check` / `.dlg-help` / `.dlg-close`；`index.html` 自检、详情、帮助弹层容器',
         complexity='高（三段式框架布局 + 固定/自适应高度 + 强制关闭态）',
         file_note='`CyDialog`、`CyDialogOptions`、`cyDialogFrame`（三段布局）、`cyDialogSurface`（吞点击底板）、头部渐变与关闭按钮、`CloseEnabled` 控制',
+        extra_files=[('ui/cy_dialog_renderer.go', '可选拆分：渲染器、frame/surface/header/footer 与关闭按钮（主文件过长拆分）')],
     ),
 
     dict(
@@ -311,6 +312,7 @@ notice := ui.NewCyConfirmDialog(ui.CyConfirmOptions{
         demo='`styles.css` `.modal` / `.modal-icon` / `.auto-op` / `.rc-list` / `.rc-tip` / `.modal-actions`；`app.js` `openBlockModal` / `openReprintModal` / `openAutoConfirm` / `forcePause` / `openLogoutModal` / `showLinkAlert`',
         complexity='高（多形态配置 + 富文本 + 清单 + 滚动约束）',
         file_note='`CyConfirmDialog`、`CyConfirmOptions`、`cyModalSurface`（宽度/内边距/堆叠布局/描述区滚动）、图标块/Intro/Message/Rows/Tip 绘制、富文本解析、按钮编排',
+        extra_files=[('ui/cy_confirm_dialog_renderer.go', '可选拆分：渲染器与 body/icon/vstack/panel/rows/actions 绘制（主文件过长拆分）')],
     ),
 
     dict(
@@ -500,6 +502,7 @@ notice := ui.NewCyConfirmDialog(ui.CyConfirmOptions{
         demo='`styles.css` `.dp` / `.dp-head` / `.dp-nav` / `.dp-week` / `.dp-grid` / `.dp-day` / `.dp-day.today` / `.dp-day.sel` / `.dp-day.other` / `.dp-day.today.sel`；`app.js` `openDatePicker` / `renderCalendar` / `dpPrev` / `dpNext` / `pickDay`',
         complexity='高（42 格日历计算 + 多态格子绘制 + 月份导航 + 三按钮底栏）',
         file_note='`CyCalendarPicker`、`CyCalendarOptions`、`cyCalendar` 容器、`cyDayCell`（多态自绘 + Tappable）、`cyNavBtn`、42 格计算与月份导航、`SetView/Refresh`',
+        extra_files=[('ui/cy_calendar_picker_renderer.go', '可选拆分：渲染器、cyDayCell/cyNavBtn/cyCalCloseBtn 绘制（主文件过长拆分）')],
     ),
 
     dict(
@@ -605,6 +608,7 @@ toastHost.Show(ui.Toast{
         demo='`styles.css` `.toast` / `.toast-stack` / `.toast-title` / `.toast-desc` / `.toast-action` / `.toast-close` / `.toast-success|error|warn|info`；`app.js` `toast()` 与各业务调用点',
         complexity='高（宿主锚定布局 + 多卡片增删 + 定时器主线程回投 + 富文本）',
         file_note='`CyToastHost`、`CyToastHostOptions`、`Toast`、`ToastAction`、`cyToast` 卡片绘制（色条/图标/富文本/操作/关闭）、`cyTopRightLayout`、定时器与 `RunOnMain` 增删',
-        extra_files=[('cy_toast_render.go', '可选拆分：`Toast.Desc` 富文本 `{b}/{code}/{br}` 解析与绘制')],
+        extra_files=[('cy_toast_render.go', '可选拆分：`Toast.Desc` 富文本 `{b}/{code}/{br}` 解析与绘制'),
+                     ('ui/cy_toast_host_renderer.go', '可选拆分：渲染器与 Toast 卡片/关闭按钮绘制（主文件过长拆分）')],
     ),
 ]

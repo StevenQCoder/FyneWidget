@@ -338,6 +338,7 @@ grid := ui.NewCyDescriptionGrid(ui.CyDescriptionGridOptions{
         demo='`app.js` `renderDeviceSummary`（937 行）、`detailHTML` 的 `boxed` 清单（C32 Rows 同源）、`renderCurrent` 的 `.cur-meta`',
         complexity='中（四种变体 + 行内 Trailing + MinSize）',
         file_note='`CyDescriptionList`、四种变体绘制、`SetRows`',
+        extra_files=[('ui/cy_description_list_renderer.go', '可选拆分：渲染器与四种变体行绘制（主文件过长拆分）')],
     ),
 
     dict(
@@ -470,6 +471,7 @@ grid := ui.NewCyDescriptionGrid(ui.CyDescriptionGridOptions{
         demo='`index.html` 107–108 行 `#addrAlert`；`app.js` `renderAddrAlert`（378 行）/ `renderSettingsCheck`；`styles.css` 171–186 行',
         complexity='中（富文本解析、按类型配色、动作区排版）',
         file_note='`CyAlert`、`CyAlertOptions`、富文本标记解析与 Type 配色、`SetAlert`',
+        extra_files=[('ui/cy_alert_renderer.go', '可选拆分：渲染器与告警条绘制（主文件过长拆分）')],
     ),
 
     dict(
@@ -558,6 +560,7 @@ grid := ui.NewCyDescriptionGrid(ui.CyDescriptionGridOptions{
         demo='`index.html` 各表容器；`app.js` `renderShipments`/`renderQueue`/`renderHistory`/`renderDevice`（CUPS）/`detailHTML`/`renderQueryResult`/`renderOpLogs`；`styles.css` 221–236 行 `.tbl`',
         complexity='高（自绘表头 + 滚动 + 行命中 + 列宽算法 + 富单元格）',
         file_note='`CyDataTable`、`CyDataTableOptions`、列宽算法、`cyTableRow`（`Tappable`）、表头/滚动/空态',
+        extra_files=[('ui/cy_data_table_renderer.go', '可选拆分：渲染器、cyTableRow/cyTableBody 与单元格绘制（主文件过长拆分）')],
     ),
 
     dict(
