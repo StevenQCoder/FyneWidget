@@ -15,7 +15,7 @@
 ```
 C01 CyTheme ──(全局令牌/字体/断点)──► 全部组件
 C02 CyIcon  ──(图标资源)────────────► C07/C20/C25/C26/C28/C34 等
-共享基元 cy_primitives.go / cy_span_grid.go / cfg_block.go ──► 各容器/弹层/B02/B05
+共享基元 cy_primitives.go / cy_span_grid.go / cy_cfg_block.go ──► 各容器/弹层/B02/B05
 C04 CyRatioGridLayout ──► C03/C29/B03/B04/B05（网格装配）
 C05 CyCard ──► B01–B06（业务页卡）
 C30 CyOverlayHost ──► C31/C32/C33/C34/C35（弹层承载）
@@ -24,7 +24,7 @@ C 层 ──► B 层（B01–B08 按规格 §6 蓝图装配 C 组件）
 
 **关键结论**：
 1. `C01 CyTheme` 是唯一全局底座（颜色/字体/字号/断点令牌），其余组件均通过 `TokenColor` / `CyTheme` 取令牌，无硬编码色值。
-2. 共享基元（`cy_primitives.go`、`cy_span_grid.go`、`cfg_block.go`）被多个组件复用，**无重复实现**。
+2. 共享基元（`cy_primitives.go`、`cy_span_grid.go`、`cy_cfg_block.go`）被多个组件复用，**无重复实现**。
 3. B 层只装配 C 层，不反向依赖；组件层不接后端、不读写全局状态。
 4. 无循环依赖，依赖为严格分层 DAG。
 

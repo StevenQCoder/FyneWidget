@@ -27,8 +27,8 @@ enabled: true
 
 - 全部组件落在仓库根 `ui/` 同一包，不另起包名、不拆子包、不直接 import 页面/控制器/业务包。
 - 文件命名：C 组件 `ui/cy_<snake>.go` + `ui/cy_<snake>_test.go`；B 层 `ui/b0x_<snake>.go` + `ui/b0x_<snake>_test.go`；与各开发文档 §2 一致。可选拆分文件仅限开发文档 §2 列明者；Widget 类组件统一嵌入 `widget.BaseWidget` 并实现 `CreateRenderer`。
-- 共享基元（禁止复制粘贴多套实现）：`ui/cy_primitives.go`（`cySurface`、`cyTextBlock`、`cyModalSurface`、`cyRow` 等）、`ui/cy_span_grid.go`（`cySpanGridLayout`）、`ui/cfg_block.go`（`newCfgBlock`，B02/B05 共用）。
-- 资源：`ui/assets.go` 以 `//go:embed` 嵌入 `ui/assets/icons/`（32 个 24×24 SVG，默认线宽 1.8）与 `ui/assets/fonts/`（Noto Sans SC Regular/Bold + Mono 子集，附 OFL 许可文件）；未知图标名回退 `info` 并记调试日志；不得回退到不可控系统字体。
+- 共享基元（禁止复制粘贴多套实现）：`ui/cy_primitives.go`（`cySurface`、`cyTextBlock`、`cyModalSurface`、`cyRow` 等）、`ui/cy_span_grid.go`（`cySpanGridLayout`）、`ui/cy_cfg_block.go`（`newCfgBlock`，B02/B05 共用）、`ui/cy_cfg_block_renderer.go`（子部件 `cfgSectionTitle`/`cfgPushPanel`/`cfgNote`）。
+- 资源：`ui/cy_assets.go` 以 `//go:embed` 嵌入 `ui/assets/icons/`（32 个 24×24 SVG，默认线宽 1.8）与 `ui/assets/fonts/`（Noto Sans SC Regular/Bold + Mono 子集，附 OFL 许可文件）；未知图标名回退 `info` 并记调试日志；不得回退到不可控系统字体。
 - 依赖边界：严格按各开发文档 §3 的允许/禁止依赖清单；禁止依赖业务包、页面、控制器、全局 store；不得反向依赖上层组件。
 
 ### 2.2 接口契约

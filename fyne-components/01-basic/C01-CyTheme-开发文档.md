@@ -27,7 +27,7 @@
 <包根>/                     # 包名 ui（规格附录 A）；包路径（如 internal/ui）待仓库初始化确认【待确认】
 ├── cy_theme.go          # C01 实现：`CyTheme`、`CyThemeOptions`、`CyPalette`；实现 `fyne.Theme`
 ├── cy_theme_test.go     # C01 测试：TC-C01-xx + 可选黄金截图
-├── ui/theme_tokens.go（建议）  # `DefaultCyPalette()` 与 `ThemeColorName → 令牌` 映射表（§1.3）；文件名实现阶段确定【待确认】
+├── ui/cy_theme_tokens.go（建议）  # `DefaultCyPalette()` 与 `ThemeColorName → 令牌` 映射表（§1.3）；文件名实现阶段确定【待确认】
 └── …（同包其余组件文件见 00-文档规范与模板 §2）
 ```
 
@@ -35,7 +35,7 @@
 |---|---|---|
 | `ui/cy_theme.go` | 是 | `CyTheme`、`CyThemeOptions`、`CyPalette`；实现 `fyne.Theme` |
 | `ui/cy_theme_test.go` | 是 | §8 测试用例的自动化实现；触摸命中与状态变化用测试驱动事件 |
-| `ui/theme_tokens.go（建议）` | 按需 | `DefaultCyPalette()` 与 `ThemeColorName → 令牌` 映射表（§1.3）；文件名实现阶段确定【待确认】 |
+| `ui/cy_theme_tokens.go（建议）` | 按需 | `DefaultCyPalette()` 与 `ThemeColorName → 令牌` 映射表（§1.3）；文件名实现阶段确定【待确认】 |
 
 > 包内共享基元（`cySurface`、`cyTextBlock`、`cyModalSurface`、`cyRow` 等，规格 §7.2 R1）放同包独立文件，文件名实现阶段确定【待确认】。本组件不得另起包名、不得拆到子包；不得直接引用页面/控制器包。
 
@@ -60,7 +60,7 @@ func (t *CyTheme) SetCompact(compact bool) // 由控制器在 C04.OnBreakpoint �
 - 参数契约：字段名、类型、默认值与取值范围见[使用说明 §5.1](./C01-CyTheme-使用说明.md)（同源规格 §5 参数表）；实现不得增删字段或改默认值。
 - 枚举取值：以字符串字面量表达（如 `"primary"`、`"mini"`、`"danger"`），只接受参数表「可选值/范围」列出的值；越界输入按默认值处理并记调试日志，不 panic。
 - 线程与生命周期：构造与所有 `Set*`/`Refresh` 只在主线程调用（后台结果经 `fyne.CurrentApp().Driver().RunOnMain` 回投，规格 §1.2）；组件不自行创建长期 goroutine。
-- `CyTheme` 必须满足 `var _ fyne.Theme = (*CyTheme)(nil)`；令牌常量表放同包 `theme_tokens.go`（建议，见 §2）。
+- `CyTheme` 必须满足 `var _ fyne.Theme = (*CyTheme)(nil)`；令牌常量表放同包 `cy_theme_tokens.go`（建议，见 §2）。
 
 ## 5. 状态与交互逻辑
 

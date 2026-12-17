@@ -171,7 +171,7 @@ Fyne 中无 CSS 媒体查询，由 `C04 CyRatioGridLayout` 及 `C01 CyTheme` 在
 - 分层：**基础**（C01–C02）→ **布局**（C03–C06）→ **导航**（C07–C08）→ **数据展示**（C09–C18）→ **交互与表单**（C19–C29）→ **反馈与弹层**（C30–C35）→ **业务复合**（B01–B08，第 6 章）。
 - 所有属性禁用中文/拼音命名，采用 Element Plus 语义的英文驼峰（如 `Kind`≈`type`、`Size`≈`size`、`Disabled`≈`disabled`、`Value`≈`v-model`、`OnTapped`≈`@click`、`OnChanged`≈`@change`）。
 - 对应 Element Plus 的「推演原则」：① 先取语义等价组件；② Element Plus 无独立组件时由 `el-button/el-radio-group/el-dialog` 等组合推演；③ 元器件严格按 Fyne 可实现字段落表，不照搬 CSS 虚拟属性。
-- 包与模块（2026-12-17 确认，TBD-02）：模块 `github.com/triwin/TriwinFyneWidget`，43 个组件统一落仓库根 `ui/` 包（导入路径 `github.com/triwin/TriwinFyneWidget/ui`，包名 `ui`）；共享基元固定为 `ui/cy_primitives.go`、`ui/cy_span_grid.go`、`ui/cfg_block.go`；资源由 `ui/assets.go` 以 `//go:embed` 嵌入 `ui/assets/icons/`（32 个 24×24 SVG，默认线宽 1.8）与 `ui/assets/fonts/`（Noto Sans SC Regular/Bold + Mono 子集，附 OFL 许可文件）。存量 `widget/*` 与 `theme` 为 v0.x 资产，保持不动、不与 `ui` 混用。
+- 包与模块（2026-12-17 确认，TBD-02）：模块 `github.com/triwin/TriwinFyneWidget`，43 个组件统一落仓库根 `ui/` 包（导入路径 `github.com/triwin/TriwinFyneWidget/ui`，包名 `ui`）；共享基元固定为 `ui/cy_primitives.go`、`ui/cy_span_grid.go`、`ui/cy_cfg_block.go`；资源由 `ui/cy_assets.go` 以 `//go:embed` 嵌入 `ui/assets/icons/`（32 个 24×24 SVG，默认线宽 1.8）与 `ui/assets/fonts/`（Noto Sans SC Regular/Bold + Mono 子集，附 OFL 许可文件）。存量 `widget/*` 与 `theme` 为 v0.x 资产，保持不动、不与 `ui` 混用。
 - 接口写法统一（TBD-01）：构造统一 `NewCy<Name>(o Cy<Name>Options) *Cy<Name>`，示例统一 `ui.New…(ui.Cy…Options{…})`；规格 §5 旧简写（如 `cy.NewCard(cy.CardOptions{…})`、`ProgressOpts`）按附录 A 写法归一，仅统一命名与参数位置，不新增能力。
 
 ---
@@ -2077,7 +2077,7 @@ B06 LogsView
 | 编号 | 事项 | 最终确认结论（2026-12-17） |
 |---|---|---|
 | Q1 | 真实后端接入（HTTP 拉取/推送、CUPS/IPP、企业微信 OAuth）不在本期 | 组件层不接后端，仅通过构造参数/回调注入数据与动作；本期以 mock 数据同构演示；接口协议另立文档，组件只依赖 §2.2 数据模型 |
-| Q2 | 字体子集范围与开源合规 | 采用 Noto Sans SC Regular/Bold + Mono 子集（`ui/assets/fonts/`），附 OFL 许可文件随包分发（`ui/assets.go` 嵌入）；发布前法务复核 OFL 文本 |
+| Q2 | 字体子集范围与开源合规 | 采用 Noto Sans SC Regular/Bold + Mono 子集（`ui/assets/fonts/`），附 OFL 许可文件随包分发（`ui/cy_assets.go` 嵌入）；发布前法务复核 OFL 文本 |
 | Q3 | 日志/历史数据规模与分页策略 | 表格只告警不截断（超过 100 行记录告警并全量渲染）；分页另立需求（C36 候选） |
 | Q4 | 目标工控机 OpenGL 能力与实测帧率 | 以 1920×1080 与 1366×768 下交互/滚动平均 ≥30fps 为验收基线；设备到货即执行 M0 spike 实测，不足时放宽采样间隔（需产品确认） |
 | Q5 | 是否新增更小分辨率断点（如 1280×720） | 不新增断点，沿用 1400/1500 两界与 Compact/Medium/Wide 三档 |

@@ -18,13 +18,13 @@ GLOBAL = [
     ('TBD-02', 'Go 包路径（如 `internal/ui` 或 `pkg/ui`）与模块名；共享基元文件名',
      '确认。模块为 `github.com/triwin/TriwinFyneWidget`，43 组件统一落在仓库根 `ui/` 包（导入路径 '
      '`github.com/triwin/TriwinFyneWidget/ui`，包名 `ui`）；共享基元文件固定为 `ui/cy_primitives.go`、'
-     '`ui/cy_span_grid.go`、`ui/cfg_block.go`；现有 `widget/*` 与 `theme` 为 v0.x 存量，保持不动、不与 `ui` 混用。'),
+     '`ui/cy_span_grid.go`、`ui/cy_cfg_block.go`；现有 `widget/*` 与 `theme` 为 v0.x 存量，保持不动、不与 `ui` 混用。'),
     ('TBD-03', '规格 §5 提到但附录 A 未冻结的方法签名（`SetTitle`、`SetState`、`SetValue`、`SetRows` 等）',
      '确认。全部按 §9.3 组件清单中给出的签名冻结并在规格附录 A 补录；无 setter 组件（C14、C18、C20、C21、'
      'C23、C24、C32、C33）不新增 setter，统一由控制器重建实例或调用 `Refresh()`。'),
     ('TBD-04', '图标资源（32 个 SVG）与字体的 `go:embed` 文件组织、字体子集范围（规格 Q2）',
      '确认。图标放 `ui/assets/icons/`（32 个 24×24 SVG、默认线宽 1.8），字体放 `ui/assets/fonts/`'
-     '（Noto Sans SC Regular/Bold + Mono 子集，附 OFL 许可文件），由 `ui/assets.go` 以 `//go:embed` 嵌入，'
+     '（Noto Sans SC Regular/Bold + Mono 子集，附 OFL 许可文件），由 `ui/cy_assets.go` 以 `//go:embed` 嵌入，'
      '不拆子包；未知图标名回退 `info` 并记调试日志。'),
     ('TBD-05', 'B 层 8 个复合视图的对外 Go 接口（构造函数名/选项字段/回调命名）',
      '确认。B01–B08 以各开发文档 §4 的建议签名（构造、Options、回调）为冻结基线，唯一调整：'
@@ -48,9 +48,9 @@ AUTO = [
      '确认以各开发文档 §4 的建议签名为冻结基线（B01 增加 `HideDemoEntry bool`），规格附录 A 补录后即视为冻结。'),
     ('CONF-AUTO-04', 'Go 包路径、模块名与共享基元文件名',
      '确认见 TBD-02：仓库根 `ui/` 包（`github.com/triwin/TriwinFyneWidget/ui`），共享基元文件 '
-     '`ui/cy_primitives.go`、`ui/cy_span_grid.go`、`ui/cfg_block.go`。'),
+     '`ui/cy_primitives.go`、`ui/cy_span_grid.go`、`ui/cy_cfg_block.go`。'),
     ('CONF-AUTO-05', '图标/字体资源嵌入与未知图标回退',
-     '确认见 TBD-04 与 C02：`ui/assets.go` + `ui/assets/icons/` + `ui/assets/fonts/`；未知图标名回退 `info` 并记调试日志。'),
+     '确认见 TBD-04 与 C02：`ui/cy_assets.go` + `ui/assets/icons/` + `ui/assets/fonts/`；未知图标名回退 `info` 并记调试日志。'),
     ('CONF-AUTO-06', '规格书原件缺失',
      '已关闭：`FyneV2-组件需求规格说明书.md`（v1.0，2026-12-17）已补回仓库根；`gen.py` 按仓库根探测规格书成功，'
      '`gen.py` 与 `check.py`（含链接可达性）已通过。'),
@@ -62,7 +62,7 @@ CONFIRMED = {
         '冻结 `SetCompact(compact bool)` 为主题方法，由控制器在 C04 `OnBreakpoint` 回调中调用；补录附录 A。',
     ],
     'C02': [
-        '`go:embed` 组织见 TBD-04；图标固定 32 个 24×24 SVG、默认线宽 1.8，全部由 `ui/assets.go` 嵌入。',
+        '`go:embed` 组织见 TBD-04；图标固定 32 个 24×24 SVG、默认线宽 1.8，全部由 `ui/cy_assets.go` 嵌入。',
         '表外图标名统一回退 `info` 并输出调试日志，不渲染空白。',
     ],
     'C03': [
@@ -248,7 +248,7 @@ CONFIRMED = {
     'B05': [
         '采用开发文档 §4 建议签名（`B05SettingsOptions`、`NewB05SettingsView`）。',
         '纸张卡「联数类型」取 C24 `Columns:3, MinHeight:44`（3 列×2 行）；不支持 6 列并排，不扩展 C24 上限。',
-        '`CfgBlock` 共享构造落 `ui/cfg_block.go`（`newCfgBlock`），由 B02 与 B05 的控制器装配处共同调用。',
+        '`CfgBlock` 共享构造落 `ui/cy_cfg_block.go`（`newCfgBlock`），由 B02 与 B05 的控制器装配处共同调用。',
         '默认打印机设备卡按 C12 `Columns:2` 自动换行 3 行（2 列×3 行），与 DEMO 视觉走查确认。',
     ],
     'B06': [

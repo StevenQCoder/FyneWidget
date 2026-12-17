@@ -43,7 +43,7 @@ a.Settings().SetTheme(theme)''',
         ],
         allow='`fyne.io/fyne/v2`（`Theme`、`ThemeVariant`、`ThemeColorName`、`ThemeSizeName`、`TextStyle`、`Resource`）；标准库 `image/color`、`embed`',
         deny='任何业务包（controller / store / service）、任何具体 Cy 组件（主题不反向依赖组件）、网络与文件 I/O',
-        api_note='`CyTheme` 必须满足 `var _ fyne.Theme = (*CyTheme)(nil)`；令牌常量表放同包 `theme_tokens.go`（建议，见 §2）。',
+        api_note='`CyTheme` 必须满足 `var _ fyne.Theme = (*CyTheme)(nil)`；令牌常量表放同包 `cy_theme_tokens.go`（建议，见 §2）。',
         state=[
             '主题对象构造后按只读使用；`Color/Font/Size/Icon` 不得返回 nil（未知 ColorName 返回稳定中性色，未知字体回退到 `FontRegular`）。',
             '宽屏档位由外部控制器在 `C04.OnBreakpoint` 回调中切换；主题本身不监听窗口事件。',
@@ -76,7 +76,7 @@ a.Settings().SetTheme(theme)''',
         demo='`styles.css :root` 1–16 行、断点 270/274/687/705/856/892 行',
         complexity='低（令牌映射完整性 + 字体嵌入）',
         file_note='`CyTheme`、`CyThemeOptions`、`CyPalette`；实现 `fyne.Theme`',
-        extra_files=[('ui/theme_tokens.go（建议）', '`DefaultCyPalette()` 与 `ThemeColorName → 令牌` 映射表（§1.3）；文件名实现阶段确定【待确认】')],
+        extra_files=[('ui/cy_theme_tokens.go（建议）', '`DefaultCyPalette()` 与 `ThemeColorName → 令牌` 映射表（§1.3）；文件名实现阶段确定【待确认】')],
     ),
 
     dict(
