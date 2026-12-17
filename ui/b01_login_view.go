@@ -40,8 +40,6 @@ const (
 	b01LogoFallbackSize float32 = 30
 	b01LogoMarginBottom float32 = 9
 
-	b01TitleText         = "创盈云枢 · 云印控制台"
-	b01SubText           = `Ubuntu · 15.6" 触摸终端 · 企业微信身份认证`
 	b01TitleSize float32 = 19
 	b01SubSize   float32 = 12
 	b01SubGap    float32 = 5
@@ -51,8 +49,6 @@ const (
 	b01BodyPadBottom float32 = 18
 
 	// 登录方式行（.login-method：gap 8；icon 19 primary；文字 15 粗；徽标 11 粗）。
-	b01MethodText             = "企业微信扫码登录"
-	b01BadgeText              = "唯一登录方式"
 	b01MethodIconSize float32 = 19
 	b01MethodTextSize float32 = 15
 	b01MethodGap      float32 = 8
@@ -71,35 +67,28 @@ const (
 	b01QrMarginTop    float32 = 14
 	b01QrMarginBottom float32 = 11
 	b01QrInset        float32 = b01QrPad + b01QrBorderW
-	b01QrA11yLabel            = "企业微信登录二维码"
 
 	// 提示行（.login-qr-tip：gap 6；icon 15 primary；文字 12.5 text2）。
-	b01TipText             = "请打开企业微信「扫一扫」，扫描上方二维码完成身份认证"
 	b01TipIconSize float32 = 15
 	b01TipTextSize float32 = 12.5
 	b01TipGap      float32 = 6
 
 	// 说明（.login-note：margin-top 9；11.5 text3）。
-	b01NoteText             = "本终端仅支持企业微信扫码登录，不提供账号密码等其他登录方式。"
 	b01NoteTextSize float32 = 11.5
 	b01NoteGapTop   float32 = 9
 
 	// 演示入口分隔线（.login-divider：margin 14/0/11；gap 10；11.5 粗 text3；左右 C06）。
-	b01DividerText              = "DEMO 演示"
 	b01DividerTextSize  float32 = 11.5
 	b01DividerGap       float32 = 10
 	b01DividerMarginTop float32 = 14
 	b01DividerMarginBot float32 = 11
 
 	// 主按钮（.login-demo：通栏；C19 lg primary play — 高 54）。
-	b01DemoText = "直接进入"
 	// 演示说明（.login-demo-tip：margin-top 8；11.5 text3）。
-	b01DemoTipText             = "演示环境可跳过扫码，直接进入单屏控制台"
 	b01DemoTipTextSize float32 = 11.5
 	b01DemoTipGap      float32 = 8
 
 	// 底栏（.login-foot：padding 10/20；surface2；上边 1px border；11 text3）。
-	b01FooterText             = "创盈云枢 · 打印管理终端 | 未登录状态下不可查看任务与设备数据"
 	b01FooterTextSize float32 = 11
 	b01FooterPadV     float32 = 10
 	b01FooterPadH     float32 = 20
@@ -407,10 +396,10 @@ func b01LogoUsable(res fyne.Resource) bool {
 
 func newB01Brand(logo fyne.Resource) *b01Brand {
 	b := &b01Brand{logo: logo}
-	b.title = canvas.NewText(b01TitleText, TokenColor(Text))
+	b.title = canvas.NewText(cyTr("b01.title"), TokenColor(Text))
 	b.title.TextSize = b01TitleSize
 	b.title.TextStyle = fyne.TextStyle{Bold: true}
-	b.subtitle = canvas.NewText(b01SubText, TokenColor(Text3))
+	b.subtitle = canvas.NewText(cyTr("b01.sub"), TokenColor(Text3))
 	b.subtitle.TextSize = b01SubSize
 	if b01LogoUsable(logo) {
 		b.useLogo = true
@@ -461,8 +450,8 @@ type b01BrandRenderer struct {
 var _ fyne.WidgetRenderer = (*b01BrandRenderer)(nil)
 
 func (r *b01BrandRenderer) metrics() (titleM, subM fyne.Size, contentW float32) {
-	titleM = b01MeasureText(b01TitleText, b01TitleSize, true)
-	subM = b01MeasureText(b01SubText, b01SubSize, false)
+	titleM = b01MeasureText(cyTr("b01.title"), b01TitleSize, true)
+	subM = b01MeasureText(cyTr("b01.sub"), b01SubSize, false)
 	logoW := b01LogoFallbackSize
 	if r.brand.useLogo {
 		logoW = b01LogoMaxWidth
@@ -558,13 +547,13 @@ func newB01Body(v *B01LoginView) *b01Body {
 		method:   newB01MethodRow(),
 		qrFrame:  newB01QrFrame(v),
 		tip:      newB01TipRow(),
-		note:     canvas.NewText(b01NoteText, TokenColor(Text3)),
+		note:     canvas.NewText(cyTr("b01.wechatQrNote"), TokenColor(Text3)),
 		divider:  newB01DividerRow(),
 		hideDemo: v.hideDemoEntry,
 	}
 	b.note.TextSize = b01NoteTextSize
 	b.demoBtn = NewCyButton(CyButtonOptions{
-		Text: b01DemoText,
+		Text: cyTr("b01.demoEnter"),
 		Icon: "play",
 		Kind: "primary",
 		Size: "lg",
@@ -574,7 +563,7 @@ func newB01Body(v *B01LoginView) *b01Body {
 			}
 		},
 	})
-	b.demoTip = canvas.NewText(b01DemoTipText, TokenColor(Text3))
+	b.demoTip = canvas.NewText(cyTr("b01.demoHint"), TokenColor(Text3))
 	b.demoTip.TextSize = b01DemoTipTextSize
 	if b.hideDemo {
 		// 隐藏演示入口（分隔线 + 主按钮 + 演示说明），保留对象与结构不变。
@@ -712,9 +701,9 @@ type b01MethodRow struct {
 func newB01MethodRow() *b01MethodRow {
 	m := &b01MethodRow{
 		icon:      NewCyIcon("qr", b01MethodIconSize, TokenColor(Primary)),
-		text:      canvas.NewText(b01MethodText, TokenColor(Text)),
+		text:      canvas.NewText(cyTr("b01.wechatLogin"), TokenColor(Text)),
 		badgeBg:   canvas.NewRectangle(TokenColor(PrimarySoft)),
-		badgeText: canvas.NewText(b01BadgeText, TokenColor(Primary)),
+		badgeText: canvas.NewText(cyTr("b01.wechatOnly"), TokenColor(Primary)),
 	}
 	m.text.TextSize = b01MethodTextSize
 	m.text.TextStyle = fyne.TextStyle{Bold: true}
@@ -851,7 +840,7 @@ func (f *b01QrFrame) Tapped(*fyne.PointEvent) {
 }
 
 // AccessibilityLabel 返回二维码读屏标签（规格 §7：可点对象需读屏语义）。
-func (f *b01QrFrame) AccessibilityLabel() string { return b01QrA11yLabel }
+func (f *b01QrFrame) AccessibilityLabel() string { return cyTr("b01.wechatQrTitle") }
 
 // AccessibilityRole 返回按钮语义角色（可点击热区）。
 func (f *b01QrFrame) AccessibilityRole() fyne.AccessibleRole {
@@ -942,7 +931,7 @@ type b01TipRow struct {
 func newB01TipRow() *b01TipRow {
 	t := &b01TipRow{
 		icon: NewCyIcon("info", b01TipIconSize, TokenColor(Primary)),
-		text: canvas.NewText(b01TipText, TokenColor(Text2)),
+		text: canvas.NewText(cyTr("b01.wechatQrHint"), TokenColor(Text2)),
 	}
 	t.text.TextSize = b01TipTextSize
 	t.ExtendBaseWidget(t)
@@ -1018,7 +1007,7 @@ type b01DividerRow struct {
 func newB01DividerRow() *b01DividerRow {
 	d := &b01DividerRow{
 		left:  NewCyDivider(false, 1),
-		text:  canvas.NewText(b01DividerText, TokenColor(Text3)),
+		text:  canvas.NewText(cyTr("b01.demoEntry"), TokenColor(Text3)),
 		right: NewCyDivider(false, 1),
 	}
 	d.text.TextSize = b01DividerTextSize
@@ -1098,7 +1087,7 @@ type b01Footer struct {
 }
 
 func newB01Footer() *b01Footer {
-	f := &b01Footer{text: canvas.NewText(b01FooterText, TokenColor(Text3))}
+	f := &b01Footer{text: canvas.NewText(cyTr("b01.footerNote"), TokenColor(Text3))}
 	f.text.TextSize = b01FooterTextSize
 	f.ExtendBaseWidget(f)
 	return f

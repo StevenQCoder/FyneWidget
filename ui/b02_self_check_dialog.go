@@ -34,16 +34,18 @@ const (
 	b02RightPadLeft     float32 = 16
 
 	// 文案（规格 §2.4.1 / §6.8 O1 / DEMO renderSelfCheck / renderCheckFoot）。
+	// 以下为 zh-CN 规范文案（测试参照值）；运行文案经 cyTr 按当前语言解析。
 	b02TitleForce      = "登录自检"
 	b02SubtitleForce   = "创盈云枢 · 云印控制台 · 登录后必须执行的启动自检"
 	b02TitleNormal     = "登录自检 · 运行与接收配置"
 	b02SubtitleNormal  = "创盈云枢 · 云印控制台 · 自检结果与运行接收配置"
 	b02RecheckText     = "重新自检"
-	b02RecheckIcon     = "refresh"
 	b02PrimaryForceTxt = "完成自检，进入控制台"
 	b02PrimaryCloseTxt = "关闭"
 	b02StatusPassedTxt = "通过"
 	b02StatusFailedTxt = "异常"
+
+	b02RecheckIcon = "refresh"
 
 	b02ToneSuccess = "success"
 	b02ToneWarn    = "warn"
@@ -141,9 +143,9 @@ func NewB02SelfCheckDialog(o B02SelfCheckOptions) *B02SelfCheckDialog {
 // AccessibilityLabel 返回弹层读屏入口标签（标题为主入口）。
 func (v *B02SelfCheckDialog) AccessibilityLabel() string {
 	if v != nil && v.force {
-		return b02TitleForce
+		return cyTr("b02.title")
 	}
-	return b02TitleNormal
+	return cyTr("b02.dialogTitle")
 }
 
 // AccessibilityRole 返回弹层容器语义角色。
@@ -203,7 +205,7 @@ func (v *B02SelfCheckDialog) buildDialog() {
 	}
 	v.body = newB02BodyWidget(v.items, v.summary, v.summaryTone, v.receiverConfig)
 	v.recheck = NewCyButton(CyButtonOptions{
-		Text: b02RecheckText,
+		Text: cyTr("b02.recheck"),
 		Icon: b02RecheckIcon,
 		Kind: "ghost",
 		Size: "touch",
@@ -213,10 +215,10 @@ func (v *B02SelfCheckDialog) buildDialog() {
 			}
 		},
 	})
-	primaryText := b02PrimaryCloseTxt
+	primaryText := cyTr("common.close")
 	primarySize := "touch"
 	if v.force {
-		primaryText = b02PrimaryForceTxt
+		primaryText = cyTr("b02.enterConsole")
 		primarySize = "lg"
 	}
 	v.primary = NewCyButton(CyButtonOptions{
@@ -237,11 +239,11 @@ func (v *B02SelfCheckDialog) buildDialog() {
 	})
 	v.footer = container.NewBorder(nil, nil, v.recheck, v.primary)
 
-	title := b02TitleNormal
-	subtitle := b02SubtitleNormal
+	title := cyTr("b02.dialogTitle")
+	subtitle := cyTr("b02.resultTitle")
 	if v.force {
-		title = b02TitleForce
-		subtitle = b02SubtitleForce
+		title = cyTr("b02.title")
+		subtitle = cyTr("b02.subtitle")
 	}
 	v.dialog = NewCyDialog(CyDialogOptions{
 		Title:          title,
@@ -580,7 +582,7 @@ type b02LeftColumn struct {
 
 func newB02LeftColumn(items []CheckItem, summary, tone string, compact bool) *b02LeftColumn {
 	c := &b02LeftColumn{
-		title:   newCfgSectionTitle("启动前自检项", "5 类检测 · 颜色 + 文字双编码", false),
+		title:   newCfgSectionTitle(cyTr("b02.checkTitle"), cyTr("b02.checkSubtitle"), false),
 		list:    newB02ListWidget(items, compact),
 		compact: compact,
 	}
@@ -859,10 +861,10 @@ func newB02CheckRow(it CheckItem, compact, showDivider bool) *b02CheckRow {
 	}
 	if row.passed {
 		row.tag.SetTone("done")
-		row.tag.SetLabel(b02StatusPassedTxt)
+		row.tag.SetLabel(cyTr("b02.pass"))
 	} else {
 		row.tag.SetTone("blocked")
-		row.tag.SetLabel(b02StatusFailedTxt)
+		row.tag.SetLabel(cyTr("b02.fail"))
 	}
 	row.tag.SetSize("mini")
 	row.ExtendBaseWidget(row)
@@ -995,10 +997,10 @@ func (r *b02CheckRowRenderer) applyColors() {
 		iconColor = TokenColor(StatusDone)
 		iconBg = TokenColor(StatusDoneBg)
 		row.tag.SetTone("done")
-		row.tag.SetLabel(b02StatusPassedTxt)
+		row.tag.SetLabel(cyTr("b02.pass"))
 	} else {
 		row.tag.SetTone("blocked")
-		row.tag.SetLabel(b02StatusFailedTxt)
+		row.tag.SetLabel(cyTr("b02.fail"))
 	}
 	row.tag.SetSize("mini")
 	if iconColor == nil {

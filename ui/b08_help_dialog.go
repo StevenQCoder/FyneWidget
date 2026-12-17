@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"fmt"
 	"image/color"
 	"log"
 
@@ -29,31 +28,25 @@ const (
 	cyB08MaxHeightRatioWide    = float32(0.88)
 	cyB08MaxHeightRatioCompact = float32(0.90)
 
-	cyB08NavWidthWide     = float32(210)
-	cyB08NavWidthCompact  = float32(190)
-	cyB08NavItemHeight    = float32(42)
-	cyB08NavItemRadius    = float32(8)
-	cyB08NavItemInsetH    = float32(8)
-	cyB08NavItemPadH      = float32(12)
-	cyB08NavGap           = float32(8)
-	cyB08NavPadVWide      = float32(10)
-	cyB08NavPadVCompact   = float32(8)
-	cyB08NavFontWide      = float32(13)
-	cyB08NavFontCompact   = float32(12.5)
-	cyB08DividerWidth     = float32(1)
-	cyB08FooterGap        = float32(8)
-	cyB08FooterPageGap    = float32(14)
-	cyB08FooterPageFont   = float32(13)
-	cyB08ButtonTouchSize  = "touch"
-	cyB08DialogTitle      = "应用程序完整说明文档"
-	cyB08SubtitlePrefix   = "创盈云枢 · 云印控制台"
-	cyB08PrevText         = "上一页"
-	cyB08NextText         = "下一页"
-	cyB08CloseText        = "关闭"
-	cyB08CloseA11yLabel   = "关闭文档"
-	cyB08PrevA11yLabel    = "上一页"
-	cyB08NextA11yLabel    = "下一页"
-	cyB08EmptyPageListFmt = "第 %d / %d 页"
+	cyB08NavWidthWide    = float32(210)
+	cyB08NavWidthCompact = float32(190)
+	cyB08NavItemHeight   = float32(42)
+	cyB08NavItemRadius   = float32(8)
+	cyB08NavItemInsetH   = float32(8)
+	cyB08NavItemPadH     = float32(12)
+	cyB08NavGap          = float32(8)
+	cyB08NavPadVWide     = float32(10)
+	cyB08NavPadVCompact  = float32(8)
+	cyB08NavFontWide     = float32(13)
+	cyB08NavFontCompact  = float32(12.5)
+	cyB08DividerWidth    = float32(1)
+	cyB08FooterGap       = float32(8)
+	cyB08FooterPageGap   = float32(14)
+	cyB08FooterPageFont  = float32(13)
+	cyB08ButtonTouchSize = "touch"
+
+	// zh-CN 规范文案（测试参照值；生产代码经 cyTr 取 b08.docTitle）。
+	cyB08DialogTitle = "应用程序完整说明文档"
 )
 
 // HelpPage 是一个帮助页面（Key 为固定页标识，Title 为目录显示名，Content 为右正文）。
@@ -130,7 +123,7 @@ func NewB08HelpDialog(o B08HelpOptions) *B08HelpDialog {
 		ratio = cyB08MaxHeightRatioCompact
 	}
 	b.dialog = NewCyDialog(CyDialogOptions{
-		Title:          cyB08DialogTitle,
+		Title:          cyTr("b08.docTitle"),
 		Subtitle:       b.subtitle(),
 		Width:          cyB08Width,
 		Height:         height,
@@ -177,21 +170,21 @@ func cyB08PageTitle(p HelpPage) string {
 // cyB08PageCountText 生成页码文案「第 N / M 页」（N 为 1 基序号）。
 func cyB08PageCountText(page, total int) string {
 	if total <= 0 {
-		return fmt.Sprintf(cyB08EmptyPageListFmt, 0, 0)
+		return cyTr("b08.page", 0, 0)
 	}
-	return fmt.Sprintf(cyB08EmptyPageListFmt, page+1, total)
+	return cyTr("b08.page", page+1, total)
 }
 
 // subtitle 返回头部副标题「创盈云枢 · 云印控制台 · {当前页标题}」。
 func (b *B08HelpDialog) subtitle() string {
 	if len(b.pages) == 0 {
-		return cyB08SubtitlePrefix
+		return cyTr("b08.title")
 	}
 	title := cyB08PageTitle(b.pages[b.page])
 	if title == "" {
-		return cyB08SubtitlePrefix
+		return cyTr("b08.title")
 	}
-	return cyB08SubtitlePrefix + " · " + title
+	return cyTr("b08.title") + " · " + title
 }
 
 // syncChrome 把当前 page 同步到目录高亮、右正文、页码、翻页按钮禁用态与头部副标题。
@@ -565,7 +558,7 @@ func (i *cyB08NavItem) Tapped(*fyne.PointEvent) {
 // AccessibilityLabel 返回目录显示名；当前项以「（当前页）」标出。
 func (i *cyB08NavItem) AccessibilityLabel() string {
 	if i.active {
-		return i.title + "（当前页）"
+		return i.title + cyTr("b08.currentPage")
 	}
 	return i.title
 }
@@ -660,16 +653,16 @@ type cyB08Footer struct {
 func newCyB08Footer(onPrev, onNext, onClose func()) *cyB08Footer {
 	f := &cyB08Footer{
 		prev: NewCyButton(CyButtonOptions{
-			Text: cyB08PrevText, Kind: "ghost", Size: cyB08ButtonTouchSize,
-			A11yLabel: cyB08PrevA11yLabel, OnTapped: onPrev,
+			Text: cyTr("b08.prev"), Kind: "ghost", Size: cyB08ButtonTouchSize,
+			A11yLabel: cyTr("b08.prev"), OnTapped: onPrev,
 		}),
 		next: NewCyButton(CyButtonOptions{
-			Text: cyB08NextText, Kind: "primary", Size: cyB08ButtonTouchSize,
-			A11yLabel: cyB08NextA11yLabel, OnTapped: onNext,
+			Text: cyTr("b08.next"), Kind: "primary", Size: cyB08ButtonTouchSize,
+			A11yLabel: cyTr("b08.next"), OnTapped: onNext,
 		}),
 		close: NewCyButton(CyButtonOptions{
-			Text: cyB08CloseText, Kind: "ghost", Size: cyB08ButtonTouchSize,
-			A11yLabel: cyB08CloseA11yLabel, OnTapped: onClose,
+			Text: cyTr("common.close"), Kind: "ghost", Size: cyB08ButtonTouchSize,
+			A11yLabel: cyTr("b08.closeDoc"), OnTapped: onClose,
 		}),
 	}
 	page := canvas.NewText("", TokenColor(Text3))

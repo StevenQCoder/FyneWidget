@@ -24,10 +24,7 @@ const (
 	b07DetailMaxHeightRatio = float32(0.9)
 	b07DetailMaxWidthRatio  = float32(0.94)
 
-	b07DetailTitleQueue     = "打印任务 · 完整详细信息"
-	b07DetailTitleHistory   = "已完成 / 已拦截 · 完整详细信息"
-	b07DetailTitleShipments = "已接收发货任务 · 完整详细信息"
-
+	// zh-CN 规范文案（测试参照值；生产代码经 cyTr 取 b07.setPriority / b07.block / b07.reprint / common.close）。
 	b07DetailActionPriority = "设为优先"
 	b07DetailActionBlock    = "拦截该任务"
 	b07DetailActionReprint  = "重新打印"
@@ -104,11 +101,11 @@ func b07NormalizeSrc(src string) string {
 func b07DefaultTitle(src string) string {
 	switch src {
 	case b07SrcQueue:
-		return b07DetailTitleQueue
+		return cyTr("b07.taskTitle")
 	case b07SrcHistory:
-		return b07DetailTitleHistory
+		return cyTr("b07.doneTitle")
 	default:
-		return b07DetailTitleShipments
+		return cyTr("b07.receivedTitle")
 	}
 }
 
@@ -283,13 +280,13 @@ func b07FooterButtons(o fyne.CanvasObject) []*CyButton {
 }
 
 func b07ExpectedFooterActions(src string) map[string]string {
-	expected := map[string]string{b07DetailActionClose: "ghost"}
+	expected := map[string]string{cyTr("common.close"): "ghost"}
 	switch src {
 	case b07SrcQueue:
-		expected[b07DetailActionPriority] = "top"
-		expected[b07DetailActionBlock] = "block"
+		expected[cyTr("b07.setPriority")] = "top"
+		expected[cyTr("b07.block")] = "block"
 	case b07SrcHistory:
-		expected[b07DetailActionReprint] = "reprint"
+		expected[cyTr("b07.reprint")] = "reprint"
 	}
 	return expected
 }
