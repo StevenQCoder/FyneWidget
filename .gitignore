@@ -1,0 +1,16 @@
+# Go build & test artifacts
+/bin/
+/dist/
+*.test
+*.out
+coverage.*
+
+# Local dependency overrides
+go.work
+go.work.sum
+/vendor/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
