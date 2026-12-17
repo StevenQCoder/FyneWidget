@@ -207,7 +207,7 @@ func TestCyKioskShell_TC_C03_01(t *testing.T) {
 				t.Errorf("Overlay() = %p, want %p", shell.Overlay(), overlay)
 			}
 			cyKioskTestAssertSize(t, "OverlayHost size", overlay.Size(), tc.size)
-			if idxCol, idxOverlay := cyKioskTestIndex(shell.root.Objects, shell.column), cyKioskTestIndex(shell.root.Objects, overlay); idxOverlay != idxCol+1 {
+			if idxCol, idxOverlay := cyKioskTestIndex(shell.root.Objects, shell.column), cyKioskTestIndex(shell.root.Objects, overlay.viewObject()); idxOverlay != idxCol+1 {
 				t.Errorf("layer order: column=%d overlay=%d, want overlay directly above column", idxCol, idxOverlay)
 			}
 		})

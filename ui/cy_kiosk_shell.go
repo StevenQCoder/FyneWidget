@@ -164,7 +164,7 @@ func (s *CyKioskShell) setRootObjects() {
 		objs = append(objs, s.column)
 	}
 	if s.overlayHost != nil {
-		objs = append(objs, s.overlayHost)
+		objs = append(objs, s.overlayHost.viewObject())
 	}
 	if s.loginLayer != nil && s.loginOverlay != nil && s.showLogin {
 		objs = append(objs, s.loginOverlay)
