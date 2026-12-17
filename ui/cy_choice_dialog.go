@@ -51,7 +51,6 @@ const (
 	cyChoiceRowBadgePadV     = float32(3)
 	cyChoiceRowBadgePadH     = float32(9)
 	cyChoiceRowBadgeRadius   = float32(99)
-	cyChoiceRowBadgeText     = "当前选中"
 )
 
 // 组件私有色值：选中项边框 #a9c3f5 与徽标底 #eaf1ff 均来自规格 §5 C33 参数表。
@@ -246,7 +245,7 @@ func newCyChoiceBody(d *CyChoiceDialog) *cyChoiceBody {
 	}
 
 	b.closeBtn = NewCyButton(CyButtonOptions{
-		Text: "关闭", Kind: "ghost", Size: "lg", A11yLabel: "关闭", OnTapped: d.onClose,
+		Text: cyTr("common.close"), Kind: "ghost", Size: "lg", A11yLabel: cyTr("common.close"), OnTapped: d.onClose,
 	})
 
 	totalH := cyChoiceIconBlockSize + cyChoiceIconGap + b.titleH
@@ -634,7 +633,7 @@ func (r *cyChoiceRow) Tapped(*fyne.PointEvent) {
 // AccessibilityLabel 返回选项文字与选中态语义。
 func (r *cyChoiceRow) AccessibilityLabel() string {
 	if r.selected {
-		return r.label + "，" + cyChoiceRowBadgeText
+		return r.label + "，" + cyTr("choice.current")
 	}
 	return r.label
 }
@@ -666,7 +665,7 @@ func (r *cyChoiceRow) CreateRenderer() fyne.WidgetRenderer {
 	rend.label.TextStyle = fyne.TextStyle{Bold: true}
 	rend.objects = []fyne.CanvasObject{rend.bg, rend.icon, rend.label}
 	if r.selected {
-		badgeText := canvas.NewText(cyChoiceRowBadgeText, TokenColor(Primary))
+		badgeText := canvas.NewText(cyTr("choice.current"), TokenColor(Primary))
 		badgeText.TextSize = cyChoiceRowBadgeSize
 		badgeText.TextStyle = fyne.TextStyle{Bold: true}
 		badgeBg := canvas.NewRectangle(cyChoiceBadgeFill)
@@ -696,7 +695,7 @@ func (r *cyChoiceRowRenderer) badgeSize() (float32, float32) {
 	if r.badgeText == nil {
 		return 0, 0
 	}
-	m := fyne.MeasureText(cyChoiceRowBadgeText, cyChoiceRowBadgeSize, fyne.TextStyle{Bold: true})
+	m := fyne.MeasureText(cyTr("choice.current"), cyChoiceRowBadgeSize, fyne.TextStyle{Bold: true})
 	return m.Width + 2*cyChoiceRowBadgePadH, m.Height + 2*cyChoiceRowBadgePadV
 }
 

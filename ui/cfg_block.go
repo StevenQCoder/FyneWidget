@@ -160,16 +160,16 @@ func cfgBlockNormalizeReceiveMode(mode string) string {
 
 func cfgBlockProtocolCards() []OptionCard {
 	return []OptionCard{
-		{Value: cfgBlockProtocolSSE, Label: "SSE", Note: "默认 · 服务端事件推送", CompactNote: "默认 · 当前可用"},
-		{Value: "rabbitmq", Label: "RabbitMQ", Note: "二期迭代", CompactNote: "二期迭代", Disabled: true, DisabledBadge: "二期迭代"},
-		{Value: "mqtt", Label: "MQTT", Note: "二期迭代", CompactNote: "二期迭代", Disabled: true, DisabledBadge: "二期迭代"},
+		{Value: cfgBlockProtocolSSE, Label: "SSE", Note: cyTr("cfg.sseDefault"), CompactNote: cyTr("cfg.sseDefaultComp")},
+		{Value: "rabbitmq", Label: "RabbitMQ", Note: cyTr("cfg.iter2"), CompactNote: cyTr("cfg.iter2"), Disabled: true, DisabledBadge: cyTr("cfg.iter2")},
+		{Value: "mqtt", Label: "MQTT", Note: cyTr("cfg.iter2"), CompactNote: cyTr("cfg.iter2"), Disabled: true, DisabledBadge: cyTr("cfg.iter2")},
 	}
 }
 
 func cfgBlockModeCards() []OptionCard {
 	return []OptionCard{
-		{Value: cfgBlockReceiveAll, Label: "全量接收", Note: "默认 · 接收全部账套发货单"},
-		{Value: cfgBlockReceiveAccount, Label: "按账套角色", Note: "按账套角色过滤接收范围"},
+		{Value: cfgBlockReceiveAll, Label: cyTr("cfg.recvAll"), Note: cyTr("cfg.recvAllNote")},
+		{Value: cfgBlockReceiveAccount, Label: cyTr("cfg.recvAccount"), Note: cyTr("cfg.recvAccountNote")},
 	}
 }
 
@@ -188,7 +188,7 @@ func newCfgBlock(o cfgBlockOptions) *cfgBlock {
 		compact:       compact,
 	}
 
-	block.protocolTitle = newCfgSectionTitle("任务接收协议", cfgBlockProtocolHint, compact)
+	block.protocolTitle = newCfgSectionTitle(cyTr("cfg.protocolTitle"), cyTr("cfg.protocolHint"), compact)
 	block.protocolGroup = NewCyOptionCardGroup(CyOptionCardGroupOptions{
 		Items:   cfgBlockProtocolCards(),
 		Value:   protocol,
@@ -202,7 +202,7 @@ func newCfgBlock(o cfgBlockOptions) *cfgBlock {
 		},
 	})
 
-	block.modeTitle = newCfgSectionTitle("接收模式参数", "", compact)
+	block.modeTitle = newCfgSectionTitle(cyTr("cfg.modeTitle"), "", compact)
 	block.modeGroup = NewCyOptionCardGroup(CyOptionCardGroupOptions{
 		Items:   cfgBlockModeCards(),
 		Value:   mode,
@@ -217,7 +217,7 @@ func newCfgBlock(o cfgBlockOptions) *cfgBlock {
 	})
 
 	if protocol == cfgBlockProtocolSSE {
-		block.pushTitle = newCfgSectionTitle(cfgBlockPushTitle, cfgBlockPushHint, compact)
+		block.pushTitle = newCfgSectionTitle(cyTr("cfg.pushTitle"), cyTr("cfg.pushHint"), compact)
 		block.pushInput = NewCyInput(CyInputOptions{
 			Key:         cfgBlockPushURLKey,
 			Kind:        "text",
@@ -231,7 +231,7 @@ func newCfgBlock(o cfgBlockOptions) *cfgBlock {
 			},
 		})
 		block.saveBtn = NewCyButton(CyButtonOptions{
-			Text: cfgBlockSaveButtonText,
+			Text: cyTr("cfg.save"),
 			Icon: "save",
 			Kind: "primary",
 			Size: "touch",
@@ -241,15 +241,15 @@ func newCfgBlock(o cfgBlockOptions) *cfgBlock {
 				}
 			},
 		})
-		desc := cfgBlockPushDescWide
+		desc := cyTr("cfg.pushDescWide")
 		if compact {
-			desc = cfgBlockPushDescComp
+			desc = cyTr("cfg.pushDescComp")
 		}
 		block.pushPanel = newCfgPushPanel(desc, o.PushValid, compact, block.pushInput, block.saveBtn)
 	}
 
 	if strings.TrimSpace(o.PrintProtocol) != "" {
-		block.protoNote = newCfgNote(cfgBlockProtoPrefix+o.PrintProtocol, compact)
+		block.protoNote = newCfgNote(cyTr("cfg.protoPrefix")+o.PrintProtocol, compact)
 	}
 
 	block.ExtendBaseWidget(block)
@@ -257,7 +257,7 @@ func newCfgBlock(o cfgBlockOptions) *cfgBlock {
 }
 
 // AccessibilityLabel 返回配置块整体读屏标签。
-func (c *cfgBlock) AccessibilityLabel() string { return "运行与接收配置" }
+func (c *cfgBlock) AccessibilityLabel() string { return cyTr("cfg.a11y") }
 
 // AccessibilityRole 返回容器语义角色。
 func (c *cfgBlock) AccessibilityRole() fyne.AccessibleRole {
@@ -624,9 +624,9 @@ func (p *cfgPushPanel) descLineHeight() float32 {
 
 func (p *cfgPushPanel) stateLabel() string {
 	if p.valid {
-		return cfgBlockPushStateOK
+		return cyTr("cfg.pushStateOK")
 	}
-	return cfgBlockPushStateBad
+	return cyTr("cfg.pushStateBad")
 }
 
 // HeightForWidth 返回给定宽度下推送面板所需高度（说明文换行 + 输入行 + 状态行）。

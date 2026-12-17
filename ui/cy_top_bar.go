@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"fmt"
 	"image/color"
 	"log"
 
@@ -57,9 +56,6 @@ const (
 	cyTopBarMetaSepHeight float32 = 18
 	cyTopBarClockIconSize float32 = 15
 
-	cyTopBarDefaultBrandName  = "创盈云枢 · 云印控制台"
-	cyTopBarDefaultBrandSub   = "Ubuntu · 15.6\" 触摸终端"
-	cyTopBarDefaultSourceText = "未配置"
 	cyTopBarDefaultSourceTone = "warn"
 	cyTopBarDefaultClockText  = "--:--:--"
 	cyTopBarDefaultActiveView = "tasks"
@@ -176,11 +172,11 @@ type CyTopBar struct {
 func NewCyTopBar(o CyTopBarOptions) *CyTopBar {
 	brandName := o.BrandName
 	if brandName == "" {
-		brandName = cyTopBarDefaultBrandName
+		brandName = cyTr("topbar.title")
 	}
 	brandSub := o.BrandSub
 	if brandSub == "" {
-		brandSub = cyTopBarDefaultBrandSub
+		brandSub = cyTr("topbar.brandSub")
 	}
 	sourceText := cyTopBarNormalizeSourceText(o.SourceText)
 	sourceTone := cyTopBarNormalizeSourceTone(o.SourceTone)
@@ -227,7 +223,7 @@ func NewCyTopBar(o CyTopBarOptions) *CyTopBar {
 
 func cyTopBarNormalizeSourceText(text string) string {
 	if text == "" {
-		return cyTopBarDefaultSourceText
+		return cyTr("topbar.unconfigured")
 	}
 	return text
 }
@@ -326,10 +322,10 @@ func cyTopBarActionForIndex(index int) string {
 func cyTopBarTasksA11yLabel(selected bool, badge int) string {
 	detail := ""
 	if selected {
-		detail = "当前页"
+		detail = cyTr("topbar.currentPage")
 	}
 	if badge >= 0 {
-		count := fmt.Sprintf("%d 项待打印", badge)
+		count := cyTr("topbar.pendingCount", badge)
 		if detail != "" {
 			detail += "，" + count
 		} else {
@@ -337,14 +333,14 @@ func cyTopBarTasksA11yLabel(selected bool, badge int) string {
 		}
 	}
 	if detail == "" {
-		return "打印任务"
+		return cyTr("topbar.tasks")
 	}
-	return "打印任务（" + detail + "）"
+	return cyTr("topbar.tasksOpen") + detail + "）"
 }
 
 func cyTopBarNavA11yLabel(base string, selected bool) string {
 	if selected {
-		return base + "（当前页）"
+		return base + cyTr("topbar.currentPageSuffix")
 	}
 	return base
 }
@@ -363,16 +359,16 @@ func (b *CyTopBar) newTopBarButton(index int) *CyIconButton {
 		if b.autoRun {
 			o.Icon = "pause"
 			o.Kind = "red"
-			o.A11yLabel = "暂停无人值守自动运行（需二次确认）"
+			o.A11yLabel = cyTr("topbar.pause")
 		} else {
 			o.Icon = "play"
 			o.Kind = "green"
-			o.A11yLabel = "启动无人值守自动运行（需二次确认）"
+			o.A11yLabel = cyTr("topbar.start")
 		}
 	case cyTopBarIdxRefresh:
 		o.Icon = "refresh"
 		o.Kind = "blue"
-		o.A11yLabel = "刷新并重新同步任务数据"
+		o.A11yLabel = cyTr("topbar.refresh")
 	case cyTopBarIdxTasks:
 		selected := b.activeView == "tasks"
 		o.Icon = "tasks"
@@ -385,23 +381,23 @@ func (b *CyTopBar) newTopBarButton(index int) *CyIconButton {
 		o.Icon = "device"
 		o.Kind = "plain"
 		o.Selected = selected
-		o.A11yLabel = cyTopBarNavA11yLabel("设备状态", selected)
+		o.A11yLabel = cyTopBarNavA11yLabel(cyTr("topbar.device"), selected)
 	case cyTopBarIdxLogs:
 		selected := b.activeView == "logs"
 		o.Icon = "log"
 		o.Kind = "plain"
 		o.Selected = selected
-		o.A11yLabel = cyTopBarNavA11yLabel("系统日志", selected)
+		o.A11yLabel = cyTopBarNavA11yLabel(cyTr("topbar.logs"), selected)
 	case cyTopBarIdxSettings:
 		selected := b.activeView == "settings"
 		o.Icon = "settings"
 		o.Kind = "plain"
 		o.Selected = selected
-		o.A11yLabel = cyTopBarNavA11yLabel("系统设置", selected)
+		o.A11yLabel = cyTopBarNavA11yLabel(cyTr("topbar.settings"), selected)
 	default:
 		o.Icon = "help"
 		o.Kind = "help"
-		o.A11yLabel = "帮助文档"
+		o.A11yLabel = cyTr("topbar.help")
 	}
 	return NewCyIconButton(o)
 }

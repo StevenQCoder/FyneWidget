@@ -306,7 +306,7 @@ func (i *CyInput) ClearError() { i.SetError("") }
 func (i *CyInput) Validate() error {
 	v := i.Value()
 	if i.required && strings.TrimSpace(v) == "" {
-		return fmt.Errorf("请填写%s", i.label)
+		return fmt.Errorf("%s", cyTr("input.required", i.label))
 	}
 	if i.kind == "number" {
 		trimmed := strings.TrimSpace(v)
@@ -316,13 +316,13 @@ func (i *CyInput) Validate() error {
 		}
 		num, err := strconv.ParseFloat(trimmed, 64)
 		if err != nil || math.IsNaN(num) || math.IsInf(num, 0) {
-			return fmt.Errorf("请输入有效数字")
+			return fmt.Errorf("%s", cyTr("input.invalidNumber"))
 		}
 		if i.minVal > 0 && num < i.minVal {
-			return fmt.Errorf("不能小于 %s", cyInputFormatNumber(i.minVal))
+			return fmt.Errorf("%s", cyTr("input.min", cyInputFormatNumber(i.minVal)))
 		}
 		if i.maxVal > 0 && num > i.maxVal {
-			return fmt.Errorf("不能大于 %s", cyInputFormatNumber(i.maxVal))
+			return fmt.Errorf("%s", cyTr("input.max", cyInputFormatNumber(i.maxVal)))
 		}
 	}
 	if i.validateFn != nil {

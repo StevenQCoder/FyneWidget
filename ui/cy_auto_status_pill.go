@@ -82,7 +82,7 @@ var _ fyne.Tappable = (*CyAutoStatusPill)(nil)
 func NewCyAutoStatusPill(o CyAutoStatusPillOptions) *CyAutoStatusPill {
 	sub := o.PausedSubText
 	if sub == "" {
-		sub = cyAutoPillDefaultPausedSub
+		sub = cyTr("autopill.defaultPausedSub")
 	}
 	p := &CyAutoStatusPill{
 		running:       o.Running,
@@ -120,22 +120,22 @@ func (p *CyAutoStatusPill) Tapped(*fyne.PointEvent) {
 
 func cyAutoPillMainText(running bool) string {
 	if running {
-		return cyAutoPillMainRunning
+		return cyTr("autopill.mainRunning")
 	}
-	return cyAutoPillMainPaused
+	return cyTr("autopill.mainPaused")
 }
 
 func cyAutoPillSubText(running bool, lastAutoAt, pausedSub string) string {
 	if !running {
 		if pausedSub == "" {
-			return cyAutoPillDefaultPausedSub
+			return cyTr("autopill.defaultPausedSub")
 		}
 		return pausedSub
 	}
 	if lastAutoAt != "" {
-		return cyAutoPillSubLastPrefix + lastAutoAt
+		return cyTr("autopill.subLastPrefix") + lastAutoAt
 	}
-	return cyAutoPillSubReady
+	return cyTr("autopill.subReady")
 }
 
 // CreateRenderer 创建胶囊渲染器。

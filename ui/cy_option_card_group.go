@@ -12,29 +12,27 @@ import (
 // C23 CyOptionCardGroup 大选项卡组（规格 §5 C23 / 附录 A C23）。
 
 const (
-	cyOptionCardRadius               = float32(9)
-	cyOptionCardMinHeight            = float32(66)
-	cyOptionCardMinHeightCompact     = float32(54)
-	cyOptionCardPadV                 = float32(9)
-	cyOptionCardPadH                 = float32(12)
-	cyOptionCardPadVCompact          = float32(6)
-	cyOptionCardPadHCompact          = float32(8)
-	cyOptionCardTitleSize            = float32(14)
-	cyOptionCardTitleSizeCompact     = float32(12.5)
-	cyOptionCardNoteSize             = float32(11.5)
-	cyOptionCardNoteSizeCompact      = float32(10.5)
-	cyOptionCardGap                  = float32(9)
-	cyOptionCardGapCompact           = float32(6)
-	cyOptionCardTitleNoteGap         = float32(3)
-	cyOptionCardBadgeFont            = float32(10.5)
-	cyOptionCardBadgeHeight          = float32(19)
-	cyOptionCardBadgePadH            = float32(7)
-	cyOptionCardBadgeRadius          = float32(9.5)
-	cyOptionCardBadgeTitleGap        = float32(6)
-	cyOptionCardInnerInset           = float32(2)
-	cyOptionCardDisabledOpacity      = float32(0.66)
-	cyOptionCardDisabledBadgeDefault = "二期迭代"
-	cyOptionCardCurrentBadgeLabel    = "当前"
+	cyOptionCardRadius           = float32(9)
+	cyOptionCardMinHeight        = float32(66)
+	cyOptionCardMinHeightCompact = float32(54)
+	cyOptionCardPadV             = float32(9)
+	cyOptionCardPadH             = float32(12)
+	cyOptionCardPadVCompact      = float32(6)
+	cyOptionCardPadHCompact      = float32(8)
+	cyOptionCardTitleSize        = float32(14)
+	cyOptionCardTitleSizeCompact = float32(12.5)
+	cyOptionCardNoteSize         = float32(11.5)
+	cyOptionCardNoteSizeCompact  = float32(10.5)
+	cyOptionCardGap              = float32(9)
+	cyOptionCardGapCompact       = float32(6)
+	cyOptionCardTitleNoteGap     = float32(3)
+	cyOptionCardBadgeFont        = float32(10.5)
+	cyOptionCardBadgeHeight      = float32(19)
+	cyOptionCardBadgePadH        = float32(7)
+	cyOptionCardBadgeRadius      = float32(9.5)
+	cyOptionCardBadgeTitleGap    = float32(6)
+	cyOptionCardInnerInset       = float32(2)
+	cyOptionCardDisabledOpacity  = float32(0.66)
 )
 
 // 组件私有色值（均来自规格 §5 C23 状态变化）。
@@ -171,10 +169,10 @@ func (c OptionCard) badgeText(selected bool) string {
 		if c.DisabledBadge != "" {
 			return c.DisabledBadge
 		}
-		return cyOptionCardDisabledBadgeDefault
+		return cyTr("optioncard.disabledBadge")
 	}
 	if selected {
-		return cyOptionCardCurrentBadgeLabel
+		return cyTr("optioncard.currentBadge")
 	}
 	return ""
 }

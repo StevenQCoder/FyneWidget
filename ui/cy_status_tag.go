@@ -42,29 +42,30 @@ const (
 // 参数表未列 warn，但开发文档样式段明确声明该配色，集中声明避免散落硬编码）。
 var cyStatusTagWarnBg = color.NRGBA{R: 0xff, G: 0xf7, B: 0xe8, A: 0xff}
 
-// cyStatusTagSpec 是状态键到默认文案与色系的映射（规格 §3.3 / §5 C09）。
+// cyStatusTagSpec 是状态键到默认文案键与色系的映射（规格 §3.3 / §5 C09）。
+// labelKey 指向 cyI18nMessages 中的译文键，显示时经 cyTr 按当前语言解析。
 type cyStatusTagSpec struct {
-	label string
-	tone  string
+	labelKey string
+	tone     string
 }
 
 var cyStatusTagSpecs = map[string]cyStatusTagSpec{
-	"running":    {label: "打印中", tone: cyStatusTagToneRunning},
-	"queued":     {label: "待打印", tone: cyStatusTagToneNeutral},
-	"priority":   {label: "优先", tone: cyStatusTagTonePriority},
-	"normal":     {label: "普通", tone: cyStatusTagToneNeutral},
-	"printed":    {label: "已打印", tone: cyStatusTagToneDone},
-	"blocked":    {label: "已拦截", tone: cyStatusTagToneBlocked},
-	"processing": {label: "处理中", tone: cyStatusTagToneRunning},
-	"pending":    {label: "等待中", tone: cyStatusTagToneNeutral},
-	"completed":  {label: "已完成", tone: cyStatusTagToneDone},
-	"held":       {label: "已暂停", tone: cyStatusTagToneBlocked},
-	"received":   {label: "已接收", tone: cyStatusTagToneDone},
-	"enabled":    {label: "已启用", tone: cyStatusTagToneDone},
-	"authed":     {label: "已登录", tone: cyStatusTagToneDone},
-	"online":     {label: "在线", tone: cyStatusTagToneDone},
-	"offline":    {label: "离线", tone: cyStatusTagToneBlocked},
-	"idle":       {label: "空闲", tone: cyStatusTagToneNeutral},
+	"running":    {labelKey: "status.running", tone: cyStatusTagToneRunning},
+	"queued":     {labelKey: "status.queued", tone: cyStatusTagToneNeutral},
+	"priority":   {labelKey: "status.priority", tone: cyStatusTagTonePriority},
+	"normal":     {labelKey: "status.normal", tone: cyStatusTagToneNeutral},
+	"printed":    {labelKey: "status.printed", tone: cyStatusTagToneDone},
+	"blocked":    {labelKey: "status.blocked", tone: cyStatusTagToneBlocked},
+	"processing": {labelKey: "status.processing", tone: cyStatusTagToneRunning},
+	"pending":    {labelKey: "status.pending", tone: cyStatusTagToneNeutral},
+	"completed":  {labelKey: "status.completed", tone: cyStatusTagToneDone},
+	"held":       {labelKey: "status.held", tone: cyStatusTagToneBlocked},
+	"received":   {labelKey: "status.received", tone: cyStatusTagToneDone},
+	"enabled":    {labelKey: "status.enabled", tone: cyStatusTagToneDone},
+	"authed":     {labelKey: "status.authed", tone: cyStatusTagToneDone},
+	"online":     {labelKey: "status.online", tone: cyStatusTagToneDone},
+	"offline":    {labelKey: "status.offline", tone: cyStatusTagToneBlocked},
+	"idle":       {labelKey: "status.idle", tone: cyStatusTagToneNeutral},
 }
 
 // CyStatusTag 是全应用统一的状态标签：状态键映射为「圆点 + 文案 + 语义色底」
@@ -186,7 +187,7 @@ func (t *CyStatusTag) effectiveLabel() string {
 		return t.label
 	}
 	if t.status != "" {
-		return cyStatusTagSpecs[t.status].label
+		return cyTr(cyStatusTagSpecs[t.status].labelKey)
 	}
 	return ""
 }

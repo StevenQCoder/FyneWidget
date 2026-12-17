@@ -95,7 +95,7 @@ func NewCyDataTable(o CyDataTableOptions) *CyDataTable {
 	columns := cyTableNormalizeColumns(o.Columns)
 	empty := o.EmptyView
 	if empty == nil {
-		empty = NewCyEmpty(CyEmptyOptions{Icon: "box", Title: "暂无数据"})
+		empty = NewCyEmpty(CyEmptyOptions{Icon: "box", Title: cyTr("table.empty")})
 	}
 	t := &CyDataTable{
 		columns:         columns,

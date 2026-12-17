@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"fmt"
 	"image/color"
 	"log"
 	"math"
@@ -18,7 +17,6 @@ import (
 const (
 	cyCalLogPrefix = "[C34] "
 
-	cyCalDefaultTitle         = "选择日期"
 	cyCalDefaultWidth float32 = 440
 	cyCalMinWidth     float32 = 380
 	cyCalMaxWidth     float32 = 480
@@ -84,8 +82,6 @@ var (
 	cyCalHeaderGradEnd = color.NRGBA{R: 0xff, G: 0xff, B: 0xff, A: 0xff}
 )
 
-var cyCalWeekLabels = [...]string{"一", "二", "三", "四", "五", "六", "日"}
-
 // CyCalendarOptions 是 C34 构造参数（附录 A 冻结字段）。
 type CyCalendarOptions struct {
 	Title     string
@@ -134,7 +130,7 @@ func NewCyCalendarPicker(o CyCalendarOptions) *CyCalendarPicker {
 		onClose:   o.OnClose,
 	}
 	if p.title == "" {
-		p.title = cyCalDefaultTitle
+		p.title = cyTr("calendar.title")
 	}
 
 	// Today：空取运行日；非法记录日志并回退运行日。
@@ -382,28 +378,29 @@ func newCyCalendarPickerRenderer(p *CyCalendarPicker) *cyCalendarPickerRenderer 
 	r.prevBtn = newCyNavBtn("left", cyCalNavBtnWide, func() { p.stepMonth(-1) })
 	r.nextBtn = newCyNavBtn("right", cyCalNavBtnWide, func() { p.stepMonth(1) })
 
+	weekLabels := cyWeekdayLabels()
 	for i := range r.weekTexts {
-		t := canvas.NewText(cyCalWeekLabels[i], TokenColor(Text3))
+		t := canvas.NewText(weekLabels[i], TokenColor(Text3))
 		t.TextSize = cyCalWeekFont
 		t.TextStyle = fyne.TextStyle{Bold: true}
 		r.weekTexts[i] = t
 	}
 
-	r.todayBtn = cyCalNewFooterButton(CyButtonOptions{Text: "今天", Icon: "calendar", Kind: "ghost", Size: "md"})
+	r.todayBtn = cyCalNewFooterButton(CyButtonOptions{Text: cyTr("calendar.today"), Icon: "calendar", Kind: "ghost", Size: "md"})
 	r.todayBtn.onTapped = func() {
 		if p.onSelect != nil {
 			p.onSelect(p.today)
 		}
 	}
 	if p.clearable {
-		r.clearBtn = cyCalNewFooterButton(CyButtonOptions{Text: "清空", Kind: "ghost", Size: "md"})
+		r.clearBtn = cyCalNewFooterButton(CyButtonOptions{Text: cyTr("calendar.clear"), Kind: "ghost", Size: "md"})
 		r.clearBtn.onTapped = func() {
 			if p.onClear != nil {
 				p.onClear()
 			}
 		}
 	}
-	r.closeBtn = cyCalNewFooterButton(CyButtonOptions{Text: "关闭", Kind: "primary", Size: "md"})
+	r.closeBtn = cyCalNewFooterButton(CyButtonOptions{Text: cyTr("common.close"), Kind: "primary", Size: "md"})
 	r.closeBtn.onTapped = func() {
 		if p.onClose != nil {
 			p.onClose()
@@ -567,14 +564,15 @@ func (r *cyCalendarPickerRenderer) Layout(size fyne.Size) {
 	r.prevBtn.Move(fyne.NewPos(cyCalGridPadH, navY))
 	r.nextBtn.Resize(fyne.NewSize(m.btnSize, m.btnSize))
 	r.nextBtn.Move(fyne.NewPos(w-cyCalGridPadH-m.btnSize, navY))
-	r.monthText.Text = fmt.Sprintf("%d 年 %d 月", p.viewYear, p.viewMonth+1)
+	r.monthText.Text = cyTrMonth(p.viewYear, p.viewMonth)
 	monthM := fyne.MeasureText(r.monthText.Text, cyCalMonthSize, fyne.TextStyle{Bold: true})
 	r.monthText.Move(fyne.NewPos((w-monthM.Width)/2, navY+(m.btnSize-monthM.Height)/2))
 
 	// 星期头（一 二 三 四 五 六 日；六日 blocked 红）
 	weekTextY := m.weekTopY + cyCalWeekPadTop
+	weekLabels := cyWeekdayLabels()
 	for i := range r.weekTexts {
-		label := cyCalWeekLabels[i]
+		label := weekLabels[i]
 		tw := fyne.MeasureText(label, cyCalWeekFont, fyne.TextStyle{Bold: true})
 		colX := cyCalGridPadH + float32(i)*(m.colW+m.gap)
 		r.weekTexts[i].Text = label
@@ -647,7 +645,7 @@ func (r *cyCalendarPickerRenderer) Refresh() {
 	} else {
 		r.subtitleText.Show()
 	}
-	r.monthText.Text = fmt.Sprintf("%d 年 %d 月", p.viewYear, p.viewMonth+1)
+	r.monthText.Text = cyTrMonth(p.viewYear, p.viewMonth)
 	r.monthText.TextSize = cyCalMonthSize
 	r.monthText.TextStyle = fyne.TextStyle{Bold: true}
 	r.monthText.Color = TokenColor(Text)

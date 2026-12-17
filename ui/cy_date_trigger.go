@@ -13,10 +13,9 @@ import (
 // C28 CyDateTrigger 日期触发器（规格 §5 C28 / 附录 A C28）。
 
 const (
-	cyDateTriggerDefaultPlaceholder = "选择日期"
-	cyDateTriggerSizeMD             = "md"
-	cyDateTriggerSizeSM             = "sm"
-	cyDateTriggerSizeXS             = "xs"
+	cyDateTriggerSizeMD = "md"
+	cyDateTriggerSizeSM = "sm"
+	cyDateTriggerSizeXS = "xs"
 
 	cyDateTriggerMDHeight        = float32(46)
 	cyDateTriggerMDHeightCompact = float32(44)
@@ -153,7 +152,7 @@ func (d *CyDateTrigger) metrics() cyDateTriggerMetrics {
 func NewCyDateTrigger(o CyDateTriggerOptions) *CyDateTrigger {
 	placeholder := o.Placeholder
 	if placeholder == "" {
-		placeholder = cyDateTriggerDefaultPlaceholder
+		placeholder = cyTr("calendar.title")
 	}
 	d := &CyDateTrigger{
 		value:       o.Value,
@@ -183,7 +182,7 @@ func (d *CyDateTrigger) Tapped(*fyne.PointEvent) {
 func (d *CyDateTrigger) AccessibilityLabel() string {
 	val := d.value
 	if val == "" {
-		val = "未选择"
+		val = cyTr("date.unset")
 	}
 	return d.placeholder + "：" + val
 }

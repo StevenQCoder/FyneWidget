@@ -681,7 +681,7 @@ var (
 )
 
 func newCyDialogCloseButton(onTap func()) *cyDialogCloseButton {
-	b := &cyDialogCloseButton{onTap: onTap, a11yLabel: cyDialogCloseA11yLabel}
+	b := &cyDialogCloseButton{onTap: onTap, a11yLabel: cyTr("common.closeDialog")}
 	b.ExtendBaseWidget(b)
 	return b
 }

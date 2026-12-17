@@ -208,10 +208,10 @@ func cyConfirmResolveOptions(o CyConfirmDialogOptions) CyConfirmDialogOptions {
 	}
 
 	if o.ConfirmText == "" {
-		o.ConfirmText = "确认"
+		o.ConfirmText = cyTr("common.confirm")
 	}
 	if o.CancelText == "" {
-		o.CancelText = "取消"
+		o.CancelText = cyTr("common.cancel")
 	}
 
 	// Width：默认 520，钳制 480–640。
