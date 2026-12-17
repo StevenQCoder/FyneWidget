@@ -42,7 +42,6 @@ var (
 	cyDescListTestDivider  = color.NRGBA{R: 0xee, G: 0xf1, B: 0xf6, A: 0xff}
 	cyDescListTestOK       = color.NRGBA{R: 0x16, G: 0xa3, B: 0x4a, A: 0xff}
 	cyDescListTestWarn     = color.NRGBA{R: 0xd9, G: 0x77, B: 0x06, A: 0xff}
-	cyDescListTestErr      = color.NRGBA{R: 0xdc, G: 0x26, B: 0x26, A: 0xff}
 )
 
 func cyDescListTestIdentityRows() []KVRow {

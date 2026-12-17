@@ -63,7 +63,6 @@ func cyDateTrigTestLayout(t *testing.T, d *CyDateTrigger) *cyDateTriggerRenderer
 var (
 	cyDateTrigTestSurface     = color.NRGBA{R: 0xff, G: 0xff, B: 0xff, A: 0xff}
 	cyDateTrigTestBorderStr   = color.NRGBA{R: 0xd6, G: 0xdc, B: 0xe6, A: 0xff}
-	cyDateTrigTestBorder      = color.NRGBA{R: 0xe5, G: 0xe9, B: 0xf0, A: 0xff}
 	cyDateTrigTestText3       = color.NRGBA{R: 0x8d, G: 0x99, B: 0xaa, A: 0xff}
 	cyDateTrigTestText        = color.NRGBA{R: 0x1a, G: 0x24, B: 0x34, A: 0xff}
 	cyDateTrigTestPrimary     = color.NRGBA{R: 0x25, G: 0x63, B: 0xeb, A: 0xff}

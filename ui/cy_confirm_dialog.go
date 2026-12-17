@@ -256,6 +256,7 @@ func (d *CyConfirmDialog) CreateRenderer() fyne.WidgetRenderer {
 	if d.surface == nil {
 		p := d.padding
 		d.surface = newCyModalSurface(d.content, d.width, [4]float32{p, p, p, p})
+		d.surface.radius = cyConfirmRadius
 	}
 	r := &cyConfirmDialogRenderer{
 		dialog:  d,
@@ -918,14 +919,6 @@ func (r *cyConfirmRichTextRenderer) Refresh() {
 
 func (r *cyConfirmRichTextRenderer) Objects() []fyne.CanvasObject { return r.objects }
 func (r *cyConfirmRichTextRenderer) Destroy()                     {}
-
-// textItems 返回当前渲染出的文本片段（按行、按片段顺序），供同包测试断言。
-func (rt *cyConfirmRichText) textItems() []*canvas.Text {
-	if rt.rend == nil {
-		rt.CreateRenderer()
-	}
-	return rt.rend.items
-}
 
 // plainText 返回去掉格式标记后的纯文本（保留换行），用于测试核对无字面标记。
 func (rt *cyConfirmRichText) plainText() string {

@@ -359,13 +359,13 @@ func (l cyRatioGridLayout) Layout(_ []fyne.CanvasObject, size fyne.Size) {
 
 	colX := make([]float32, nCols)
 	x := float32(0)
-	for i := 0; i < nCols; i++ {
+	for i := range nCols {
 		colX[i] = x
 		x += colWidths[i] + gap
 	}
 	rowY := make([]float32, nRows)
 	y := float32(0)
-	for i := 0; i < nRows; i++ {
+	for i := range nRows {
 		rowY[i] = y
 		y += rowHeights[i] + gap
 	}
@@ -531,7 +531,7 @@ func (l cyRatioGridLayout) MinSize(_ []fyne.CanvasObject) fyne.Size {
 	}
 
 	reqAvail := float32(0)
-	for j := 0; j < nCols; j++ {
+	for j := range nCols {
 		if colMin[j] <= 0 || cols[j] <= 0 {
 			continue
 		}

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"image/color"
 	"log"
+	"slices"
 	"strings"
 	"testing"
 
@@ -83,12 +84,7 @@ func cyKioskTestAssertSize(t *testing.T, label string, got, want fyne.Size) {
 }
 
 func cyKioskTestContains(list []fyne.CanvasObject, target fyne.CanvasObject) bool {
-	for _, o := range list {
-		if o == target {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(list, target)
 }
 
 func cyKioskTestIndex(list []fyne.CanvasObject, target fyne.CanvasObject) int {
@@ -126,7 +122,6 @@ func TestCyKioskShell_TC_C03_01(t *testing.T) {
 	}
 
 	for _, tc := range cases {
-		tc := tc
 		t.Run(tc.name, func(t *testing.T) {
 			topBar := NewCyTopBar(CyTopBarOptions{})
 			alert := cyKioskTestBox(fyne.NewSize(400, 44))
@@ -229,7 +224,6 @@ func TestCyKioskShell_TC_C03_02(t *testing.T) {
 	}
 
 	for _, tc := range cases {
-		tc := tc
 		t.Run(tc.name, func(t *testing.T) {
 			alert := cyKioskTestBox(fyne.NewSize(400, 44))
 			content := cyKioskTestBox(fyne.NewSize(500, 300))
@@ -323,7 +317,6 @@ func TestCyKioskShell_TC_C03_03(t *testing.T) {
 	}
 
 	for _, tc := range cases {
-		tc := tc
 		t.Run(tc.name, func(t *testing.T) {
 			lower := newCyKioskTestTappable(fyne.NewSize(300, 200))
 			loginBtn := newCyKioskTestTappable(fyne.NewSize(120, 44))
@@ -364,7 +357,7 @@ func TestCyKioskShell_TC_C03_03(t *testing.T) {
 				pad.Left+innerW/2,
 				76+pad.Top+innerH/2,
 			)
-			for i := 0; i < 10; i++ {
+			for range 10 {
 				test.TapCanvas(c, lowerCenter)
 			}
 			if lower.taps != 0 {
@@ -391,7 +384,7 @@ func TestCyKioskShell_TC_C03_03(t *testing.T) {
 			shell.SetShowLogin(true)
 			cyKioskTestAssertSize(t, "loginOverlay size(again)", shell.loginOverlay.Size(), tc.size)
 			cyKioskTestAssertSize(t, "loginBlocker size(again)", shell.loginBlocker.Size(), tc.size)
-			for i := 0; i < 10; i++ {
+			for range 10 {
 				test.TapCanvas(c, lowerCenter)
 			}
 			if lower.taps != 1 {
@@ -442,7 +435,6 @@ func TestCyKioskShell_TC_C03_04(t *testing.T) {
 	}
 
 	for _, tc := range cases {
-		tc := tc
 		t.Run(tc.name, func(t *testing.T) {
 			content := cyKioskTestBox(fyne.NewSize(800, 1400))
 			shell, w := cyKioskTestMountWithTopBar(t, CyKioskShellOptions{
@@ -505,7 +497,6 @@ func TestCyKioskShell_TC_C03_05(t *testing.T) {
 	}
 
 	for _, tc := range cases {
-		tc := tc
 		t.Run(tc.name, func(t *testing.T) {
 			tasks := cyKioskTestBox(fyne.NewSize(500, 300))
 			device := cyKioskTestBox(fyne.NewSize(700, 1400))

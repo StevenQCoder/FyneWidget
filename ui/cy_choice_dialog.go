@@ -52,7 +52,6 @@ const (
 	cyChoiceRowBadgePadH     = float32(9)
 	cyChoiceRowBadgeRadius   = float32(99)
 	cyChoiceRowBadgeText     = "当前选中"
-	cyChoiceIconTonePrimary  = "primary"
 )
 
 // 组件私有色值：选中项边框 #a9c3f5 与徽标底 #eaf1ff 均来自规格 §5 C33 参数表。
@@ -162,6 +161,7 @@ func (d *CyChoiceDialog) CreateRenderer() fyne.WidgetRenderer {
 	if d.surface == nil {
 		p := d.padding
 		d.surface = newCyModalSurface(d.content, d.width, [4]float32{p, p, p, p})
+		d.surface.radius = cyChoiceRadius
 	}
 	r := &cyChoiceDialogRenderer{
 		dialog:  d,

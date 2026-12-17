@@ -162,9 +162,6 @@ func (h *CyToastHost) View() fyne.CanvasObject {
 	return h.view
 }
 
-// viewObject 返回内部视图 Widget（同包装配/测试用）。
-func (h *CyToastHost) viewObject() fyne.CanvasObject { return h.View() }
-
 // 画布几何代理方法（对齐 C30 CyOverlayHost 的包装写法）。
 func (h *CyToastHost) Size() fyne.Size {
 	if h == nil || h.view == nil {

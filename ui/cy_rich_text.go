@@ -58,14 +58,13 @@ func cyParseRichText(text string, allowCode bool) []cyRichLine {
 					tag, closeTag = "{code}", "{/code}"
 				}
 				rest := s[len(tag):]
-				end := strings.Index(rest, closeTag)
-				if end < 0 {
+				inner, after, found := strings.Cut(rest, closeTag)
+				if !found {
 					appendText(tag, bold, code)
 					s = rest
 					continue
 				}
-				inner := rest[:end]
-				s = rest[end+len(closeTag):]
+				s = after
 				if openB {
 					parseSegment(inner, true, code)
 				} else {

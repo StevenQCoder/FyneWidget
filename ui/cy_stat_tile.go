@@ -1,7 +1,6 @@
 package ui
 
 import (
-	"image/color"
 	"log"
 
 	"fyne.io/fyne/v2"
@@ -288,6 +287,3 @@ func (r *cyStatTileRenderer) MinSize() fyne.Size {
 func (r *cyStatTileRenderer) Objects() []fyne.CanvasObject { return r.objects }
 
 func (r *cyStatTileRenderer) Destroy() {}
-
-// cyStatTileValueColor 供测试与同包查询使用：数值固定取 text 令牌（DEMO .stat-num 继承正文色）。
-func cyStatTileValueColor() color.Color { return TokenColor(Text) }

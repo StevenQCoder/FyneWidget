@@ -90,7 +90,6 @@ var (
 	cyOptCardTestDisabledBg  = color.NRGBA{R: 0xf6, G: 0xf7, B: 0xf9, A: 0xff}
 	cyOptCardTestBadgeBg     = color.NRGBA{R: 0xdc, G: 0xe9, B: 0xff, A: 0xff}
 	cyOptCardTestDisBadgeBg  = color.NRGBA{R: 0xec, G: 0xef, B: 0xf3, A: 0xff}
-	cyOptCardTestText        = color.NRGBA{R: 0x1a, G: 0x24, B: 0x34, A: 0xff}
 	cyOptCardTestText2       = color.NRGBA{R: 0x5b, G: 0x68, B: 0x79, A: 0xff}
 	cyOptCardTestText3       = color.NRGBA{R: 0x8d, G: 0x99, B: 0xaa, A: 0xff}
 )

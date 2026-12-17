@@ -219,7 +219,7 @@ func NewCyTopBar(o CyTopBarOptions) *CyTopBar {
 			b.dispatchAction(cyTopBarActionCheck)
 		},
 	})
-	for i := 0; i < cyTopBarButtonCount; i++ {
+	for i := range cyTopBarButtonCount {
 		b.buttons[i] = b.newTopBarButton(i)
 	}
 	return b

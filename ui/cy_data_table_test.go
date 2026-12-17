@@ -81,12 +81,6 @@ func (r *cyDataTableTestButtonRenderer) Objects() []fyne.CanvasObject {
 }
 func (r *cyDataTableTestButtonRenderer) Destroy() {}
 
-func cyDataTableTestBox(w, h float32) *canvas.Rectangle {
-	rect := canvas.NewRectangle(color.Transparent)
-	rect.SetMinSize(fyne.NewSize(w, h))
-	return rect
-}
-
 // TC-C16-01：4 列（含 1 个权重列）与 8 行，宽 600 布局 → 固定列宽按 Width、权重列占剩余宽度、
 // 行高 ≥42；表头高 34 且不随滚动移动。
 func TestCyDataTable_TC_C16_01(t *testing.T) {

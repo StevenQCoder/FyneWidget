@@ -229,10 +229,6 @@ type cyDateTriggerRenderer struct {
 	valueHeight float32
 }
 
-func (r *cyDateTriggerRenderer) effectiveSize() fyne.Size {
-	return r.trigger.Size()
-}
-
 func (r *cyDateTriggerRenderer) paint(size fyne.Size) {
 	d := r.trigger
 	m := d.metrics()

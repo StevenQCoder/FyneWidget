@@ -183,8 +183,6 @@ type cyDescGridRenderer struct {
 
 var _ fyne.WidgetRenderer = (*cyDescGridRenderer)(nil)
 
-func (r *cyDescGridRenderer) boxed() bool { return r.g.style == cyDescGridStyleBoxed }
-
 func (r *cyDescGridRenderer) columnGap() float32 {
 	if r.g.style == cyDescGridStyleGrid {
 		return cyDescGridGridGap

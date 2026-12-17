@@ -16,12 +16,11 @@ import (
 // Submit 入口与底部动作栏。不持有业务数据、不引用具体字段组件类型。
 
 const (
-	cyFormDefaultColumns int     = 2 // 规格默认值；零值越界按 TC-C29-09 钳制为 1
-	cyFormMinColumns     int     = 1
-	cyFormMaxColumns     int     = 3
-	cyFormDefaultGap     float32 = 14
-	cyFormMinGap         float32 = 8
-	cyFormMaxGap         float32 = 20
+	cyFormMinColumns int     = 1
+	cyFormMaxColumns int     = 3
+	cyFormDefaultGap float32 = 14
+	cyFormMinGap     float32 = 8
+	cyFormMaxGap     float32 = 20
 
 	cyFormActionMarginTop float32 = 16
 	cyFormActionPadV      float32 = 14

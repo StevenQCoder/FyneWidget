@@ -84,15 +84,6 @@ func cyCalTestFindCell(r *cyCalendarPickerRenderer, date string) *cyDayCell {
 	return nil
 }
 
-func cyCalTestFindCellByDay(r *cyCalendarPickerRenderer, day int, other bool) *cyDayCell {
-	for _, c := range r.cells {
-		if c.day == day && c.other == other {
-			return c
-		}
-	}
-	return nil
-}
-
 func cyCalTestNextMonthFirst(y int, m time.Month) string {
 	first := time.Date(y, m, 1, 0, 0, 0, 0, time.Local)
 	offset := (int(first.Weekday()) + 6) % 7
@@ -225,7 +216,7 @@ func TestCyCalendarPicker_TC_C34_01(t *testing.T) {
 			cyCalTestApprox(t, "cell[0].Height", r.cells[0].Size().Height, cellH)
 			cyCalTestApprox(t, "cell gap", r.cells[1].Position().X-(r.cells[0].Position().X+r.cells[0].Size().Width), gap)
 			cyCalTestApprox(t, "row gap", r.cells[7].Position().Y-(r.cells[0].Position().Y+cellH), gap)
-			for i := 0; i < 7; i++ {
+			for i := range 7 {
 				cyCalTestApprox(t, "row0 same Y", r.cells[i].Position().Y, r.cells[0].Position().Y)
 			}
 			cyCalTestApprox(t, "cell[7] row1", r.cells[7].Position().X, r.cells[0].Position().X)

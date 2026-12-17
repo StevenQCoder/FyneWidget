@@ -109,14 +109,6 @@ var cyStatusTagTestExpected = []struct {
 	{"idle", "空闲", color.NRGBA{R: 0x64, G: 0x74, B: 0x8b, A: 0xff}, color.NRGBA{R: 0xf0, G: 0xf3, B: 0xf8, A: 0xff}},
 }
 
-func cyStatusTagTestLayout(t *testing.T, tag *CyStatusTag, size fyne.Size) *cyStatusTagRenderer {
-	t.Helper()
-	r := test.WidgetRenderer(tag).(*cyStatusTagRenderer)
-	tag.Resize(size)
-	r.Layout(size)
-	return r
-}
-
 // cyStatusTagTestMinWidth 按规格 §5 C09 MinSize 公式计算期望宽度：
 // 内边距(左右) + 圆点 + 间距 + 文本宽（plain 无圆点与间距）。
 func cyStatusTagTestMinWidth(label string, mini, plain bool) float32 {

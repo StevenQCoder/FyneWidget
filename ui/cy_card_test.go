@@ -2,6 +2,7 @@ package ui
 
 import (
 	"image/color"
+	"slices"
 	"strings"
 	"testing"
 
@@ -64,12 +65,7 @@ func cyCardTestApproxSize(t *testing.T, name string, got, want fyne.Size) {
 }
 
 func cyCardTestContainsObject(objs []fyne.CanvasObject, target fyne.CanvasObject) bool {
-	for _, o := range objs {
-		if o == target {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(objs, target)
 }
 
 // TC-C05-01：给定 Title/Subtitle/Icon/HeaderTools/Body，布局后应渲染卡头与主体，
@@ -463,10 +459,10 @@ func TestCyCard_TC_C05_04(t *testing.T) {
 			cyCardTestApproxSize(t, "MinSize", card.MinSize(), fyne.NewSize(200, 150))
 
 			// 只读组件：不实现触摸交互接口
-			if _, ok := interface{}(card).(fyne.Tappable); ok {
+			if _, ok := any(card).(fyne.Tappable); ok {
 				t.Error("CyCard must not implement fyne.Tappable")
 			}
-			if _, ok := interface{}(card).(fyne.Draggable); ok {
+			if _, ok := any(card).(fyne.Draggable); ok {
 				t.Error("CyCard must not implement fyne.Draggable")
 			}
 

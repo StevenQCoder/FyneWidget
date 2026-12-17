@@ -2,7 +2,6 @@ package ui
 
 import (
 	"image/color"
-	"math"
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
@@ -204,16 +203,3 @@ func (r *cyModalSurfaceRenderer) Refresh() {
 func (r *cyModalSurfaceRenderer) Objects() []fyne.CanvasObject { return r.objects }
 
 func (r *cyModalSurfaceRenderer) Destroy() {}
-
-func cyClampFloat32(v, minV, maxV float32) float32 {
-	if math.IsNaN(float64(v)) {
-		return minV
-	}
-	if v < minV {
-		return minV
-	}
-	if v > maxV {
-		return maxV
-	}
-	return v
-}

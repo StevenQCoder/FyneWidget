@@ -660,13 +660,13 @@ func (r *cyOptionCardGroupRenderer) Layout(size fyne.Size) {
 	r.rowHeights = rowH
 	r.placements = r.placements[:0]
 	y := float32(0)
-	for row := 0; row < rows; row++ {
+	for row := range rows {
 		h := rowH[row]
 		if h < m.minHeight {
 			h = m.minHeight
 			rowH[row] = h
 		}
-		for col := 0; col < cols; col++ {
+		for col := range cols {
 			i := row*cols + col
 			if i >= len(g.cards) {
 				break

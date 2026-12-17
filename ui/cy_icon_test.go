@@ -330,7 +330,7 @@ func TestCyIconCacheReuseAndBarcodeStroke(t *testing.T) {
 	first := NewCyIcon("printer", 18, cyIconTestPrimary)
 	firstRes := cyIconTestCachedResource(t, key)
 
-	for n := 0; n < 1000; n++ {
+	for n := range 1000 {
 		icon := NewCyIcon("printer", 18, cyIconTestPrimary)
 		if icon.MinSize() != fyne.NewSize(18, 18) {
 			t.Fatalf("iteration %d MinSize = %v", n, icon.MinSize())

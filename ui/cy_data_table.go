@@ -234,23 +234,6 @@ func (t *CyDataTable) effectiveRowMinHeight() float32 {
 	return h
 }
 
-func (t *CyDataTable) rowHeightFor(row TableRow) float32 {
-	_, padV := t.cellPadding()
-	var maxCellH float32
-	for _, col := range t.columns {
-		if cell := row.Cells[col.Key]; cell != nil {
-			if mh := cell.MinSize().Height; mh > maxCellH {
-				maxCellH = mh
-			}
-		}
-	}
-	h := t.effectiveRowMinHeight()
-	if content := maxCellH + 2*padV; content > h {
-		h = content
-	}
-	return h
-}
-
 func cyTableTextAlign(align string) fyne.TextAlign {
 	switch align {
 	case "right":
