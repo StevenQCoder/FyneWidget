@@ -40,7 +40,7 @@ Fyne 桌面端依赖 CGO 与系统图形库，**构建期**各平台需预装：
 | 平台 | 构建期系统依赖 | 安装命令 |
 |---|---|---|
 | macOS | Xcode Command Line Tools（提供 C 编译器与系统头文件） | `xcode-select --install` |
-| Ubuntu | gcc + OpenGL 开发库 + X11 开发库 | `sudo apt install -y gcc libgl1-mesa-dev xorg-dev` |
+| Ubuntu | gcc + OpenGL 开发库 + X11 开发库 + Wayland 开发库 | `sudo apt install -y gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev` |
 | Windows | Go + C 编译器（MSYS2 mingw-w64） | MSYS2 中 `pacman -S mingw-w64-x86_64-gcc` |
 
 **运行期**：macOS / Windows 无需额外依赖；Ubuntu 桌面版自带 GL 运行时，无头环境（CI/服务器）跑 GUI 需 `xvfb`。
