@@ -166,7 +166,8 @@ func TestCyConfirmDialog_TC_C32_02(t *testing.T) {
 		{"compact_1366x768", fyne.NewSize(1366, 768)},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			test.NewTempApp(t)
+			a := test.NewTempApp(t)
+			a.Settings().SetTheme(NewCyTheme(CyThemeOptions{}))
 			longValue := strings.Repeat("任务信息较长需换行展示", 8)
 			labels := []string{
 				"打印任务号", "发货单号", "客户名称", "创盈编码", "快递面单",
