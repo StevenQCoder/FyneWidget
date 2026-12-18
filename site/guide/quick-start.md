@@ -6,8 +6,8 @@
 
 | 项目 | 要求 |
 |---|---|
-| Go | ≥ 1.22 |
-| Fyne | v2.8.4（`go.mod` 已声明；组件使用 `CardRadius` 等 v2.8 API） |
+| Go | ≥ 1.26 |
+| Fyne | v2.8.5（`go.mod` 已声明；组件使用 `CardRadius` 等 v2.8 API） |
 | 图形 | 桌面端构建依赖 CGO 与系统图形库（macOS / Windows / Linux）；单元测试使用 Fyne 测试驱动，无需图形窗口 |
 
 ## 2. 引入组件库

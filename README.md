@@ -1,7 +1,7 @@
 # TriwinFyneWidget
 
-[![Go](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
-[![Fyne](https://img.shields.io/badge/Fyne-v2.8.4-blue)](https://fyne.io/)
+[![Go](https://img.shields.io/badge/Go-1.26%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Fyne](https://img.shields.io/badge/Fyne-v2.8.5-blue)](https://fyne.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![CI](https://github.com/StevenQCoder/FyneWidget/actions/workflows/ci.yml/badge.svg)](https://github.com/StevenQCoder/FyneWidget/actions/workflows/ci.yml)
 
@@ -18,8 +18,8 @@
 
 ## 环境要求
 
-- Go 1.22 及以上
-- Fyne v2.8.4（`go.mod` 声明，组件使用 `CardRadius` 等 v2.8 API）
+- Go 1.26 及以上
+- Fyne v2.8.5（`go.mod` 声明，组件使用 `CardRadius` 等 v2.8 API）
 - 桌面端构建依赖 CGO 及系统图形库；单元测试使用 Fyne 测试驱动，无需图形窗口
 
 > 模块路径为 `github.com/StevenQCoder/FyneWidget`；如实际仓库地址不同，请同步修改 `go.mod` 的 `module` 声明与本文档中的导入路径。
