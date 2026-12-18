@@ -11,7 +11,7 @@ import (
 	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
 
-	"github.com/triwin/TriwinFyneWidget/ui"
+	"github.com/StevenQCoder/FyneWidget/ui"
 )
 
 var previewIconNames = []string{

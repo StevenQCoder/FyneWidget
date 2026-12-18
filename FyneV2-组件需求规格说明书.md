@@ -171,7 +171,7 @@ Fyne 中无 CSS 媒体查询，由 `C04 CyRatioGridLayout` 及 `C01 CyTheme` 在
 - 分层：**基础**（C01–C02）→ **布局**（C03–C06）→ **导航**（C07–C08）→ **数据展示**（C09–C18）→ **交互与表单**（C19–C29）→ **反馈与弹层**（C30–C35）→ **业务复合**（B01–B08，第 6 章）。
 - 所有属性禁用中文/拼音命名，采用 Element Plus 语义的英文驼峰（如 `Kind`≈`type`、`Size`≈`size`、`Disabled`≈`disabled`、`Value`≈`v-model`、`OnTapped`≈`@click`、`OnChanged`≈`@change`）。
 - 对应 Element Plus 的「推演原则」：① 先取语义等价组件；② Element Plus 无独立组件时由 `el-button/el-radio-group/el-dialog` 等组合推演；③ 元器件严格按 Fyne 可实现字段落表，不照搬 CSS 虚拟属性。
-- 包与模块（2026-12-17 确认，TBD-02）：模块 `github.com/triwin/TriwinFyneWidget`，43 个组件统一落仓库根 `ui/` 包（导入路径 `github.com/triwin/TriwinFyneWidget/ui`，包名 `ui`）；共享基元固定为 `ui/cy_primitives.go`、`ui/cy_span_grid.go`、`ui/cy_cfg_block.go`；资源由 `ui/cy_assets.go` 以 `//go:embed` 嵌入 `ui/assets/icons/`（32 个 24×24 SVG，默认线宽 1.8）与 `ui/assets/fonts/`（Noto Sans SC Regular/Bold + Mono 子集，附 OFL 许可文件）。存量 `widget/*` 与 `theme` 为 v0.x 资产，保持不动、不与 `ui` 混用。
+- 包与模块（2026-12-17 确认，TBD-02）：模块 `github.com/StevenQCoder/FyneWidget`，43 个组件统一落仓库根 `ui/` 包（导入路径 `github.com/StevenQCoder/FyneWidget/ui`，包名 `ui`）；共享基元固定为 `ui/cy_primitives.go`、`ui/cy_span_grid.go`、`ui/cy_cfg_block.go`；资源由 `ui/cy_assets.go` 以 `//go:embed` 嵌入 `ui/assets/icons/`（32 个 24×24 SVG，默认线宽 1.8）与 `ui/assets/fonts/`（Noto Sans SC Regular/Bold + Mono 子集，附 OFL 许可文件）。存量 `widget/*` 与 `theme` 为 v0.x 资产，保持不动、不与 `ui` 混用。
 - 接口写法统一（TBD-01）：构造统一 `NewCy<Name>(o Cy<Name>Options) *Cy<Name>`，示例统一 `ui.New…(ui.Cy…Options{…})`；规格 §5 旧简写（如 `cy.NewCard(cy.CardOptions{…})`、`ProgressOpts`）按附录 A 写法归一，仅统一命名与参数位置，不新增能力。
 
 ---
@@ -2091,7 +2091,7 @@ B06 LogsView
 
 ```go
 // ---------------- 包与模块 ----------------
-// 模块：github.com/triwin/TriwinFyneWidget；包：仓库根 ui/（导入路径 github.com/triwin/TriwinFyneWidget/ui，包名 ui）。
+// 模块：github.com/StevenQCoder/FyneWidget；包：仓库根 ui/（导入路径 github.com/StevenQCoder/FyneWidget/ui，包名 ui）。
 package ui
 
 import (

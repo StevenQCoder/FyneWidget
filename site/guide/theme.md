@@ -5,7 +5,7 @@
 ## 1. 初始化
 
 ```go
-import "github.com/triwin/TriwinFyneWidget/ui"
+import "github.com/StevenQCoder/FyneWidget/ui"
 
 a := app.New()
 th := ui.NewCyTheme(ui.CyThemeOptions{})

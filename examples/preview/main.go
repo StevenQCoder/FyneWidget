@@ -9,7 +9,7 @@ import (
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/widget"
 
-	"github.com/triwin/TriwinFyneWidget/ui"
+	"github.com/StevenQCoder/FyneWidget/ui"
 )
 
 // previewContext 保存预览程序共享的应用与主题实例。

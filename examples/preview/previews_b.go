@@ -6,7 +6,7 @@ import (
 	"fyne.io/fyne/v2/container"
 	"fyne.io/fyne/v2/widget"
 
-	"github.com/triwin/TriwinFyneWidget/ui"
+	"github.com/StevenQCoder/FyneWidget/ui"
 )
 
 // previewBTextLabel 返回可换行的普通文本标签，避免窄卡片中标签撑大最小宽度。

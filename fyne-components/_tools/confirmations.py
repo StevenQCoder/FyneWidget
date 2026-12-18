@@ -16,8 +16,8 @@ GLOBAL = [
      'C21–C24、C33 构造按 `NewCy<Name>(o Cy<Name>Options) *Cy<Name>` 冻结；'
      'C32 选项类型名由 `CyConfirmOptions` 更名为 `CyConfirmDialogOptions`（尚未实现，无兼容包袱）。'),
     ('TBD-02', 'Go 包路径（如 `internal/ui` 或 `pkg/ui`）与模块名；共享基元文件名',
-     '确认。模块为 `github.com/triwin/TriwinFyneWidget`，43 组件统一落在仓库根 `ui/` 包（导入路径 '
-     '`github.com/triwin/TriwinFyneWidget/ui`，包名 `ui`）；共享基元文件固定为 `ui/cy_primitives.go`、'
+     '确认。模块为 `github.com/StevenQCoder/FyneWidget`，43 组件统一落在仓库根 `ui/` 包（导入路径 '
+     '`github.com/StevenQCoder/FyneWidget/ui`，包名 `ui`）；共享基元文件固定为 `ui/cy_primitives.go`、'
      '`ui/cy_span_grid.go`、`ui/cy_cfg_block.go`；现有 `widget/*` 与 `theme` 为 v0.x 存量，保持不动、不与 `ui` 混用。'),
     ('TBD-03', '规格 §5 提到但附录 A 未冻结的方法签名（`SetTitle`、`SetState`、`SetValue`、`SetRows` 等）',
      '确认。全部按 §9.3 组件清单中给出的签名冻结并在规格附录 A 补录；无 setter 组件（C14、C18、C20、C21、'
@@ -47,7 +47,7 @@ AUTO = [
     ('CONF-AUTO-03', 'B 层对外 Go 接口未冻结（B01–B08）',
      '确认以各开发文档 §4 的建议签名为冻结基线（B01 增加 `HideDemoEntry bool`），规格附录 A 补录后即视为冻结。'),
     ('CONF-AUTO-04', 'Go 包路径、模块名与共享基元文件名',
-     '确认见 TBD-02：仓库根 `ui/` 包（`github.com/triwin/TriwinFyneWidget/ui`），共享基元文件 '
+     '确认见 TBD-02：仓库根 `ui/` 包（`github.com/StevenQCoder/FyneWidget/ui`），共享基元文件 '
      '`ui/cy_primitives.go`、`ui/cy_span_grid.go`、`ui/cy_cfg_block.go`。'),
     ('CONF-AUTO-05', '图标/字体资源嵌入与未知图标回退',
      '确认见 TBD-04 与 C02：`ui/cy_assets.go` + `ui/assets/icons/` + `ui/assets/fonts/`；未知图标名回退 `info` 并记调试日志。'),

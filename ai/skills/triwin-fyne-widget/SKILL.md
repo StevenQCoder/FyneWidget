@@ -10,7 +10,7 @@ description: >-
 # TriwinFyneWidget 组件库技能（消费侧）
 
 本技能面向「在业务项目里用 TriwinFyneWidget 写 Fyne 页面」，不涉及组件库自身实现。
-模块 `github.com/triwin/TriwinFyneWidget`，组件包 `ui`（导入路径 `github.com/triwin/TriwinFyneWidget/ui`）。
+模块 `github.com/StevenQCoder/FyneWidget`，组件包 `ui`（导入路径 `github.com/StevenQCoder/FyneWidget/ui`）。
 
 ## 强制工作流（每次都要）
 

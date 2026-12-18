@@ -1,6 +1,6 @@
 # TriwinFyneWidget
 
-> 基于 Fyne v2 的可复用桌面端 UI 组件库，面向 Triwin 体系内的桌面程序，提供统一的视觉令牌与 43 个常用业务组件（35 个 C 组件 + 8 个 B 业务复合视图）。模块路径 `github.com/triwin/TriwinFyneWidget`，组件包名 `ui`，导入路径 `github.com/triwin/TriwinFyneWidget/ui`。默认语言中文，支持多语言（zh-CN / en-US）。目标运行环境为 15.6" 触摸工控机（1920×1080、1366×768）。
+> 基于 Fyne v2 的可复用桌面端 UI 组件库，面向 Triwin 体系内的桌面程序，提供统一的视觉令牌与 43 个常用业务组件（35 个 C 组件 + 8 个 B 业务复合视图）。模块路径 `github.com/StevenQCoder/FyneWidget`，组件包名 `ui`，导入路径 `github.com/StevenQCoder/FyneWidget/ui`。默认语言中文，支持多语言（zh-CN / en-US）。目标运行环境为 15.6" 触摸工控机（1920×1080、1366×768）。
 
 ## 快速开始
 

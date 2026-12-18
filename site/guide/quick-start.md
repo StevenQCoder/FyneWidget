@@ -1,6 +1,6 @@
 # 快速开始 · 在业务项目中使用 TriwinFyneWidget
 
-本文说明如何把 `TriwinFyneWidget` 组件库引入一个真实的 Fyne 业务项目并正确使用。组件库包名为 `ui`，模块路径 `github.com/triwin/TriwinFyneWidget`，导入路径 `github.com/triwin/TriwinFyneWidget/ui`。
+本文说明如何把 `TriwinFyneWidget` 组件库引入一个真实的 Fyne 业务项目并正确使用。组件库包名为 `ui`，模块路径 `github.com/StevenQCoder/FyneWidget`，导入路径 `github.com/StevenQCoder/FyneWidget/ui`。
 
 ## 1. 环境要求
 
@@ -15,7 +15,7 @@
 ### 2.1 正式依赖（发布到可访问模块源后）
 
 ```bash
-go get github.com/triwin/TriwinFyneWidget@latest
+go get github.com/StevenQCoder/FyneWidget@latest
 ```
 
 ### 2.2 本地联调（业务模块与本仓库同机）
@@ -23,8 +23,8 @@ go get github.com/triwin/TriwinFyneWidget@latest
 在**业务项目**的模块根目录执行：
 
 ```bash
-go mod edit -require=github.com/triwin/TriwinFyneWidget@v0.0.0
-go mod edit -replace=github.com/triwin/TriwinFyneWidget=../TriwinFyneWidget
+go mod edit -require=github.com/StevenQCoder/FyneWidget@v0.0.0
+go mod edit -replace=github.com/StevenQCoder/FyneWidget=../FyneWidget
 go mod tidy
 ```
 
@@ -40,7 +40,7 @@ import (
 	"fyne.io/fyne/v2/app"
 	"fyne.io/fyne/v2/container"
 
-	"github.com/triwin/TriwinFyneWidget/ui"
+	"github.com/StevenQCoder/FyneWidget/ui"
 )
 
 func main() {

@@ -1,4 +1,4 @@
-module github.com/triwin/TriwinFyneWidget
+module github.com/StevenQCoder/FyneWidget
 
 go 1.22.0
 

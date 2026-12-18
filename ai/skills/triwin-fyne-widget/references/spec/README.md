@@ -5,7 +5,7 @@
 ## 1. 接入
 
 ```go
-import "github.com/triwin/TriwinFyneWidget/ui"
+import "github.com/StevenQCoder/FyneWidget/ui"
 
 a := app.New()
 a.Settings().SetTheme(ui.NewCyTheme(ui.CyThemeOptions{})) // 主题
@@ -15,8 +15,8 @@ ui.SetLocale(ui.LocaleZhCN)                              // 语言（默认中�
 本地联调用 `replace`：
 
 ```bash
-go mod edit -require=github.com/triwin/TriwinFyneWidget@v0.0.0
-go mod edit -replace=github.com/triwin/TriwinFyneWidget=../TriwinFyneWidget
+go mod edit -require=github.com/StevenQCoder/FyneWidget@v0.0.0
+go mod edit -replace=github.com/StevenQCoder/FyneWidget=../FyneWidget
 go mod tidy
 ```
 

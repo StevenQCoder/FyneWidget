@@ -33,7 +33,7 @@
 
 - **语言**：Go ≥ 1.22（`go.mod` 声明 `go 1.22.0`）
 - **GUI 框架**：Fyne `fyne.io/fyne/v2 v2.8.4`
-- **组件库**：本仓库 `github.com/triwin/TriwinFyneWidget/ui`（源码内引用，无需发布）
+- **组件库**：本仓库 `github.com/StevenQCoder/FyneWidget/ui`（源码内引用，无需发布）
 
 Fyne 桌面端依赖 CGO 与系统图形库，**构建期**各平台需预装：
 

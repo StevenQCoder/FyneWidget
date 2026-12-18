@@ -4,7 +4,7 @@
 
 ## 特性
 
-- **单包即用**：全部 43 个组件位于同一 `ui` 包（导入路径 `github.com/triwin/TriwinFyneWidget/ui`），构造统一 `ui.NewCy<Name>(ui.Cy<Name>Options{...})`。
+- **单包即用**：全部 43 个组件位于同一 `ui` 包（导入路径 `github.com/StevenQCoder/FyneWidget/ui`），构造统一 `ui.NewCy<Name>(ui.Cy<Name>Options{...})`。
 - **统一设计令牌**：`CyTheme`（C01）集中提供颜色、字体、字号、圆角、间距与断点令牌，浅色/深色一致切换。
 - **默认中文 + 多语言**：内置文案默认简体中文，`ui.SetLocale(ui.LocaleEnUS)` 一键切换英语，无需改组件代码。
 - **七层功能域分类**：43 组件按 01 基础～07 业务复合七层分类（见下方清单），同一 `ui` 包内按功能域组织文档。
@@ -17,7 +17,7 @@
 - Fyne v2.8.4（`go.mod` 声明，组件使用 `CardRadius` 等 v2.8 API）
 - 桌面端构建依赖 CGO 及系统图形库；单元测试使用 Fyne 测试驱动，无需图形窗口
 
-> 模块路径为 `github.com/triwin/TriwinFyneWidget`；如实际仓库地址不同，请同步修改 `go.mod` 的 `module` 声明与本文档中的导入路径。
+> 模块路径为 `github.com/StevenQCoder/FyneWidget`；如实际仓库地址不同，请同步修改 `go.mod` 的 `module` 声明与本文档中的导入路径。
 
 ## 快速开始
 
@@ -26,14 +26,14 @@
 仓库发布到可访问的 Go 模块源后：
 
 ```bash
-go get github.com/triwin/TriwinFyneWidget@latest
+go get github.com/StevenQCoder/FyneWidget@latest
 ```
 
 本地联调（在业务模块根目录使用 `replace` 指向本仓库）：
 
 ```bash
-go mod edit -require=github.com/triwin/TriwinFyneWidget@v0.0.0
-go mod edit -replace=github.com/triwin/TriwinFyneWidget=../TriwinFyneWidget
+go mod edit -require=github.com/StevenQCoder/FyneWidget@v0.0.0
+go mod edit -replace=github.com/StevenQCoder/FyneWidget=../FyneWidget
 go mod tidy
 ```
 
@@ -47,7 +47,7 @@ import (
 	"fyne.io/fyne/v2/app"
 	"fyne.io/fyne/v2/container"
 
-	"github.com/triwin/TriwinFyneWidget/ui"
+	"github.com/StevenQCoder/FyneWidget/ui"
 )
 
 func main() {
