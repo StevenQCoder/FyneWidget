@@ -83,6 +83,9 @@ func main() {
 ├── site/                          # 文档站：组件说明 + SVG 效果图 + 集成指南
 ├── ai/                            # AI 能力：Skills 技能包 + MCP 服务器
 ├── examples/preview/              # 全 43 组件可视化预览程序
+├── scripts/                       # 跨平台打包脚本（package.sh）
+├── bin/                           # 构建产物（git 忽略）
+├── dist/                          # 打包产物（git 忽略）
 ├── docs/                          # 文档导航
 ├── FyneV2-组件需求规格说明书.md   # 需求与设计基线（v1.0，唯一事实源）
 ├── llms.txt                       # LLMs 上下文入口
@@ -127,9 +130,14 @@ func main() {
 make check          # gofmt 检查 + go vet + go test ./...
 make test           # 仅运行单元测试
 make preview        # 运行全 43 组件可视化预览（go run ./examples/preview）
+make build          # 构建当前平台可执行文件到 bin/
+make package        # 构建并封装当前平台安装包到 dist/
+make build-all      # 交叉构建 macOS/Ubuntu/Windows 四个目标
 make docs-gen       # 重新生成 fyne-components 组件文档
 make docs-check     # 组件文档自检
 ```
+
+跨平台构建、打包与各平台运行/验证要求详见 [docs/preview-build.md](docs/preview-build.md)。
 
 ## 文档索引
 
@@ -137,6 +145,7 @@ make docs-check     # 组件文档自检
 - [组件文档总览（43 组件双文档）](fyne-components/README.md)
 - [组件说明 + SVG 效果图](site/components/README.md)
 - [快速开始 / 业务集成](site/guide/quick-start.md)
+- [跨平台预览程序构建与运行](docs/preview-build.md)
 - [文档导航](docs/README.md)
 
 ## 版本与兼容性

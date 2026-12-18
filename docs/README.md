@@ -11,6 +11,7 @@
 | [site/guide/i18n.md](../site/guide/i18n.md) | 多语言机制：`SetLocale` / `CurrentLocale` / 内置文案覆盖范围 / 扩展新语言 | 切换或扩展语言 |
 | [site/guide/theme.md](../site/guide/theme.md) | 主题与设计令牌：`CyTheme` / `CyPalette` / 断点 / 字号与紧凑 | 定制主题与令牌 |
 | [site/components/README.md](../site/components/README.md) | 43 组件说明 + SVG 效果图索引 | 查组件定位与参数 |
+| [preview-build.md](./preview-build.md) | 跨平台预览程序：结构、依赖、构建、打包、三平台运行与验证矩阵 | 构建/分发预览程序 |
 
 ## 使用顺序（按角色）
 
