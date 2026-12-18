@@ -64,6 +64,24 @@ func TestCyButton_TC_C19_01(t *testing.T) {
 	}
 }
 
+// 补充：按钮圆角按尺寸分档（DEMO .btn-xs=7 / .btn=8 / .btn-lg=10）。
+func TestCyButton_SizeTieredRadius(t *testing.T) {
+	cases := map[string]float32{
+		"xs":    7,
+		"sm":    7,
+		"md":    8,
+		"touch": 8,
+		"lg":    10,
+	}
+	for size, want := range cases {
+		b := NewCyButton(CyButtonOptions{Text: "按钮", Size: size})
+		r := cyButtonTestRenderer(t, b)
+		if got := r.outer.CornerRadius; got != want {
+			t.Errorf("size %s radius = %v, want %v", size, got, want)
+		}
+	}
+}
+
 func TestCyButton_TC_C19_02(t *testing.T) {
 	cases := []struct {
 		kind       string

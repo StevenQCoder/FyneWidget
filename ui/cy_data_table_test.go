@@ -9,6 +9,7 @@ import (
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
+	"fyne.io/fyne/v2/driver/desktop"
 	"fyne.io/fyne/v2/test"
 	"fyne.io/fyne/v2/widget"
 )
@@ -559,6 +560,136 @@ func TestCyDataTable_CellHelpers(t *testing.T) {
 	}
 	if b1.Position().X <= 0 {
 		t.Errorf("action row buttons should be right aligned, b1.x=%v", b1.Position().X)
+	}
+}
+
+// 补充：行 hover 态（对齐 DEMO .row-click:hover）——MouseIn 显示 hover 底、MouseOut 恢复，
+// 填充优先级 pressed > hovered > highlighted > surface。
+func TestCyDataTable_RowHover(t *testing.T) {
+	test.NewTempApp(t)
+	cols := []TableColumn{
+		{Key: "a", Title: "列A", Weight: 1},
+	}
+	rows := []TableRow{
+		{ID: "R-1", Cells: map[string]fyne.CanvasObject{"a": cyCellLine("A1", fyne.TextStyle{}, "")}},
+		{ID: "R-2", Cells: map[string]fyne.CanvasObject{"a": cyCellLine("A2", fyne.TextStyle{}, "")}},
+	}
+	table := NewCyDataTable(CyDataTableOptions{
+		Columns:         cols,
+		Rows:            rows,
+		Dense:           true,
+		ShowHeader:      true,
+		HighlightTopRow: true,
+	})
+	_ = cyDataTableTestRenderer(t, table)
+
+	// 编译期断言：行实现 desktop.Hoverable。
+	var _ desktop.Hoverable = table.rowWidgets[0]
+
+	// cyTableRowFill 优先级。
+	if got := cyDataTableTestNRGBA(cyTableRowFill(false, false, false)); got != cyDataTableTestNRGBA(TokenColor(Surface)) {
+		t.Errorf("normal fill = %+v, want surface", got)
+	}
+	if got := cyDataTableTestNRGBA(cyTableRowFill(true, false, false)); got != cyDataTableTestNRGBA(cyTableRowHighlightBg) {
+		t.Errorf("highlight fill = %+v, want highlight", got)
+	}
+	if got := cyDataTableTestNRGBA(cyTableRowFill(false, false, true)); got != cyDataTableTestNRGBA(cyTableRowHoverBg) {
+		t.Errorf("hover fill = %+v, want hover", got)
+	}
+	if got := cyDataTableTestNRGBA(cyTableRowFill(true, false, true)); got != cyDataTableTestNRGBA(cyTableRowHoverBg) {
+		t.Errorf("hover-on-highlight fill = %+v, want hover", got)
+	}
+	if got := cyDataTableTestNRGBA(cyTableRowFill(false, true, true)); got != cyDataTableTestNRGBA(cyTableRowPressedBg) {
+		t.Errorf("pressed fill = %+v, want pressed (pressed wins over hover)", got)
+	}
+	if got := cyDataTableTestNRGBA(cyTableRowFill(true, true, true)); got != cyDataTableTestNRGBA(cyTableRowHighlightPressedBg) {
+		t.Errorf("highlight pressed fill = %+v, want highlight pressed", got)
+	}
+
+	// MouseIn/MouseOut 切换渲染背景（首行高亮态下 hover 也覆盖为 hover 蓝）。
+	row0 := table.rowWidgets[0]
+	rr0 := row0.rend
+	row0.MouseIn(&desktop.MouseEvent{})
+	if got := cyDataTableTestNRGBA(rr0.bg.FillColor); got != cyDataTableTestNRGBA(cyTableRowHoverBg) {
+		t.Errorf("MouseIn bg = %+v, want hover (hover overrides highlight)", got)
+	}
+	row0.MouseOut()
+	if got := cyDataTableTestNRGBA(rr0.bg.FillColor); got != cyDataTableTestNRGBA(cyTableRowHighlightBg) {
+		t.Errorf("MouseOut bg = %+v, want highlight restored", got)
+	}
+
+	// 非高亮行 hover 后恢复 surface。
+	row1 := table.rowWidgets[1]
+	rr1 := row1.rend
+	row1.MouseIn(&desktop.MouseEvent{})
+	if got := cyDataTableTestNRGBA(rr1.bg.FillColor); got != cyDataTableTestNRGBA(cyTableRowHoverBg) {
+		t.Errorf("normal row MouseIn bg = %+v, want hover", got)
+	}
+	row1.MouseOut()
+	if got := cyDataTableTestNRGBA(rr1.bg.FillColor); got != cyDataTableTestNRGBA(TokenColor(Surface)) {
+		t.Errorf("normal row MouseOut bg = %+v, want surface", got)
+	}
+}
+
+// 补充：单元格长文本约束到列宽并按需省略号截断，避免溢出到相邻列（对齐 DEMO .ellipsis）。
+func TestCyDataTable_CellTextEllipsis(t *testing.T) {
+	test.NewTempApp(t)
+	cols := []TableColumn{
+		{Key: "a", Title: "列A", Weight: 1},
+		{Key: "b", Title: "列B", Width: 120},
+	}
+	longText := "这是一段非常长的客户名称与订单信息，用于验证单元格文本不会被相邻列覆盖"
+	rows := []TableRow{
+		{ID: "R-1", Cells: map[string]fyne.CanvasObject{
+			"a": canvas.NewText(longText, TokenColor(Text)),
+			"b": canvas.NewText("短文本", TokenColor(Text)),
+		}},
+	}
+	table := NewCyDataTable(CyDataTableOptions{Columns: cols, Rows: rows, Dense: true, ShowHeader: true})
+	r := cyDataTableTestRenderer(t, table)
+	r.Layout(fyne.NewSize(220, 100))
+
+	padH, _ := table.cellPadding()
+	contentW := (220 - 120) - 2*padH
+	cellA := table.rowWidgets[0].cells[0].(*cyTableCellText)
+	cellB := table.rowWidgets[0].cells[1].(*cyTableCellText)
+	ra := test.WidgetRenderer(cellA).(*cyTableCellTextRenderer)
+	rb := test.WidgetRenderer(cellB).(*cyTableCellTextRenderer)
+	if got := fyne.MeasureText(ra.text.Text, ra.text.TextSize, ra.text.TextStyle).Width; got > contentW+0.01 {
+		t.Errorf("cell A text width = %v, want <= %v (truncated)", got, contentW)
+	}
+	if !strings.HasSuffix(ra.text.Text, "…") {
+		t.Errorf("cell A text = %q, want trailing ellipsis", ra.text.Text)
+	}
+	if got := cellA.Position().X + cellA.Size().Width; got > cellB.Position().X {
+		t.Errorf("cell A right %v overlaps cell B left %v", got, cellB.Position().X)
+	}
+	if rb.text.Text != "短文本" {
+		t.Errorf("cell B text = %q, want unchanged 短文本", rb.text.Text)
+	}
+	// 可逆：加宽后文本恢复原文。
+	r.Layout(fyne.NewSize(2000, 100))
+	if ra.text.Text != longText {
+		t.Errorf("cell A text after widening = %q, want full original", ra.text.Text)
+	}
+
+	// cyTableCellLine 两行式单元格同样按列宽截断。
+	lineRow := []TableRow{
+		{ID: "R-2", Cells: map[string]fyne.CanvasObject{
+			"a": cyCellLine(longText, fyne.TextStyle{Bold: true}, longText),
+			"b": cyCellLine("短", fyne.TextStyle{}, ""),
+		}},
+	}
+	tbl2 := NewCyDataTable(CyDataTableOptions{Columns: cols, Rows: lineRow, Dense: true, ShowHeader: true})
+	r2 := cyDataTableTestRenderer(t, tbl2)
+	r2.Layout(fyne.NewSize(220, 100))
+	line := tbl2.rowWidgets[0].cells[0].(*cyTableCellLine)
+	lr := test.WidgetRenderer(line).(*cyTableCellLineRenderer)
+	if !strings.HasSuffix(lr.primary.Text, "…") {
+		t.Errorf("line primary = %q, want trailing ellipsis", lr.primary.Text)
+	}
+	if got := fyne.MeasureText(lr.primary.Text, lr.primary.TextSize, lr.primary.TextStyle).Width; got > contentW+0.01 {
+		t.Errorf("line primary width = %v, want <= %v", got, contentW)
 	}
 }
 

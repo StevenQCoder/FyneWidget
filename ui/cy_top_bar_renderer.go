@@ -9,6 +9,10 @@ type cyTopBarRenderer struct {
 	bar      *CyTopBar
 	lastSize fyne.Size
 
+	// metaCollapsed 表示窄窗下元信息区因空间不足与状态胶囊重叠而整体折叠（隐藏 meta 与品牌副标题），
+	// 对齐 DEMO ≤1500px 的 .kb-meta / .brand-sub 降级口径。每次 Layout 按当前宽度重算。
+	metaCollapsed bool
+
 	bg         *canvas.LinearGradient
 	bottomLine *canvas.Rectangle
 
@@ -105,8 +109,13 @@ func (r *cyTopBarRenderer) applyStyle() {
 	r.applyVisibility()
 }
 
+// metaVisible 表示元信息区当前是否应显示：仅当 ShowMeta 开启且未被窄窗折叠时。
+func (r *cyTopBarRenderer) metaVisible() bool {
+	return r.bar.showMeta && !r.metaCollapsed
+}
+
 func (r *cyTopBarRenderer) applyVisibility() {
-	if r.bar.showMeta {
+	if r.metaVisible() {
 		r.brandSub.Show()
 		r.sourceDot.Show()
 		r.sourceText.Show()
@@ -167,7 +176,7 @@ func (r *cyTopBarRenderer) brandWidth() float32 {
 	b := r.bar
 	nameW := fyne.MeasureText(b.brandName, cyTopBarBrandNameSize, fyne.TextStyle{Bold: true}).Width
 	textW := nameW
-	if b.showMeta {
+	if r.metaVisible() {
 		subW := fyne.MeasureText(b.brandSub, cyTopBarBrandSubSize, fyne.TextStyle{}).Width
 		if subW > textW {
 			textW = subW
@@ -250,6 +259,24 @@ func (r *cyTopBarRenderer) Layout(size fyne.Size) {
 		h = cyTopBarHeight
 	}
 
+	// 操作区右对齐几何（与 meta 无关），先算出供响应式折叠判断。
+	gap := r.actionGap()
+	actionsW := r.actionsWidth()
+	actionsX := w - cyTopBarPadX - actionsW
+
+	// 响应式：窄窗下元信息区右缘一旦越过状态胶囊右缘，就整体折叠（隐藏 meta 与品牌副标题），
+	// 对齐 DEMO ≤1500px 的 .kb-meta / .brand-sub 降级口径，避免与胶囊重叠。
+	r.metaCollapsed = false
+	if b.showMeta {
+		pillRight := cyTopBarPadX + r.brandWidth() + cyTopBarGap
+		if b.pill != nil {
+			pillRight += b.pill.MinSize().Width
+		}
+		metaLeft := actionsX - cyTopBarGap - r.metaWidth()
+		r.metaCollapsed = metaLeft < pillRight+cyTopBarGap
+	}
+	r.applyVisibility()
+
 	r.bg.Move(fyne.NewPos(0, 0))
 	r.bg.Resize(fyne.NewSize(w, h))
 	r.bottomLine.Move(fyne.NewPos(0, h-1))
@@ -287,7 +314,7 @@ func (r *cyTopBarRenderer) Layout(size fyne.Size) {
 	subSize := fyne.MeasureText(b.brandSub, cyTopBarBrandSubSize, fyne.TextStyle{})
 	textX := logoX + cyTopBarBrandLogoW + cyTopBarBrandGap
 	blockH := nameSize.Height
-	if b.showMeta {
+	if r.metaVisible() {
 		blockH += cyTopBarBrandTextGap + subSize.Height
 	}
 	textY := (h - blockH) / 2
@@ -306,9 +333,6 @@ func (r *cyTopBarRenderer) Layout(size fyne.Size) {
 	}
 
 	// 操作区：右对齐 + 四组布局。
-	gap := r.actionGap()
-	actionsW := r.actionsWidth()
-	actionsX := w - cyTopBarPadX - actionsW
 	x := actionsX
 
 	s0 := b.buttonSize(cyTopBarIdxToggle)
@@ -330,13 +354,10 @@ func (r *cyTopBarRenderer) Layout(size fyne.Size) {
 	x += 1 + gap
 	cyTopBarPlaceActionGroup(b, []int{cyTopBarIdxSettings, cyTopBarIdxHelp}, x, h)
 
-	// 元信息区（仅 Wide）：数据源状态点+文字、打印机与纸张、时钟。
-	if b.showMeta {
+	// 元信息区（仅 Wide 且未被窄窗折叠）：数据源状态点+文字、打印机与纸张、时钟。
+	if r.metaVisible() {
 		metaW := r.metaWidth()
 		metaX := actionsX - cyTopBarGap - metaW
-		if metaX < 0 {
-			metaX = 0
-		}
 		mx := metaX
 		r.sourceDot.Move(fyne.NewPos(mx, (h-cyTopBarMetaDotSize)/2))
 		r.sourceDot.Resize(fyne.NewSize(cyTopBarMetaDotSize, cyTopBarMetaDotSize))

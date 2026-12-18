@@ -30,6 +30,7 @@ const (
 	cyCardTitleSubGap      float32 = 3 // 标题与副标题行距 3px（规格 §1.3）
 	cyCardIconTextGap      float32 = 6
 	cyCardLeftToolsGap     float32 = 8
+	cyCardMinTitleWidth    float32 = 48 // 标题最小可读宽度：窄列下标题优先，工具区收缩
 
 	// 底栏度量（开发文档 §6：内边距 10×14）。
 	cyCardFooterPadV float32 = 10
@@ -505,14 +506,26 @@ func (r *cyCardRenderer) Layout(size fyne.Size) {
 		r.headerLine.Move(fyne.NewPos(1, r.headerBlockHeight))
 		r.headerLine.Resize(fyne.NewSize(innerW, cyCardBorderWidth))
 
-		// 工具区优先保留其 MinSize 宽度，标题/副标题在剩余宽度内截断。
-		innerContentW := fyne.Max(w-2*m.padH, 0)
+		// 标题优先：先算标题起点（含图标偏移），为标题保留最小可读宽度，工具区在剩余空间内分配（可收缩）。
+		textX := m.padH
+		if r.icon != nil && c.icon != "" {
+			iconY := m.padV + (m.contentH-m.iconSize)/2
+			r.icon.Move(fyne.NewPos(m.padH, iconY))
+			r.icon.Resize(fyne.NewSize(m.iconSize, m.iconSize))
+			textX += m.iconSize + cyCardIconTextGap
+		}
+
 		toolsW := float32(0)
 		toolsH := float32(0)
 		if c.headerTools != nil {
 			tm := c.headerTools.MinSize()
-			toolsW = fyne.Min(tm.Width, innerContentW)
 			toolsH = fyne.Min(tm.Height, m.contentH)
+			// 工具区最多占用到「标题最小宽」为止的剩余宽度，标题优先，减少窄列截断。
+			maxToolsW := w - m.padH - (textX + cyCardMinTitleWidth) - cyCardLeftToolsGap
+			if maxToolsW < 0 {
+				maxToolsW = 0
+			}
+			toolsW = fyne.Min(tm.Width, maxToolsW)
 		}
 		toolsX := w - m.padH - toolsW
 		leftLimit := w - m.padH
@@ -521,14 +534,6 @@ func (r *cyCardRenderer) Layout(size fyne.Size) {
 			if leftLimit < m.padH {
 				leftLimit = m.padH
 			}
-		}
-
-		textX := m.padH
-		if r.icon != nil && c.icon != "" {
-			iconY := m.padV + (m.contentH-m.iconSize)/2
-			r.icon.Move(fyne.NewPos(m.padH, iconY))
-			r.icon.Resize(fyne.NewSize(m.iconSize, m.iconSize))
-			textX += m.iconSize + cyCardIconTextGap
 		}
 		textW := fyne.Max(leftLimit-textX, 0)
 

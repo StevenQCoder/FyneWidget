@@ -526,3 +526,54 @@ func TestCyTopBar_WideLayoutAndValidation(t *testing.T) {
 		t.Errorf("fallback logo = %T, want *CyIcon(printer)", r.logoObj)
 	}
 }
+
+// 补充：窄窗响应式折叠 —— 空间不足（元信息区右缘越过状态胶囊右缘）时隐藏 meta 与品牌副标题，
+// 对齐 DEMO ≤1500px 的 .kb-meta / .brand-sub 降级；宽窗保持可见且不与胶囊/操作区重叠。
+func TestCyTopBar_ResponsiveMetaCollapse(t *testing.T) {
+	test.NewTempApp(t)
+
+	opts := CyTopBarOptions{
+		ShowMeta:    true,
+		SourceText:  "已连接",
+		SourceTone:  "ok",
+		PrinterText: "EPSON LQ-630KII · 三联二等分",
+		ClockText:   "15:08:00",
+	}
+
+	narrow := NewCyTopBar(opts)
+	r := cyTopBarTestRenderer(t, narrow)
+	r.Layout(fyne.NewSize(1200, 76))
+
+	if !r.metaCollapsed {
+		t.Error("metaCollapsed at 1200px should be true")
+	}
+	if r.sourceText.Visible() || r.printerText.Visible() || r.clockText.Visible() || r.sourceDot.Visible() {
+		t.Error("meta objects should be hidden when collapsed")
+	}
+	if r.brandSub.Visible() {
+		t.Error("brandSub should be hidden when collapsed")
+	}
+	if !r.brandName.Visible() {
+		t.Error("brandName should stay visible when collapsed")
+	}
+	if pr := narrow.pill.Position().X + narrow.pill.Size().Width; pr > r.ctrlFrame.Position().X {
+		t.Errorf("pill right edge %v overlaps actions (ctrl frame x=%v)", pr, r.ctrlFrame.Position().X)
+	}
+
+	wide := NewCyTopBar(opts)
+	rw := cyTopBarTestRenderer(t, wide)
+	rw.Layout(fyne.NewSize(1920, 76))
+
+	if rw.metaCollapsed {
+		t.Error("metaCollapsed at 1920px should be false")
+	}
+	if !rw.sourceText.Visible() || !rw.brandSub.Visible() {
+		t.Error("meta and brandSub should be visible at 1920px")
+	}
+	if got := rw.metaSep2.Position().X; got >= rw.ctrlFrame.Position().X {
+		t.Errorf("meta right %v should be left of actions %v", got, rw.ctrlFrame.Position().X)
+	}
+	if pr := wide.pill.Position().X + wide.pill.Size().Width; pr > rw.sourceDot.Position().X {
+		t.Errorf("pill right edge %v overlaps meta (source dot x=%v)", pr, rw.sourceDot.Position().X)
+	}
+}

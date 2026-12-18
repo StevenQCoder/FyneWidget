@@ -140,6 +140,9 @@ var cyI18nMessages = map[string]map[Locale]string{
 	"calendar.today": {LocaleZhCN: "今天", LocaleEnUS: "Today"},
 	"calendar.clear": {LocaleZhCN: "清空", LocaleEnUS: "Clear"},
 
+	// ---- C26 下拉选择 ----
+	"select.placeholder": {LocaleZhCN: "请选择", LocaleEnUS: "Select"},
+
 	// ---- C25 输入框校验 ----
 	"input.required":      {LocaleZhCN: "请填写%s", LocaleEnUS: "Please fill in %s"},
 	"input.invalidNumber": {LocaleZhCN: "请输入有效数字", LocaleEnUS: "Please enter a valid number"},

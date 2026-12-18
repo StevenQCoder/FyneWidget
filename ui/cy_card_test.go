@@ -732,6 +732,37 @@ func TestCyCard_SetMethodsAndTruncation(t *testing.T) {
 	}
 }
 
+// 补充：窄列下标题优先——工具区在「标题最小宽」之外收缩，标题至少保留最小可读宽度。
+func TestCyCard_TitlePriorityOnNarrow(t *testing.T) {
+	test.NewTempApp(t)
+	cyCardTestUseBreakpoint(t, BPWide)
+
+	title := "已完成 / 已拦截"
+	wideTools := cyCardTestBox(260, 40)
+	card := NewCyCard(CyCardOptions{
+		Title:       title,
+		Icon:        "log",
+		HeaderTools: wideTools,
+		Body:        cyCardTestBox(100, 50),
+	})
+	r := cyCardTestLayout(card, fyne.NewSize(330, 200))
+
+	// 标题文本区至少保留最小可读宽度。
+	if got := r.titleText.Size().Width; got < cyCardMinTitleWidth-0.01 {
+		t.Errorf("title text width = %v, want >= %v (title priority)", got, cyCardMinTitleWidth)
+	}
+	// 工具区被收缩到小于其 MinSize（260 → 剩余空间）。
+	if got := wideTools.Size().Width; got >= 260-0.01 {
+		t.Errorf("tools width = %v, want < 260 (shrunk on narrow card)", got)
+	}
+	// 工具区右缘仍贴合卡头右边距。
+	cyCardTestApprox(t, "tools right edge", wideTools.Position().X+wideTools.Size().Width, 330-14)
+	// 标题仍按需省略。
+	if !strings.HasSuffix(r.titleText.Text, "…") {
+		t.Errorf("title should truncate with ellipsis when still insufficient, got %q", r.titleText.Text)
+	}
+}
+
 // 紧凑断点动态切换：副标题隐藏、内边距/字号/图标收紧，切回 Wide 恢复。
 func TestCyCard_CompactBreakpointDynamic(t *testing.T) {
 	test.NewTempApp(t)

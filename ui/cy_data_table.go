@@ -33,6 +33,7 @@ var (
 	cyTableRowHighlightBg        = color.NRGBA{R: 0xff, G: 0xfa, B: 0xf2, A: 0xff} // 首行浅琥珀底 #fffaf2
 	cyTableRowHighlightPressedBg = color.NRGBA{R: 0xff, G: 0xf6, B: 0xe8, A: 0xff} // 高亮行按下 #fff6e8
 	cyTableRowPressedBg          = color.NRGBA{R: 0xe6, G: 0xf0, B: 0xff, A: 0xff} // 行按压态 #e6f0ff
+	cyTableRowHoverBg            = color.NRGBA{R: 0xf2, G: 0xf8, B: 0xff, A: 0xff} // 行 hover 态 #f2f8ff（DEMO .row-click:hover）
 	cyTableRowDivider            = color.NRGBA{R: 0xee, G: 0xf1, B: 0xf6, A: 0xff} // 行底分隔 #eef1f6
 )
 

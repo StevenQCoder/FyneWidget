@@ -93,7 +93,12 @@ func NewCySelect(o CySelectOptions) *CySelect {
 	}
 
 	selWidget := widget.NewSelect(labels, nil)
-	selWidget.PlaceHolder = o.Placeholder
+	placeholder := o.Placeholder
+	if placeholder == "" {
+		// 空占位回退组件库翻译，避免 Fyne 原生 Select 回退到未翻译的 "(Select one)"。
+		placeholder = cyTr("select.placeholder")
+	}
+	selWidget.PlaceHolder = placeholder
 	selWidget.Alignment = fyne.TextAlignLeading
 
 	selectedIndex := -1
@@ -128,7 +133,7 @@ func NewCySelect(o CySelectOptions) *CySelect {
 		key:            o.Key,
 		label:          o.Label,
 		options:        opts,
-		placeholder:    o.Placeholder,
+		placeholder:    placeholder,
 		value:          value,
 		disabled:       o.Disabled,
 		minHeight:      minHeight,

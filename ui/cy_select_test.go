@@ -9,6 +9,7 @@ import (
 
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/test"
+	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
 )
 
@@ -548,5 +549,33 @@ func TestCySelect_Extra_LabelAndHitArea(t *testing.T) {
 			}
 			w.Canvas().Overlays().Remove(w.Canvas().Overlays().Top())
 		})
+	}
+}
+
+// 补充：下拉箭头主题映射为 caret（chevron），空 Placeholder 回退组件库翻译「请选择」。
+func TestCySelect_ChevronAndPlaceholder(t *testing.T) {
+	test.NewTempApp(t)
+
+	// 原生 Select 依赖 IconNameArrowDropDown 绘制下拉箭头，须映射为内置 caret 而非 info。
+	if got := cyThemeIconName(theme.IconNameArrowDropDown); got != "caret" {
+		t.Errorf("IconNameArrowDropDown maps to %q, want caret", got)
+	}
+	th := NewCyTheme(CyThemeOptions{})
+	if res := th.Icon(theme.IconNameArrowDropDown); res == nil || len(res.Content()) == 0 {
+		t.Error("dropdown icon resource is empty")
+	}
+
+	// 空 Placeholder 回退「请选择」（避免 Fyne 原生 "(Select one)" 未翻译）。
+	def := NewCySelect(CySelectOptions{Options: []SelectOption{{Value: "a", Label: "A"}}})
+	if def.selectWidget.PlaceHolder != "请选择" {
+		t.Errorf("default PlaceHolder = %q, want 请选择", def.selectWidget.PlaceHolder)
+	}
+	if def.placeholder != "请选择" {
+		t.Errorf("default placeholder field = %q, want 请选择", def.placeholder)
+	}
+	// 显式 Placeholder 保留，不被覆盖。
+	custom := NewCySelect(CySelectOptions{Placeholder: "自定义"})
+	if custom.selectWidget.PlaceHolder != "自定义" {
+		t.Errorf("custom PlaceHolder = %q, want 自定义", custom.selectWidget.PlaceHolder)
 	}
 }

@@ -256,7 +256,7 @@ func cyThemeIconName(n fyne.ThemeIconName) string {
 		return "alert"
 	case theme.IconNameMenu:
 		return "log"
-	case theme.IconNameMenuExpand:
+	case theme.IconNameMenuExpand, theme.IconNameArrowDropDown:
 		return "caret"
 	default:
 		if name := string(n); cyIsIconName(name) {

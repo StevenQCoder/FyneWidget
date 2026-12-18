@@ -7,6 +7,8 @@ import (
 	"fyne.io/fyne/v2"
 	"fyne.io/fyne/v2/canvas"
 	"fyne.io/fyne/v2/container"
+	"fyne.io/fyne/v2/driver/desktop"
+	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
 )
 
@@ -35,20 +37,36 @@ func (l *cyColumnsLayout) Layout(objects []fyne.CanvasObject, size fyne.Size) {
 			if l.header {
 				align = col.HeaderAlign
 			}
+			// 文本类单元格约束到列内容宽并按需省略号截断，避免长文本溢出到相邻列（对齐 DEMO .ellipsis）。
+			cellW, cellH := min.Width, min.Height
+			switch c := obj.(type) {
+			case *cyTableCellText, *cyTableCellLine:
+				// 可逆截断：渲染时按可用宽截断，列宽变化可恢复原文。
+				if cellW > contentW {
+					cellW = contentW
+				}
+			case *canvas.Text:
+				// 原生 canvas.Text（表头等）：原地截断；表头 Refresh 会复位原始标题，自愈。
+				if cellW > contentW {
+					c.Text = cyTableEllipsis(c.Text, c.TextSize, c.TextStyle, contentW)
+					m := fyne.MeasureText(c.Text, c.TextSize, c.TextStyle)
+					cellW, cellH = m.Width, m.Height
+				}
+			}
 			ox := cellX
 			switch align {
 			case "right":
-				ox = cellX + contentW - min.Width
+				ox = cellX + contentW - cellW
 			case "center":
-				ox = cellX + (contentW-min.Width)/2
+				ox = cellX + (contentW-cellW)/2
 			}
 			contentH := size.Height - 2*l.padV
-			oy := l.padV + (contentH-min.Height)/2
+			oy := l.padV + (contentH-cellH)/2
 			if oy < l.padV {
 				oy = l.padV
 			}
 			obj.Move(fyne.NewPos(ox, oy))
-			obj.Resize(min)
+			obj.Resize(fyne.NewSize(cellW, cellH))
 		}
 		x += w
 	}
@@ -76,6 +94,99 @@ func (l *cyColumnsLayout) MinSize(objects []fyne.CanvasObject) fyne.Size {
 	return fyne.NewSize(w, h)
 }
 
+// cyTableEllipsis 单行省略截断：文本宽度超出 maxW 时按字符截断并追加「…」。
+func cyTableEllipsis(text string, size float32, style fyne.TextStyle, maxW float32) string {
+	if text == "" {
+		return ""
+	}
+	if maxW <= 0 {
+		return ""
+	}
+	if fyne.MeasureText(text, size, style).Width <= maxW {
+		return text
+	}
+	const ellipsis = "…"
+	runes := []rune(text)
+	for len(runes) > 0 {
+		runes = runes[:len(runes)-1]
+		cand := string(runes) + ellipsis
+		if fyne.MeasureText(cand, size, style).Width <= maxW {
+			return cand
+		}
+	}
+	if fyne.MeasureText(ellipsis, size, style).Width <= maxW {
+		return ellipsis
+	}
+	return ""
+}
+
+// cyTableCellText 单行文本单元格：保存原始文本，渲染时按可用宽做省略号截断（可逆，列宽变化可恢复）。
+// 用于包装消费者传入的原生 canvas.Text 单元格。
+type cyTableCellText struct {
+	widget.BaseWidget
+	text  string
+	color color.Color
+	size  float32
+	style fyne.TextStyle
+	rend  *cyTableCellTextRenderer
+}
+
+func newCyTableCellText(text string, color color.Color, size float32, style fyne.TextStyle) *cyTableCellText {
+	w := &cyTableCellText{text: text, color: color, size: size, style: style}
+	w.ExtendBaseWidget(w)
+	return w
+}
+
+func (c *cyTableCellText) effectiveSize() float32 {
+	if c.size <= 0 {
+		return theme.TextSize()
+	}
+	return c.size
+}
+
+func (c *cyTableCellText) CreateRenderer() fyne.WidgetRenderer {
+	c.ExtendBaseWidget(c)
+	r := &cyTableCellTextRenderer{cell: c, text: canvas.NewText(c.text, c.color)}
+	r.text.TextSize = c.effectiveSize()
+	r.text.TextStyle = c.style
+	r.objects = []fyne.CanvasObject{r.text}
+	c.rend = r
+	r.Refresh()
+	return r
+}
+
+type cyTableCellTextRenderer struct {
+	cell    *cyTableCellText
+	text    *canvas.Text
+	objects []fyne.CanvasObject
+}
+
+func (r *cyTableCellTextRenderer) Refresh() {
+	r.text.Text = r.cell.text
+	r.text.Color = r.cell.color
+	r.text.TextSize = r.cell.effectiveSize()
+	r.text.TextStyle = r.cell.style
+	r.text.Refresh()
+}
+
+func (r *cyTableCellTextRenderer) Layout(size fyne.Size) {
+	display := r.cell.text
+	if size.Width > 0 {
+		display = cyTableEllipsis(display, r.cell.effectiveSize(), r.cell.style, size.Width)
+	}
+	r.text.Text = display
+	m := fyne.MeasureText(display, r.cell.effectiveSize(), r.cell.style)
+	r.text.Move(fyne.NewPos(0, 0))
+	r.text.Resize(m)
+}
+
+func (r *cyTableCellTextRenderer) MinSize() fyne.Size {
+	return fyne.MeasureText(r.cell.text, r.cell.effectiveSize(), r.cell.style)
+}
+
+func (r *cyTableCellTextRenderer) Objects() []fyne.CanvasObject { return r.objects }
+func (r *cyTableCellTextRenderer) Destroy()                     {}
+
 // ---------------- 行组件 ----------------
 
 type cyTableRow struct {
@@ -88,18 +199,24 @@ type cyTableRow struct {
 	highlighted bool
 	showDivider bool
 	pressed     bool
+	hovered     bool
 	onTapped    func(string)
 
 	rend *cyTableRowRenderer
 }
 
 var _ fyne.Tappable = (*cyTableRow)(nil)
+var _ desktop.Hoverable = (*cyTableRow)(nil)
 
 func newCyTableRow(t *CyDataTable, row TableRow, index int, highlighted, last bool) *cyTableRow {
 	cells := make([]fyne.CanvasObject, len(t.columns))
 	for i, col := range t.columns {
 		if row.Cells != nil {
 			cells[i] = row.Cells[col.Key]
+			// 原生 canvas.Text 无省略能力，包装为可逆截断的文本单元格，避免溢出且可随列宽恢复。
+			if txt, ok := cells[i].(*canvas.Text); ok {
+				cells[i] = newCyTableCellText(txt.Text, txt.Color, txt.TextSize, txt.TextStyle)
+			}
 		}
 	}
 	r := &cyTableRow{
@@ -120,6 +237,27 @@ func (r *cyTableRow) Tapped(*fyne.PointEvent) {
 	if r.onTapped != nil {
 		r.onTapped(r.id)
 	}
+}
+
+// MouseIn 指针进入行时置 hover 态并刷新背景（对齐 DEMO .row-click:hover）。
+func (r *cyTableRow) MouseIn(*desktop.MouseEvent) {
+	if r.hovered {
+		return
+	}
+	r.hovered = true
+	r.Refresh()
+}
+
+// MouseMoved 指针在行内移动，无需额外处理（仅满足 desktop.Hoverable 接口）。
+func (r *cyTableRow) MouseMoved(*desktop.MouseEvent) {}
+
+// MouseOut 指针离开行时清除 hover 态并刷新背景。
+func (r *cyTableRow) MouseOut() {
+	if !r.hovered {
+		return
+	}
+	r.hovered = false
+	r.Refresh()
 }
 
 func (r *cyTableRow) CreateRenderer() fyne.WidgetRenderer {
@@ -148,12 +286,16 @@ type cyTableRowRenderer struct {
 	objects []fyne.CanvasObject
 }
 
-func cyTableRowFill(highlighted, pressed bool) color.Color {
+// cyTableRowFill 行背景填充优先级：pressed > hovered > highlighted > surface。
+func cyTableRowFill(highlighted, pressed, hovered bool) color.Color {
 	if pressed {
 		if highlighted {
 			return cyTableRowHighlightPressedBg
 		}
 		return cyTableRowPressedBg
+	}
+	if hovered {
+		return cyTableRowHoverBg
 	}
 	if highlighted {
 		return cyTableRowHighlightBg
@@ -163,7 +305,7 @@ func cyTableRowFill(highlighted, pressed bool) color.Color {
 
 func (rr *cyTableRowRenderer) Refresh() {
 	r := rr.row
-	bg := cyTableRowFill(r.highlighted, r.pressed)
+	bg := cyTableRowFill(r.highlighted, r.pressed, r.hovered)
 	if bg == nil {
 		bg = color.White
 	}
@@ -605,16 +747,28 @@ func (r *cyTableCellLineRenderer) Refresh() {
 }
 
 func (r *cyTableCellLineRenderer) Layout(size fyne.Size) {
+	c := r.cell
 	y := float32(0)
-	ps, ss := r.cell.effectiveCellSizes()
+	ps, ss := c.effectiveCellSizes()
+	maxW := size.Width
 	if r.primary != nil {
-		m := fyne.MeasureText(r.primary.Text, ps, r.cell.primaryStyle)
+		text := c.primary
+		if maxW > 0 {
+			text = cyTableEllipsis(text, ps, c.primaryStyle, maxW)
+		}
+		r.primary.Text = text
+		m := fyne.MeasureText(text, ps, c.primaryStyle)
 		r.primary.Move(fyne.NewPos(0, y))
 		r.primary.Resize(m)
 		y += m.Height + cyCellLineGap
 	}
 	if r.secondary != nil {
-		m := fyne.MeasureText(r.secondary.Text, ss, r.cell.secondaryStyle)
+		text := c.secondary
+		if maxW > 0 {
+			text = cyTableEllipsis(text, ss, c.secondaryStyle, maxW)
+		}
+		r.secondary.Text = text
+		m := fyne.MeasureText(text, ss, c.secondaryStyle)
 		r.secondary.Move(fyne.NewPos(0, y))
 		r.secondary.Resize(m)
 	}
