@@ -19,7 +19,7 @@
 | 平台 | 安装命令 |
 | --- | --- |
 | macOS | `xcode-select --install` |
-| Ubuntu / Debian | `sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev` |
+| Ubuntu / Debian | `sudo apt-get install -y gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev` |
 | Windows | 安装 Go 与 MSYS2 mingw-w64 工具链（`pacman -S mingw-w64-x86_64-gcc`） |
 
 单元测试使用 Fyne 测试驱动，不依赖图形窗口，可在无头环境运行。
