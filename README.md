@@ -1,6 +1,11 @@
 # TriwinFyneWidget
 
-基于 [Fyne v2](https://fyne.io/) 的可复用桌面端 UI 组件库，面向 Triwin 体系内基于 Fyne v2 开发的桌面程序（15.6" 触摸工控机，1920×1080 / 1366×768），提供统一的视觉令牌、43 个业务组件与多语言支持。
+[![Go](https://img.shields.io/badge/Go-1.22%2B-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![Fyne](https://img.shields.io/badge/Fyne-v2.8.4-blue)](https://fyne.io/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/StevenQCoder/FyneWidget/actions/workflows/ci.yml/badge.svg)](https://github.com/StevenQCoder/FyneWidget/actions/workflows/ci.yml)
+
+基于 [Fyne v2](https://fyne.io/) 的开源桌面端 UI 组件库，适用于基于 Fyne v2 的桌面程序（重点适配 15.6" 触摸工控机，1920×1080 / 1366×768），提供统一的视觉令牌、43 个业务组件与多语言支持。
 
 ## 特性
 
@@ -84,6 +89,7 @@ func main() {
 ├── ai/                            # AI 能力：Skills 技能包 + MCP 服务器
 ├── examples/preview/              # 全 43 组件可视化预览程序
 ├── scripts/                       # 跨平台打包脚本（package.sh）
+├── .github/                       # GitHub Actions CI、Issue/PR 模板、Dependabot 配置
 ├── bin/                           # 构建产物（git 忽略）
 ├── dist/                          # 打包产物（git 忽略）
 ├── docs/                          # 文档导航
@@ -91,6 +97,10 @@ func main() {
 ├── llms.txt                       # LLMs 上下文入口
 ├── go.mod / go.sum                # 模块与依赖锁定
 ├── Makefile                       # 常用开发命令
+├── CONTRIBUTING.md                # 贡献指南
+├── CODE_OF_CONDUCT.md             # 行为准则
+├── SECURITY.md                    # 安全策略
+├── LICENSE                        # MIT 许可证
 └── README.md
 ```
 
@@ -128,6 +138,7 @@ func main() {
 
 ```bash
 make check          # gofmt 检查 + go vet + go test ./...
+go test -race ./ui/...   # 竞态检测
 make test           # 仅运行单元测试
 make preview        # 运行全 43 组件可视化预览（go run ./examples/preview）
 make build          # 构建当前平台可执行文件到 bin/
@@ -137,7 +148,18 @@ make docs-gen       # 重新生成 fyne-components 组件文档
 make docs-check     # 组件文档自检
 ```
 
-跨平台构建、打包与各平台运行/验证要求详见 [docs/preview-build.md](docs/preview-build.md)。
+跨平台构建、打包与各平台运行/验证要求详见 [docs/preview-build.md](docs/preview-build.md)。CI 在 Linux 上自动运行上述格式检查、`go vet`、单元测试、竞态检测与文档自检（见 [.github/workflows/ci.yml](.github/workflows/ci.yml)）。
+
+## 参与贡献
+
+欢迎参与贡献！提交 Issue 或 Pull Request 前请阅读：
+
+- [贡献指南](CONTRIBUTING.md)：开发环境、校验命令、代码与文档约定、提交流程
+- [行为准则](CODE_OF_CONDUCT.md)：社区协作的基本规范
+- [安全策略](SECURITY.md)：安全漏洞请通过 GitHub 私下渠道报告，勿公开提交 Issue
+- [Issue 模板](.github/ISSUE_TEMPLATE/) 与 [Pull Request 模板](.github/PULL_REQUEST_TEMPLATE.md)
+
+提交 PR 前请确保本地 `make check`、`go test -race ./ui/...` 与文档自检全部通过。
 
 ## 文档索引
 
@@ -151,3 +173,14 @@ make docs-check     # 组件文档自检
 ## 版本与兼容性
 
 遵循语义化版本；当前处于 `v0.x` 阶段。对公开 API 的破坏性变更会提升次版本号并标注迁移方式；新增能力优先通过新增构造函数、选项或 setter 实现。组件库最低依赖 Fyne v2.8.x，升级最低 Fyne 版本时会同步更新 `go.mod` 与本文档。
+
+## 许可证
+
+本项目代码以 [MIT 许可证](LICENSE) 发布，Copyright (c) 2026 TriwinFyneWidget contributors。
+
+仓库内嵌的第三方字体遵循其各自许可证，许可证文件随字体一并分发于 `ui/assets/fonts/`：
+
+- **Noto Sans SC**：SIL Open Font License 1.1，见 [ui/assets/fonts/OFL-NotoSansSC.txt](ui/assets/fonts/OFL-NotoSansSC.txt)
+- **DejaVu Sans Mono**：Bitstream Vera / DejaVu 许可证，见 [ui/assets/fonts/LICENSE-DejaVuSansMono.txt](ui/assets/fonts/LICENSE-DejaVuSansMono.txt)
+
+提交贡献即表示同意以 MIT 许可证授权你的贡献，详见 [贡献指南](CONTRIBUTING.md)。
