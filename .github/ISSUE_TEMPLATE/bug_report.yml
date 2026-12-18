@@ -1,0 +1,78 @@
+name: Bug 报告
+description: 报告可复现的缺陷、异常行为或文档错误
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索现有 Issue，并确认已阅读 [README](https://github.com/StevenQCoder/FyneWidget/blob/main/README.md) 与 [贡献指南](https://github.com/StevenQCoder/FyneWidget/blob/main/CONTRIBUTING.md)。
+        请勿在公开 Issue 中包含密钥、内网地址等敏感信息；安全问题请按 [安全策略](https://github.com/StevenQCoder/FyneWidget/blob/main/SECURITY.md) 私下报告。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 简要说明发生了什么、影响范围是什么。
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 提供最小可复现的 Go 代码或操作步骤。
+      placeholder: |
+        1. 构造组件 ...
+        2. 执行 ...
+        3. 观察 ...
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望行为
+      description: 你期望看到的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      description: 实际结果是什么；如有日志、panic 栈或截图请一并提供。
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: 涉及组件
+      description: 组件编号或名称，例如 C25 CyInput、B03 TasksView；不确定可填「不确定」。
+      placeholder: C25 CyInput
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 组件库版本 / 提交
+      placeholder: v0.1.0 或 commit hash
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 操作系统、Go 版本、Fyne 版本、分辨率（如 1920×1080 / 1366×768）。
+      placeholder: macOS 15 / Go 1.22 / Fyne v2.8.4 / 1920×1080
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue，未发现重复问题
+          required: true
+        - label: 我已使用最新 main 分支或最新发布版本复现
+          required: true
+        - label: 该问题不是安全漏洞（安全漏洞请按 SECURITY.md 私下报告）
+          required: true
