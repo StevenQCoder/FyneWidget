@@ -3,7 +3,7 @@ module github.com/StevenQCoder/FyneWidget
 go 1.22.0
 
 require (
-	fyne.io/fyne/v2 v2.8.4
+	fyne.io/fyne/v2 v2.8.5
 	golang.org/x/image v0.24.0
 )
 
